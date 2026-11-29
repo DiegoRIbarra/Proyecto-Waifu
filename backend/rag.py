@@ -151,3 +151,17 @@ class KnowledgeIndex:
                 ranked.append((indexed.document, score))
 
         return sorted(ranked, key=lambda match: match[1], reverse=True)[:limit]
+
+
+def has_relevant_context(
+    query: str,
+    matches: list[tuple[Document, float]],
+) -> bool:
+    query_terms = set(_tokens(query))
+    if not query_terms:
+        return False
+    required_overlap = 1 if len(query_terms) == 1 else 2
+    return any(
+        len(query_terms.intersection(_tokens(document.text))) >= required_overlap
+        for document, _score in matches
+    )

@@ -57,7 +57,7 @@
               <button id="mic-button" class="mic-button" type="button" aria-label="Iniciar dictado" title="Dictar pregunta">🎙</button>
               <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">↑</button>
             </form>
-            <p class="privacy-note">El dictado depende del navegador. Edge TTS requiere internet y envía la respuesta a Microsoft.</p>
+            <p class="privacy-note">El asistente evalúa cada mensaje por separado. El dictado depende del navegador. Edge TTS requiere internet y envía la respuesta a Microsoft.</p>
           </div>
         </section>
 
@@ -105,11 +105,6 @@
             <span><strong>Modelo de lenguaje</strong><small>Modelos disponibles en tu instalación de Ollama.</small></span>
             <select id="settings-model-select"></select>
           </label>
-          <div class="prompt-setting">
-            <strong>System prompt</strong>
-            <small>Se carga desde <code>backend/config.json</code>. Edita ese archivo para cambiar el comportamiento.</small>
-            <pre id="prompt-preview">Cargando configuración…</pre>
-          </div>
           <div class="settings-footer"><span id="settings-status">La selección del modelo y tema se guarda en este navegador.</span><button class="primary-button">Listo</button></div>
         </form>
       </dialog>

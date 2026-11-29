@@ -16,10 +16,10 @@ export async function fetchJson(url, options = {}) {
   return response.json()
 }
 
-export async function sendMessage(message, model, history) {
+export async function sendMessage(message, model) {
   return fetchJson('/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ message, model, history }),
+    body: JSON.stringify({ message, model }),
   })
 }
 

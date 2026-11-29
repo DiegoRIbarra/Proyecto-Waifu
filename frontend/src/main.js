@@ -86,7 +86,6 @@ async function initialize() {
     const config = await fetchJson('/api/settings')
     avatars = config.avatars
     avatarController.setAvatars(avatars)
-    byId('prompt-preview').textContent = config.system_prompt
     for (const avatar of avatars) avatarSelect.add(new Option(`${avatar.label} · ${avatar.voice_label}`, avatar.id))
     selectAvatar(getSavedAvatar(avatars))
     try {

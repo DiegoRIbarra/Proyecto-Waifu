@@ -9,7 +9,6 @@ export class ChatController {
     this.avatarProvider = avatarProvider
     this.avatarController = avatarController
     this.toast = toast
-    this.history = []
     this.busy = false
     this.form.addEventListener('submit', (event) => this.submit(event))
     this.input.addEventListener('keydown', (event) => {
@@ -60,9 +59,7 @@ export class ChatController {
       return
     }
     this.avatarController.unlock()
-    const userMessage = { role: 'user', content: message }
     this.addMessage('user', message)
-    this.history.push(userMessage)
     this.input.value = ''
     this.input.dispatchEvent(new Event('input'))
     this.setBusy(true)
@@ -71,11 +68,9 @@ export class ChatController {
       const result = await sendMessage(
         message,
         this.modelSelect.value,
-        this.history.slice(0, -1).slice(-12),
       )
       pending.remove()
       this.addMessage('assistant', result.answer, result.sources)
-      this.history.push({ role: 'assistant', content: result.answer })
       try {
         await this.avatarController.speak(result.answer, this.avatarProvider())
       } catch (error) {
@@ -83,7 +78,6 @@ export class ChatController {
       }
     } catch (error) {
       pending.remove()
-      this.history.pop()
       this.toast(error.message)
       this.addMessage('assistant', `No pude completar la consulta. ${error.message}`)
     } finally {
@@ -100,7 +94,6 @@ export class ChatController {
 
   clear() {
     this.avatarController.stop()
-    this.history = []
     this.messages.replaceChildren()
     const welcome = document.createElement('div')
     welcome.className = 'welcome-card'

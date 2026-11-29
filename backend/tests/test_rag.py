@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from backend.rag import KnowledgeIndex, load_documents
+from backend.rag import KnowledgeIndex, has_relevant_context, load_documents
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +30,12 @@ class KnowledgeIndexTests(unittest.TestCase):
     def test_empty_or_unrelated_query_has_no_matches(self):
         self.assertEqual(self.index.search(""), [])
         self.assertEqual(self.index.search("zzqxv unrelatedtoken"), [])
+
+    def test_context_must_match_multiple_terms_when_query_has_multiple_terms(self):
+        query = "capital de Japon"
+        matches = self.index.search(query)
+
+        self.assertFalse(has_relevant_context(query, matches))
 
 
 if __name__ == "__main__":

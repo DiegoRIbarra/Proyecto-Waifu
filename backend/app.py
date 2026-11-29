@@ -9,9 +9,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-from backend.rag import KnowledgeIndex, load_documents
+from backend.guardrails import blocked_response, chat_refusal
+from backend.rag import KnowledgeIndex, has_relevant_context, load_documents
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,18 +40,16 @@ app.add_middleware(
 )
 
 
-class ChatTurn(BaseModel):
-    role: str
-    content: str = Field(max_length=4000)
-
-
 class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     message: str = Field(min_length=1, max_length=4000)
     model: str = Field(min_length=1, max_length=200)
-    history: list[ChatTurn] = Field(default_factory=list, max_length=20)
 
 
 class SpeechRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     text: str = Field(min_length=1, max_length=5000)
     voice: str = Field(min_length=1, max_length=100)
 
@@ -66,7 +65,6 @@ async def settings() -> dict:
         "app_name": CONFIG["app_name"],
         "default_model": CONFIG["default_model"],
         "avatars": CONFIG["avatars"],
-        "system_prompt": CONFIG["system_prompt"],
     }
 
 
@@ -87,6 +85,13 @@ async def models() -> dict:
 @app.post("/api/chat")
 async def chat(request: ChatRequest) -> dict:
     matches = KNOWLEDGE_INDEX.search(request.message, limit=CONFIG["max_context_chunks"])
+    refusal = chat_refusal(
+        request.message,
+        has_upv_context=has_relevant_context(request.message, matches),
+    )
+    if refusal:
+        return {"answer": refusal, "sources": [], "model": request.model}
+
     context = "\n\n".join(
         f"[Fuente: {match.source} | {match.title}]\n{match.text}"
         for match, _score in matches
@@ -101,14 +106,8 @@ async def chat(request: ChatRequest) -> dict:
     else:
         system_prompt += "\n\nNo se recuperó contexto pertinente para esta consulta."
 
-    history = [
-        {"role": turn.role, "content": turn.content}
-        for turn in request.history[-12:]
-        if turn.role in {"user", "assistant"}
-    ]
     messages = [
         {"role": "system", "content": system_prompt},
-        *history,
         {"role": "user", "content": request.message},
     ]
     try:
@@ -127,6 +126,9 @@ async def chat(request: ChatRequest) -> dict:
     answer = response.json().get("message", {}).get("content", "").strip()
     if not answer:
         raise HTTPException(status_code=502, detail="Ollama devolvió una respuesta vacía.")
+    output_refusal = blocked_response(answer)
+    if output_refusal:
+        return {"answer": output_refusal, "sources": [], "model": request.model}
     sources = []
     seen_sources = set()
     for document, _score in matches:
@@ -141,6 +143,15 @@ async def speech(request: SpeechRequest) -> Response:
     allowed_voices = {avatar["voice"] for avatar in CONFIG["avatars"]}
     if request.voice not in allowed_voices:
         raise HTTPException(status_code=400, detail="La voz no está configurada para los avatares.")
+    speech_refusal = chat_refusal(
+        request.text,
+        has_upv_context=has_relevant_context(
+            request.text,
+            KNOWLEDGE_INDEX.search(request.text, limit=1),
+        ),
+    )
+    if speech_refusal:
+        raise HTTPException(status_code=400, detail="El texto no cumple con las reglas de uso.")
     audio = bytearray()
     try:
         communicator = edge_tts.Communicate(request.text, request.voice)

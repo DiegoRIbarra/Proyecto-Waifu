@@ -129,13 +129,10 @@ h1 { font-size: clamp(20px, 2vw, 25px); letter-spacing: -.04em; }
 .dialog-heading h2 { font-size: 20px; }
 .close-dialog { font-size: 22px; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 0; border-top: 1px solid var(--border); }
-.setting-row strong, .setting-row small, .prompt-setting strong, .prompt-setting small { display: block; }
-.setting-row strong, .prompt-setting strong { font-size: 12px; }
-.setting-row small, .prompt-setting small { max-width: 310px; margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.setting-row strong, .setting-row small { display: block; }
+.setting-row strong { font-size: 12px; }
+.setting-row small { max-width: 310px; margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .setting-row select { width: 135px; font-size: 10px; }
-.prompt-setting { padding: 16px 0 5px; border-top: 1px solid var(--border); }
-.prompt-setting code { color: var(--accent); }
-.prompt-setting pre { max-height: 125px; overflow: auto; padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-raised); color: var(--muted); font: 10px/1.6 'Segoe UI', sans-serif; white-space: pre-wrap; }
 .settings-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; color: var(--muted); font-size: 9px; }
 .primary-button { border: 0; border-radius: 9px; padding: 9px 16px; background: var(--accent-strong); color: white; font-size: 11px; }
 .toast { position: fixed; z-index: 10; right: 24px; bottom: 24px; max-width: min(440px, calc(100% - 48px)); padding: 13px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-raised); color: var(--text); box-shadow: var(--shadow); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
