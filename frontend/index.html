@@ -3,23 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111827" />
-    <title>Asistente UPV</title>
+    <meta name="theme-color" content="#0f1220" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23d99a2b%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2310131d%22%3EU%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="Asistente virtual de la Universidad Politécnica de Victoria" />
+    <title>Asistente UPV · Victoria e Itzel</title>
   </head>
   <body>
     <div id="app">
       <header class="topbar">
         <a class="brand" href="/" aria-label="Asistente UPV, inicio">
-          <span class="brand-mark">U</span>
-          <span><strong>Asistente UPV</strong><small>Universidad Politécnica de Victoria</small></span>
+          <span class="brand-mark" aria-hidden="true">UPV</span>
+          <span class="brand-text"><strong>Asistente UPV</strong><small>Universidad Politécnica de Victoria</small></span>
         </a>
         <div class="topbar-controls">
           <label class="model-picker">
-            <span>Modelo local</span>
+            <span>Modelo</span>
             <select id="model-select" aria-label="Modelo local"></select>
           </label>
-          <button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar tema">◐</button>
-          <button id="settings-toggle" class="icon-button" type="button" aria-label="Ver ajustes" title="Ajustes">⚙</button>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">☀</button>
+          <button id="settings-toggle" class="icon-button" type="button" aria-label="Abrir ajustes" title="Ajustes">⚙</button>
         </div>
       </header>
 
@@ -27,85 +29,98 @@
         <section class="chat-panel" aria-label="Conversación">
           <div class="conversation-heading">
             <div>
-              <p class="eyebrow">ASISTENTE VIRTUAL</p>
-              <h1>¿En qué puedo ayudarte?</h1>
-              <p class="subheading">Pregunta sobre programas, servicios y vida universitaria.</p>
+              <p class="eyebrow">Asistente virtual</p>
+              <h1 id="chat-title">¿En qué puedo ayudarte?</h1>
+              <p class="subheading">Programas, trámites, becas y vida universitaria en la UPV.</p>
             </div>
-            <button id="clear-chat" class="text-button" type="button">Nueva conversación</button>
+            <button id="clear-chat" class="ghost-button" type="button" title="Borrar la conversación">＋ Nueva conversación</button>
           </div>
-          <div id="messages" class="messages" aria-live="polite">
-            <div class="welcome-card">
-              <span class="welcome-icon">✦</span>
-              <p>Estoy aquí para orientarte con información de la UPV.</p>
-              <div class="suggestions">
-                <button type="button" data-prompt="¿Qué carreras ofrece la UPV?">Oferta educativa</button>
-                <button type="button" data-prompt="¿Dónde está la biblioteca?">Servicios del campus</button>
-                <button type="button" data-prompt="¿Cuándo inicia el próximo cuatrimestre?">Calendario escolar</button>
-              </div>
-            </div>
-          </div>
+
+          <div id="messages" class="messages" aria-live="polite"></div>
+
           <div class="composer-wrap">
             <div class="composer-tools">
               <div class="mode-switch" role="group" aria-label="Modo de entrada">
-                <button id="voice-mode" class="mode-button active" type="button" aria-pressed="true">◉ Voz</button>
+                <button id="voice-mode" class="mode-button active" type="button" aria-pressed="true">🎙 Voz</button>
                 <button id="text-mode" class="mode-button" type="button" aria-pressed="false">⌨ Escritura</button>
               </div>
-              <span id="input-status" class="input-status">Puedes editar la transcripción antes de enviarla</span>
+              <span id="input-status" class="input-status">Enter para enviar · Shift + Enter para nueva línea</span>
             </div>
             <form id="chat-form" class="composer">
-              <textarea id="message-input" rows="1" maxlength="4000" placeholder="Escribe o dicta tu pregunta..." aria-label="Tu pregunta"></textarea>
+              <textarea id="message-input" rows="1" maxlength="4000" placeholder="Escribe o dicta tu pregunta…" aria-label="Tu pregunta"></textarea>
               <button id="mic-button" class="mic-button" type="button" aria-label="Iniciar dictado" title="Dictar pregunta">🎙</button>
-              <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje">↑</button>
+              <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje" title="Enviar">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </form>
-            <p class="privacy-note">El asistente evalúa cada mensaje por separado. El dictado depende del navegador. Edge TTS requiere internet y envía la respuesta a Microsoft.</p>
+            <p class="privacy-note">Cada mensaje se evalúa por separado. No compartas datos personales. La voz usa Edge TTS (requiere internet y envía el texto de la respuesta a Microsoft).</p>
           </div>
         </section>
 
         <aside class="avatar-panel" aria-label="Asistente animada">
-          <div class="avatar-topline">
-            <span class="online-indicator"></span>
-            <span>Asistente en línea</span>
-            <button id="avatar-menu-toggle" class="avatar-more" type="button" aria-label="Seleccionar avatar">•••</button>
-          </div>
-          <div id="avatar-picker-wrap" class="avatar-picker-wrap">
-            <label for="avatar-select">Personaje y voz</label>
-            <select id="avatar-select"></select>
-            <small id="voice-label"></small>
-          </div>
+          <div class="assistant-switch" id="assistant-switch" role="radiogroup" aria-label="Elegir asistente"></div>
+
           <div class="avatar-stage">
-            <canvas id="avatar-canvas" aria-label="Avatar animado"></canvas>
+            <canvas id="avatar-canvas" aria-label="Personaje animado de la asistente"></canvas>
             <div id="avatar-placeholder" class="avatar-placeholder">
-              <span>✦</span>
+              <span class="loader" aria-hidden="true"></span>
               <p>Cargando personaje…</p>
             </div>
             <div id="speaking-indicator" class="speaking-indicator" hidden>
-              <span></span><span></span><span></span><span></span><span></span>
-              <small>Hablando</small>
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <small id="speaking-label">Hablando</small>
+              <button id="stop-speech" class="stop-speech" type="button" title="Detener la voz">■ Detener</button>
             </div>
           </div>
+
           <div class="avatar-caption">
             <strong id="avatar-name">Asistente UPV</strong>
-            <span>Lista para orientarte</span>
+            <span id="avatar-role">Lista para orientarte</span>
+            <small id="voice-label" class="voice-label"></small>
           </div>
-          <div class="connection-state"><span id="connection-dot"></span><span id="connection-label">Conectando modelo local…</span></div>
+          <div class="connection-state"><span id="connection-dot"></span><span id="connection-label">Conectando con el modelo local…</span></div>
         </aside>
       </main>
 
       <dialog id="settings-dialog" class="settings-dialog">
         <form method="dialog" class="settings-content">
           <div class="dialog-heading">
-            <div><p class="eyebrow">PREFERENCIAS</p><h2>Ajustes</h2></div>
+            <div><p class="eyebrow">Preferencias</p><h2>Ajustes</h2></div>
             <button class="icon-button close-dialog" aria-label="Cerrar ajustes">×</button>
           </div>
+
+          <h3 class="settings-section">Asistente y voz</h3>
           <label class="setting-row">
-            <span><strong>Apariencia</strong><small>Cambia entre tema claro y oscuro.</small></span>
+            <span><strong>Asistente</strong><small>Personaje que responde y habla.</small></span>
+            <select id="settings-avatar-select"></select>
+          </label>
+          <label class="setting-row">
+            <span><strong>Voz</strong><small id="voice-help">Voz de Edge TTS para esta asistente.</small></span>
+            <select id="voice-select"></select>
+          </label>
+          <label class="setting-row toggle-row">
+            <span><strong>Entonación expresiva</strong><small>Sube el tono en las preguntas, se anima al saludar y baja la voz al disculparse. También mueve al personaje.</small></span>
+            <input id="expressive-toggle" type="checkbox" role="switch" />
+          </label>
+          <label class="setting-row toggle-row">
+            <span><strong>Leer respuestas en voz alta</strong><small>Si lo apagas, puedes escucharlas con el botón «Escuchar».</small></span>
+            <input id="autospeak-toggle" type="checkbox" role="switch" />
+          </label>
+          <div class="setting-row">
+            <span><strong>Probar voz</strong><small>Escucha cómo suena la combinación elegida.</small></span>
+            <button id="test-voice" class="secondary-button" type="button">▶ Probar</button>
+          </div>
+
+          <h3 class="settings-section">General</h3>
+          <label class="setting-row">
+            <span><strong>Apariencia</strong><small>Tema claro u oscuro.</small></span>
             <select id="theme-select"><option value="dark">Oscuro</option><option value="light">Claro</option></select>
           </label>
           <label class="setting-row">
             <span><strong>Modelo de lenguaje</strong><small>Modelos disponibles en tu instalación de Ollama.</small></span>
             <select id="settings-model-select"></select>
           </label>
-          <div class="settings-footer"><span id="settings-status">La selección del modelo y tema se guarda en este navegador.</span><button class="primary-button">Listo</button></div>
+          <div class="settings-footer"><span>Las preferencias se guardan en este navegador.</span><button class="primary-button">Listo</button></div>
         </form>
       </dialog>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>

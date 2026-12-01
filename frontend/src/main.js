@@ -4,11 +4,15 @@ import { AvatarController } from './avatar.js'
 import { ChatController } from './chat.js'
 import { SpeechInput } from './speech-input.js'
 import {
+  getFlag,
   getSavedAvatar,
   getSavedTheme,
+  getVoiceFor,
   populateModels,
   saveAvatar,
   saveModel,
+  saveVoiceFor,
+  setFlag,
   setTheme,
 } from './settings.js'
 
@@ -23,30 +27,48 @@ const toast = (message) => {
 
 const modelSelect = byId('model-select')
 const settingsModelSelect = byId('settings-model-select')
-const avatarSelect = byId('avatar-select')
-const avatarController = new AvatarController(
-  byId('avatar-canvas'),
-  byId('speaking-indicator'),
-  byId('avatar-placeholder'),
-)
+const settingsAvatarSelect = byId('settings-avatar-select')
+const voiceSelect = byId('voice-select')
 
 let avatars = []
+let voiceOptions = []
 let selectedAvatar
+
+const voiceLabel = (voiceId) => voiceOptions.find((option) => option.id === voiceId)?.label ?? voiceId
+
+const avatarController = new AvatarController({
+  canvas: byId('avatar-canvas'),
+  indicator: byId('speaking-indicator'),
+  placeholder: byId('avatar-placeholder'),
+  onSpeakingChange: (speaking) => {
+    document.body.classList.toggle('is-speaking', speaking)
+    byId('avatar-role').textContent = speaking
+      ? `${selectedAvatar?.name ?? 'La asistente'} está hablando…`
+      : selectedAvatar?.role ?? 'Lista para orientarte'
+  },
+})
+
 const chat = new ChatController({
   form: byId('chat-form'),
   input: byId('message-input'),
   messages: byId('messages'),
   modelSelect,
-  avatarProvider: () => selectedAvatar,
+  getAssistant: () => selectedAvatar,
+  getVoiceOptions: (assistant) => ({
+    voice: getVoiceFor(assistant, voiceOptions),
+    expressive: getFlag('expressive'),
+    autoSpeak: getFlag('autospeak'),
+  }),
   avatarController,
   toast,
 })
 
-const input = new SpeechInput({
+const speechInput = new SpeechInput({
   input: byId('message-input'),
   button: byId('mic-button'),
   status: byId('input-status'),
   onTranscript: () => {},
+  onStart: () => avatarController.stop(),
 })
 
 function setInputMode(mode) {
@@ -59,19 +81,72 @@ function setInputMode(mode) {
   byId('message-input').placeholder = voiceMode
     ? 'Dicta o escribe tu pregunta; puedes corregirla antes de enviarla…'
     : 'Escribe tu pregunta…'
-  if (!voiceMode) input.stop()
+  if (!voiceMode) speechInput.stop()
 }
 
-function selectAvatar(avatar) {
+// Cada asistente tiene su color: lo uso como acento de toda la interfaz.
+function applyAccent(avatar) {
+  if (avatar.accent) document.documentElement.style.setProperty('--accent', avatar.accent)
+}
+
+function renderAssistantSwitch() {
+  const container = byId('assistant-switch')
+  container.replaceChildren()
+  for (const avatar of avatars) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'assistant-option'
+    button.dataset.id = avatar.id
+    button.setAttribute('role', 'radio')
+    button.style.setProperty('--option-accent', avatar.accent ?? 'var(--accent)')
+    const initial = document.createElement('span')
+    initial.className = 'assistant-initial'
+    initial.textContent = avatar.name[0]
+    const text = document.createElement('span')
+    const name = document.createElement('strong')
+    name.textContent = avatar.name
+    const role = document.createElement('small')
+    role.textContent = avatar.role
+    text.append(name, role)
+    button.append(initial, text)
+    button.addEventListener('click', () => {
+      if (avatar.id !== selectedAvatar?.id) selectAvatar(avatar, { greet: true })
+    })
+    container.append(button)
+  }
+}
+
+function refreshVoiceSelect() {
+  voiceSelect.replaceChildren()
+  for (const option of voiceOptions) voiceSelect.add(new Option(option.label, option.id))
+  voiceSelect.value = getVoiceFor(selectedAvatar, voiceOptions)
+  byId('voice-help').textContent = `Voz de ${selectedAvatar.name}. Predeterminada: ${voiceLabel(selectedAvatar.voice)}.`
+}
+
+function selectAvatar(avatar, { greet = false } = {}) {
   selectedAvatar = avatar
-  avatarSelect.value = avatar.id
-  byId('avatar-name').textContent = avatar.label
-  byId('voice-label').textContent = `Voz: ${avatar.voice_label}`
   saveAvatar(avatar)
-  avatarController.load(avatar).catch((error) => {
-    byId('avatar-placeholder').querySelector('p').textContent = `No se pudo cargar el personaje: ${error.message}`
-    toast(`Error al cargar el avatar: ${error.message}`)
-  })
+  applyAccent(avatar)
+  for (const button of byId('assistant-switch').children) {
+    const active = button.dataset.id === avatar.id
+    button.classList.toggle('active', active)
+    button.setAttribute('aria-checked', String(active))
+  }
+  settingsAvatarSelect.value = avatar.id
+  byId('avatar-name').textContent = avatar.name
+  byId('avatar-role').textContent = avatar.role
+  byId('voice-label').textContent = `${avatar.tagline} · Voz: ${voiceLabel(getVoiceFor(avatar, voiceOptions))}`
+  byId('speaking-label').textContent = `${avatar.name} está hablando`
+  byId('chat-title').textContent = `¿En qué te ayudo? Soy ${avatar.name}`
+  document.title = `${avatar.name} · Asistente UPV`
+  refreshVoiceSelect()
+  chat.refreshWelcome()
+  avatarController.load(avatar)
+    .then(() => { if (greet) avatarController.greet() })
+    .catch((error) => {
+      byId('avatar-placeholder').querySelector('p').textContent = `No se pudo cargar a ${avatar.name}: ${error.message}`
+      toast(`Error al cargar el avatar: ${error.message}`)
+    })
 }
 
 function updateConnection(connected, message) {
@@ -79,19 +154,36 @@ function updateConnection(connected, message) {
   byId('connection-label').textContent = message
 }
 
+function applyTheme(theme) {
+  setTheme(theme)
+  byId('theme-select').value = theme
+  const toggle = byId('theme-toggle')
+  toggle.textContent = theme === 'dark' ? '☀' : '☾'
+  toggle.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')
+}
+
 async function initialize() {
-  setTheme(getSavedTheme())
-  byId('theme-select').value = getSavedTheme()
+  applyTheme(getSavedTheme())
+  byId('expressive-toggle').checked = getFlag('expressive')
+  byId('autospeak-toggle').checked = getFlag('autospeak')
   try {
     const config = await fetchJson('/api/settings')
     avatars = config.avatars
-    avatarController.setAvatars(avatars)
-    for (const avatar of avatars) avatarSelect.add(new Option(`${avatar.label} · ${avatar.voice_label}`, avatar.id))
+    voiceOptions = config.voice_options ?? []
+    // Si una voz de config.json no está en la lista de opciones, la agrego para poder elegirla.
+    for (const avatar of avatars) {
+      if (!voiceOptions.some((option) => option.id === avatar.voice)) {
+        voiceOptions.push({ id: avatar.voice, label: avatar.voice_label ?? avatar.voice })
+      }
+    }
+    for (const avatar of avatars) settingsAvatarSelect.add(new Option(`${avatar.name} · ${avatar.role}`, avatar.id))
+    renderAssistantSwitch()
     selectAvatar(getSavedAvatar(avatars))
+    chat.renderWelcome()
     try {
       const result = await fetchJson('/api/models')
       populateModels([modelSelect, settingsModelSelect], result.models, config.default_model)
-      updateConnection(true, `${result.models.length} modelo(s) local(es) disponibles`)
+      updateConnection(true, `${result.models.length} modelo(s) local(es) disponible(s)`)
     } catch (error) {
       populateModels([modelSelect, settingsModelSelect], [], config.default_model)
       updateConnection(false, 'Ollama no está disponible')
@@ -100,6 +192,7 @@ async function initialize() {
   } catch (error) {
     updateConnection(false, 'No se pudo conectar con el servidor')
     byId('avatar-placeholder').querySelector('p').textContent = error.message
+    chat.renderWelcome()
     toast(error.message)
   }
 }
@@ -107,19 +200,28 @@ async function initialize() {
 byId('voice-mode').addEventListener('click', () => setInputMode('voice'))
 byId('text-mode').addEventListener('click', () => setInputMode('text'))
 byId('clear-chat').addEventListener('click', () => chat.clear())
+byId('stop-speech').addEventListener('click', () => avatarController.stop())
 byId('theme-toggle').addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
-  setTheme(theme)
-  byId('theme-select').value = theme
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
 })
-byId('theme-select').addEventListener('change', (event) => setTheme(event.target.value))
+byId('theme-select').addEventListener('change', (event) => applyTheme(event.target.value))
 byId('settings-toggle').addEventListener('click', () => byId('settings-dialog').showModal())
-byId('avatar-menu-toggle').addEventListener('click', () => {
-  byId('avatar-picker-wrap').classList.toggle('open')
+settingsAvatarSelect.addEventListener('change', () => {
+  const avatar = avatars.find((item) => item.id === settingsAvatarSelect.value)
+  if (avatar) selectAvatar(avatar, { greet: true })
 })
-avatarSelect.addEventListener('change', () => {
-  const avatar = avatars.find((item) => item.id === avatarSelect.value)
-  if (avatar) selectAvatar(avatar)
+voiceSelect.addEventListener('change', () => {
+  saveVoiceFor(selectedAvatar, voiceSelect.value)
+  byId('voice-label').textContent = `${selectedAvatar.tagline} · Voz: ${voiceLabel(voiceSelect.value)}`
+})
+byId('expressive-toggle').addEventListener('change', (event) => setFlag('expressive', event.target.checked))
+byId('autospeak-toggle').addEventListener('change', (event) => {
+  setFlag('autospeak', event.target.checked)
+  if (!event.target.checked) avatarController.stop()
+})
+byId('test-voice').addEventListener('click', () => {
+  avatarController.unlock()
+  chat.speak(selectedAvatar.greeting, selectedAvatar)
 })
 for (const select of [modelSelect, settingsModelSelect]) {
   select.addEventListener('change', () => {
@@ -128,16 +230,14 @@ for (const select of [modelSelect, settingsModelSelect]) {
     saveModel(select.value)
   })
 }
-document.querySelectorAll('[data-prompt]').forEach((button) => {
-  button.addEventListener('click', () => {
-    byId('message-input').value = button.dataset.prompt
-    byId('message-input').focus()
-  })
-})
 byId('message-input').addEventListener('input', (event) => {
   event.target.style.height = 'auto'
-  event.target.style.height = `${Math.min(event.target.scrollHeight, 140)}px`
+  event.target.style.height = `${Math.min(event.target.scrollHeight, 160)}px`
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && avatarController.speaking) avatarController.stop()
 })
 window.addEventListener('beforeunload', () => avatarController.dispose())
 
+setInputMode('voice')
 initialize()

@@ -1,9 +1,11 @@
 export class SpeechInput {
-  constructor({ input, button, status, onTranscript }) {
+  constructor({ input, button, status, onTranscript, onStart }) {
     this.input = input
     this.button = button
     this.status = status
     this.onTranscript = onTranscript
+    // Aviso a main.js cuando empieza el dictado para callar a la asistente y que el micrófono no la escuche.
+    this.onStart = onStart || (() => {})
     this.recognition = null
     this.listening = false
     this.inputPrefix = ''
@@ -49,6 +51,7 @@ export class SpeechInput {
       this.setListening(false)
     } else {
       this.input.focus()
+      this.onStart()
       try {
         this.recognition.start()
         this.setListening(true)
@@ -64,7 +67,7 @@ export class SpeechInput {
     this.button.setAttribute('aria-label', value ? 'Detener dictado' : 'Iniciar dictado')
     this.status.textContent = value
       ? 'Escuchando… Puedes corregir el texto antes de enviarlo.'
-      : 'Puedes editar la transcripción antes de enviarla'
+      : 'Enter para enviar · Shift + Enter para nueva línea'
   }
 
   stop() {

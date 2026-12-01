@@ -1,42 +1,47 @@
+async function errorDetail(response, fallback) {
+  try {
+    const body = await response.json()
+    return body.detail || fallback
+  } catch {
+    // Si el servidor no manda JSON, me quedo con el estado HTTP como mensaje.
+    return fallback
+  }
+}
+
 export async function fetchJson(url, options = {}) {
   const response = await fetch(url, {
     headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
   })
   if (!response.ok) {
-    let detail = `Solicitud fallida (${response.status})`
-    try {
-      const body = await response.json()
-      detail = body.detail || detail
-    } catch {
-      // Keep the HTTP status as the user-facing error when no JSON body exists.
-    }
-    throw new Error(detail)
+    throw new Error(await errorDetail(response, `Solicitud fallida (${response.status})`))
   }
   return response.json()
 }
 
-export async function sendMessage(message, model) {
+export async function sendMessage(message, model, assistant) {
   return fetchJson('/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ message, model }),
+    body: JSON.stringify({ message, model, assistant }),
   })
 }
 
-export async function requestSpeech(text, voice) {
+export async function requestSpeechPlan(text, assistant, expressive) {
+  return fetchJson('/api/speech/plan', {
+    method: 'POST',
+    body: JSON.stringify({ text, assistant, expressive }),
+  })
+}
+
+export async function requestSpeech(text, voice, tone, assistant, signal) {
   const response = await fetch('/api/speech', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, voice }),
+    body: JSON.stringify({ text, voice, tone, assistant }),
+    signal,
   })
   if (!response.ok) {
-    let detail = `No se pudo generar audio (${response.status})`
-    try {
-      detail = (await response.json()).detail || detail
-    } catch {
-      // Keep the HTTP status as the user-facing error when no JSON body exists.
-    }
-    throw new Error(detail)
+    throw new Error(await errorDetail(response, `No se pudo generar audio (${response.status})`))
   }
   return response
 }
