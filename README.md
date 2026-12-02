@@ -2,12 +2,14 @@
 
 Aplicación local de chat con RAG sobre `base-conocimiento/`, selector de modelos locales de Ollama y dos asistentes LivLiv animadas: **Victoria** (asesora académica) e **Itzel** (guía estudiantil). La respuesta se muestra con formato en el chat y se reproduce con Edge TTS, con entonación expresiva y sincronización labial del reproductor LivLiv.
 
+El reporte de trabajo del proyecto está en [`Reporte_Asistente_Virtual_UPV.pdf`](Reporte_Asistente_Virtual_UPV.pdf).
+
 ## Asistentes
 
-| Asistente | Rol | Voz predeterminada | Personalidad |
-|---|---|---|---|
-| **Victoria** (`1115-589296.livliv`) | Asesora académica: trámites, posgrado y orientación académica | `es-US-PalomaNeural` (español latino), velocidad -4 %, tono -2 Hz | Tranquila, profesional y cálida |
-| **Itzel** (`1115-e17e07.livliv`) | Guía estudiantil: vida en el campus, becas y servicios | `es-CO-SalomeNeural` (Colombia), velocidad +4 %, tono +10 Hz | Enérgica y cercana, como una compañera de semestres avanzados |
+| Asistente | Rol | Voz predeterminada | Personalidad | Color |
+|---|---|---|---|---|
+| **Victoria** (`1115-589296.livliv`) | Asesora académica: trámites, posgrado y orientación académica | `es-US-PalomaNeural` (español latino), velocidad -4 %, tono -2 Hz | Tranquila, profesional y cálida | Guinda `#8a1c3c` |
+| **Itzel** (`1115-e17e07.livliv`) | Guía estudiantil: vida en el campus, becas y servicios | `es-CO-SalomeNeural` (Colombia), velocidad +4 %, tono +10 Hz | Enérgica y cercana, como una compañera de semestres avanzados | Morado `#6b3fa0` |
 
 Cada asistente tiene nombre, rol, saludo, color de acento y personalidad en `backend/config.json`. La personalidad se añade al prompt del sistema y no se envía al navegador. Desde **Ajustes** se puede cambiar la voz de cada asistente entre las opciones de `voice_options`; la elección se guarda en el navegador.
 
@@ -91,13 +93,15 @@ Los paquetes `.livliv` se sirven sin modificación para conservar sus metadatos 
 
 ## Interfaz
 
+- Paleta de la UPV (guinda y morado) en temas oscuro y claro, con fuente Plus Jakarta Sans (sin internet se usa Segoe UI).
 - Selector visible de asistente con nombre y rol; el color de acento de toda la interfaz cambia con la asistente.
-- Bienvenida con el saludo de la asistente y sugerencias que envían la pregunta directamente.
+- Bienvenida con el saludo de la asistente y tarjetas de sugerencia con ícono que envían la pregunta directamente.
+- Íconos SVG propios en lugar de emojis, para que se vean igual en cualquier sistema.
 - Indicador animado mientras se consulta la base de conocimiento.
 - Mensajes con nombre, hora, formato (negritas, listas, tablas y enlaces) y botones **Escuchar** y **Copiar**.
 - Indicador «Victoria está hablando» con botón **Detener** (también con la tecla Esc). Al empezar a dictar, la asistente se calla para que el micrófono no la capte.
 - Ajustes reorganizados: asistente, voz, entonación expresiva, lectura automática, botón **Probar voz**, tema y modelo.
-- Textos de mayor tamaño, foco visible para teclado, soporte de `prefers-reduced-motion` y diseño adaptado a celular.
+- Textos de mayor tamaño, foco visible para teclado, soporte de `prefers-reduced-motion` y diseño adaptado a celular, con la caja de texto fija abajo.
 
 ## Pruebas
 

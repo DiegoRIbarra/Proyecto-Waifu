@@ -44,7 +44,7 @@ const avatarController = new AvatarController({
     document.body.classList.toggle('is-speaking', speaking)
     byId('avatar-role').textContent = speaking
       ? `${selectedAvatar?.name ?? 'La asistente'} está hablando…`
-      : selectedAvatar?.role ?? 'Lista para orientarte'
+      : selectedAvatar?.tagline ?? 'Lista para orientarte'
   },
 })
 
@@ -134,10 +134,10 @@ function selectAvatar(avatar, { greet = false } = {}) {
   }
   settingsAvatarSelect.value = avatar.id
   byId('avatar-name').textContent = avatar.name
-  byId('avatar-role').textContent = avatar.role
-  byId('voice-label').textContent = `${avatar.tagline} · Voz: ${voiceLabel(getVoiceFor(avatar, voiceOptions))}`
+  byId('avatar-role').textContent = avatar.tagline
+  byId('voice-label').textContent = `Voz: ${voiceLabel(getVoiceFor(avatar, voiceOptions))}`
   byId('speaking-label').textContent = `${avatar.name} está hablando`
-  byId('chat-title').textContent = `¿En qué te ayudo? Soy ${avatar.name}`
+  byId('chat-title').textContent = `Conversación con ${avatar.name}`
   document.title = `${avatar.name} · Asistente UPV`
   refreshVoiceSelect()
   chat.refreshWelcome()
@@ -158,7 +158,6 @@ function applyTheme(theme) {
   setTheme(theme)
   byId('theme-select').value = theme
   const toggle = byId('theme-toggle')
-  toggle.textContent = theme === 'dark' ? '☀' : '☾'
   toggle.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')
 }
 
@@ -212,7 +211,7 @@ settingsAvatarSelect.addEventListener('change', () => {
 })
 voiceSelect.addEventListener('change', () => {
   saveVoiceFor(selectedAvatar, voiceSelect.value)
-  byId('voice-label').textContent = `${selectedAvatar.tagline} · Voz: ${voiceLabel(voiceSelect.value)}`
+  byId('voice-label').textContent = `Voz: ${voiceLabel(voiceSelect.value)}`
 })
 byId('expressive-toggle').addEventListener('change', (event) => setFlag('expressive', event.target.checked))
 byId('autospeak-toggle').addEventListener('change', (event) => {

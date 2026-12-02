@@ -3,12 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f1220" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23d99a2b%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2310131d%22%3EU%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#140d1a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%238a1c3c%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22white%22%3EU%3C/text%3E%3C/svg%3E" />
     <meta name="description" content="Asistente virtual de la Universidad Politécnica de Victoria" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Asistente UPV · Victoria e Itzel</title>
   </head>
   <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3Z"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2ZM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+      <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6M16 6v6M2 12h20M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+    </svg>
     <div id="app">
       <header class="topbar">
         <a class="brand" href="/" aria-label="Asistente UPV, inicio">
@@ -18,10 +39,10 @@
         <div class="topbar-controls">
           <label class="model-picker">
             <span>Modelo</span>
-            <select id="model-select" aria-label="Modelo local"></select>
+            <select id="model-select" aria-label="Modelo local"><option>Cargando…</option></select>
           </label>
-          <button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">☀</button>
-          <button id="settings-toggle" class="icon-button" type="button" aria-label="Abrir ajustes" title="Ajustes">⚙</button>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema"><svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+          <button id="settings-toggle" class="icon-button" type="button" aria-label="Abrir ajustes" title="Ajustes"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></button>
         </div>
       </header>
 
@@ -30,10 +51,10 @@
           <div class="conversation-heading">
             <div>
               <p class="eyebrow">Asistente virtual</p>
-              <h1 id="chat-title">¿En qué puedo ayudarte?</h1>
+              <h1 id="chat-title">Asistente UPV</h1>
               <p class="subheading">Programas, trámites, becas y vida universitaria en la UPV.</p>
             </div>
-            <button id="clear-chat" class="ghost-button" type="button" title="Borrar la conversación">＋ Nueva conversación</button>
+            <button id="clear-chat" class="ghost-button" type="button" title="Borrar la conversación"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Nueva conversación</span></button>
           </div>
 
           <div id="messages" class="messages" aria-live="polite"></div>
@@ -41,14 +62,14 @@
           <div class="composer-wrap">
             <div class="composer-tools">
               <div class="mode-switch" role="group" aria-label="Modo de entrada">
-                <button id="voice-mode" class="mode-button active" type="button" aria-pressed="true">🎙 Voz</button>
-                <button id="text-mode" class="mode-button" type="button" aria-pressed="false">⌨ Escritura</button>
+                <button id="voice-mode" class="mode-button active" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Voz</button>
+                <button id="text-mode" class="mode-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Escritura</button>
               </div>
               <span id="input-status" class="input-status">Enter para enviar · Shift + Enter para nueva línea</span>
             </div>
             <form id="chat-form" class="composer">
               <textarea id="message-input" rows="1" maxlength="4000" placeholder="Escribe o dicta tu pregunta…" aria-label="Tu pregunta"></textarea>
-              <button id="mic-button" class="mic-button" type="button" aria-label="Iniciar dictado" title="Dictar pregunta">🎙</button>
+              <button id="mic-button" class="mic-button" type="button" aria-label="Iniciar dictado" title="Dictar pregunta"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
               <button id="send-button" class="send-button" type="submit" aria-label="Enviar mensaje" title="Enviar">
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
@@ -69,12 +90,12 @@
             <div id="speaking-indicator" class="speaking-indicator" hidden>
               <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
               <small id="speaking-label">Hablando</small>
-              <button id="stop-speech" class="stop-speech" type="button" title="Detener la voz">■ Detener</button>
+              <button id="stop-speech" class="stop-speech" type="button" title="Detener la voz"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>Detener</button>
             </div>
           </div>
 
           <div class="avatar-caption">
-            <strong id="avatar-name">Asistente UPV</strong>
+            <strong id="avatar-name" hidden>Asistente UPV</strong>
             <span id="avatar-role">Lista para orientarte</span>
             <small id="voice-label" class="voice-label"></small>
           </div>
@@ -86,7 +107,7 @@
         <form method="dialog" class="settings-content">
           <div class="dialog-heading">
             <div><p class="eyebrow">Preferencias</p><h2>Ajustes</h2></div>
-            <button class="icon-button close-dialog" aria-label="Cerrar ajustes">×</button>
+            <button class="icon-button close-dialog" aria-label="Cerrar ajustes"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
           </div>
 
           <h3 class="settings-section">Asistente y voz</h3>
@@ -108,7 +129,7 @@
           </label>
           <div class="setting-row">
             <span><strong>Probar voz</strong><small>Escucha cómo suena la combinación elegida.</small></span>
-            <button id="test-voice" class="secondary-button" type="button">▶ Probar</button>
+            <button id="test-voice" class="secondary-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Probar</button>
           </div>
 
           <h3 class="settings-section">General</h3>
@@ -118,7 +139,7 @@
           </label>
           <label class="setting-row">
             <span><strong>Modelo de lenguaje</strong><small>Modelos disponibles en tu instalación de Ollama.</small></span>
-            <select id="settings-model-select"></select>
+            <select id="settings-model-select"><option>Cargando…</option></select>
           </label>
           <div class="settings-footer"><span>Las preferencias se guardan en este navegador.</span><button class="primary-button">Listo</button></div>
         </form>

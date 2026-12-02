@@ -2,11 +2,22 @@ import { sendMessage } from './api.js'
 import { renderMarkdown, toPlainText } from './markdown.js'
 
 const SUGGESTIONS = [
-  ['Oferta educativa', '¿Qué carreras ofrece la UPV?'],
-  ['Admisión 2026', '¿Cuánto cuesta el examen de admisión y cuándo es?'],
-  ['Becas', '¿Qué becas institucionales hay y qué promedio piden?'],
-  ['Transporte', '¿Cuánto cuesta el transporte escolar y qué rutas hay?'],
+  ['Oferta educativa', '¿Qué carreras ofrece la UPV?', 'book'],
+  ['Admisión 2026', '¿Cuánto cuesta el examen de admisión y cuándo es?', 'calendar'],
+  ['Becas', '¿Qué becas institucionales hay y qué promedio piden?', 'award'],
+  ['Transporte', '¿Cuánto cuesta el transporte escolar y qué rutas hay?', 'bus'],
 ]
+
+// Íconos del sprite SVG de index.html (<symbol id="i-…">).
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('class', 'icon')
+  svg.setAttribute('aria-hidden', 'true')
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use')
+  use.setAttribute('href', `#i-${name}`)
+  svg.append(use)
+  return svg
+}
 
 const timeFormat = new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit' })
 
@@ -50,16 +61,22 @@ export class ChatController {
     badge.className = 'welcome-badge'
     badge.textContent = assistant?.name?.[0] ?? 'U'
     const title = document.createElement('h2')
-    title.textContent = assistant ? `Hola, soy ${assistant.name}` : 'Hola'
+    title.textContent = '¿En qué te ayudo hoy?'
     const text = document.createElement('p')
     text.textContent = assistant?.greeting ?? 'Estoy aquí para orientarte con información de la UPV.'
     const suggestions = document.createElement('div')
     suggestions.className = 'suggestions'
-    for (const [label, prompt] of SUGGESTIONS) {
+    for (const [label, prompt, iconName] of SUGGESTIONS) {
       const button = document.createElement('button')
       button.type = 'button'
       button.dataset.prompt = prompt
-      button.textContent = label
+      const text = document.createElement('span')
+      const strong = document.createElement('strong')
+      strong.textContent = label
+      const small = document.createElement('small')
+      small.textContent = prompt
+      text.append(strong, small)
+      button.append(icon(iconName), text)
       suggestions.append(button)
     }
     card.append(badge, title, text, suggestions)
@@ -126,7 +143,7 @@ export class ChatController {
     actions.className = 'message-actions'
     const listen = document.createElement('button')
     listen.type = 'button'
-    listen.textContent = '🔊 Escuchar'
+    listen.append(icon('speaker'), 'Escuchar')
     listen.title = 'Volver a escuchar esta respuesta'
     listen.addEventListener('click', () => {
       this.avatarController.unlock()
@@ -134,12 +151,14 @@ export class ChatController {
     })
     const copy = document.createElement('button')
     copy.type = 'button'
-    copy.textContent = '⧉ Copiar'
+    const copyLabel = document.createElement('span')
+    copyLabel.textContent = 'Copiar'
+    copy.append(icon('copy'), copyLabel)
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(toPlainText(text))
-        copy.textContent = '✓ Copiado'
-        setTimeout(() => { copy.textContent = '⧉ Copiar' }, 1600)
+        copyLabel.textContent = 'Copiado'
+        setTimeout(() => { copyLabel.textContent = 'Copiar' }, 1600)
       } catch {
         this.toast('No se pudo copiar al portapapeles.')
       }
