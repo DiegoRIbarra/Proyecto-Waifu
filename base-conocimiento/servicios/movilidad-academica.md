@@ -1,8 +1,8 @@
 ---
 titulo: Movilidad académica nacional e internacional
 categoria: servicios
-fuente: Movilidad Académica (upvictoria.edu.mx/movilidad-academica); menú Vinculación Empresarial de upvictoria.edu.mx (Movilidad Académica Nacional UPP y UPQ); Maestría en Ingeniería — vinculación; noticias UPV
-ultima_revision: 2026-11-23
+fuente: Movilidad Académica (upvictoria.edu.mx/movilidad-academica; correo movilidad@upv.edu.mx); menú Vinculación Empresarial de upvictoria.edu.mx (Movilidad Académica Nacional UPP y UPQ); Maestría en Ingeniería — vinculación; noticias UPV
+ultima_revision: 2026-12-02
 ---
 
 # Movilidad académica
@@ -55,6 +55,12 @@ Los estudiantes de la **Maestría en Ingeniería** realizan estancias de investi
 - **Instituto Tecnológico de Ciudad Victoria** (estancias para experimentación).
 - **Universidad Politécnica de San Luis Potosí** (cursos con valor curricular).
 
+## Oficina de Movilidad Académica
+
+- **Correo**: movilidad@upv.edu.mx
+- Para movilidad nacional, el procedimiento publicado indica **solicitar a la oficina de Movilidad Académica que contacte a la universidad elegida** para saber si puede recibir alumnos, o acudir personalmente a la oficina.
+- La convocatoria nacional publicada se dirigía a alumnos de **5.º cuatrimestre en adelante**, para cursar el periodo **mayo–agosto**.
+
 ## Pasos generales para solicitar movilidad
 
 1. **Infórmate** en la Dirección de Vinculación sobre las convocatorias abiertas.
@@ -87,4 +93,4 @@ Más del 50 % de los créditos del programa.
 Sí, con la Universidad Politécnica de Pachuca y la Universidad Politécnica de Querétaro.
 
 **¿Dónde pregunto?**
-En la Dirección de Vinculación de la UPV.
+En la oficina de Movilidad Académica (Dirección de Vinculación): movilidad@upv.edu.mx.

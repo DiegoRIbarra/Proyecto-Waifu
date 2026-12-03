@@ -3,8 +3,8 @@ titulo: Ingeniería en Tecnologías de la Información e Innovación Digital (IT
 categoria: oferta_educativa
 nivel: licenciatura (ingeniería)
 clave_programa: ITIID (plan 2024) / ITI (plan 2018)
-fuente: upvictoria.edu.mx (oferta educativa ITI, misión y visión ITI, cargas académicas 2026); programas de asignatura ITIID (DGUTyP, vigentes desde septiembre de 2024); Mapa curricular ITI 2018; Convocatoria de Nuevo Ingreso 2026; Eclass UPV
-ultima_revision: 2026-11-23
+fuente: upvictoria.edu.mx (oferta educativa ITI, misión y visión ITI, cargas académicas Ene–Abr 2026, programas de asignatura ITIID 2024 publicados en wp-content/uploads/2024/10); mapa curricular nacional ITIID 2024 de la DGUTyP (publicado por la Universidad Politécnica de Sinaloa y la UT de Xicotepec); programas de asignatura ITIID (DGUTyP, vigentes desde septiembre de 2024); Mapa curricular ITI 2018; Convocatoria de Nuevo Ingreso 2026; Eclass UPV
+ultima_revision: 2026-12-02
 ---
 
 # Ingeniería en Tecnologías de la Información e Innovación Digital (ITIID)
@@ -72,30 +72,42 @@ El egresado puede desempeñarse como:
 
 Sectores: empresas de software, industria, gobierno, instituciones educativas, banca, servicios y consultoría.
 
-## Asignaturas identificadas del plan 2024 (ITIID)
+## Mapa curricular del plan 2024 (ITIID)
 
-Las asignaturas del plan 2024 tienen programas oficiales elaborados por la DGUTyP. Ejemplos confirmados:
+El plan ITIID 2024 es un plan **nacional** elaborado por la DGUTyP (vigente desde septiembre de 2024) y lo comparten las universidades politécnicas y tecnológicas que ofrecen el programa. La tabla reproduce ese mapa. Las asignaturas marcadas con ✔ tienen además su programa oficial publicado en el sitio de la UPV, con el mismo cuatrimestre.
 
-| Cuatrimestre | Asignatura | Datos |
-|---|---|---|
-| 1 | Comunicación y Habilidades Digitales | Transversal |
-| 1 | Inglés I | Nivel A1 del MCER |
-| 2 | Programación Estructurada | Específica |
-| 2 | Inglés II | — |
-| 3 | Inglés III | — |
-| 4 | Análisis y Diseño de Software (clave E-AYDS-2) | Ciclo de vida del software, diseño centrado en el usuario, interacción humano–computadora |
-| 5 | Aplicaciones Web Orientadas a Servicios (E-AWOS-2) | APIs de terceros y desarrollo de APIs propias; 5.63 créditos, 6 h/semana, 90 h |
-| 5 | Estándares y Métricas para el Desarrollo de Software (E-EMDS-2) | Calidad de software, pruebas y documentación; 5.63 créditos, 6 h/semana, 90 h |
-| 7 | Formulación de Proyectos de TI | Objetivos, factibilidad y buenas prácticas PMBOK para proyectos de investigación, desarrollo e innovación |
-| 7 | Ética y Legislación en TI | Ética profesional, códigos de ética y marco legal de TI |
-| 7 | Fundamentos de Inteligencia Artificial | — |
-| 7 | Habilidades Gerenciales | Plan de vida, planeación, herramientas de calidad y negociación |
-| 8 | Electrónica Digital (E-ELDG-3) | Sistemas digitales, álgebra booleana, circuitos combinacionales y secuenciales, microcontroladores; 75 h |
-| 8 | Optativa II: Programación Móvil Avanzada | 5.63 créditos, 6 h/semana, 90 h |
-| — | Sistemas Embebidos | Software embebido, comunicación y FPGA |
-| 10 | Estadía | Proyecto en empresa (aprox. 600 h) |
+| Cuatrimestre | Asignaturas |
+|---|---|
+| **1.º** | Inglés I · Desarrollo Humano y Valores · Fundamentos Matemáticos · Fundamentos de Redes · Física · Fundamentos de Programación · Comunicación y Habilidades Digitales |
+| **2.º** | Inglés II · Habilidades Socioemocionales y Manejo de Conflictos · Cálculo Diferencial · Conmutación y Enrutamiento de Redes · Probabilidad y Estadística · Programación Estructurada ✔ (E-PRE-1) · Sistemas Operativos |
+| **3.º** | Inglés III · Desarrollo del Pensamiento y Toma de Decisiones · Cálculo Integral · Tópicos de Calidad para el Diseño de Software · Bases de Datos · Programación Orientada a Objetos · Proyecto Integrador I |
+| **4.º** | Inglés IV · Ética Profesional · Cálculo de Varias Variables · Aplicaciones Web · Estructura de Datos · Desarrollo de Aplicaciones Móviles · Análisis y Diseño de Software ✔ (E-AYDS-2) |
+| **5.º** | Inglés V · Liderazgo de Equipos de Alto Desempeño · Ecuaciones Diferenciales · Aplicaciones Web Orientadas a Servicios ✔ (E-AWOS-2) · Bases de Datos Avanzadas · Estándares y Métricas para el Desarrollo de Software ✔ (E-EMDS-2) · Proyecto Integrador II |
+| **6.º** | **Estadía** para el título de **TSU en Desarrollo de Software Multiplataforma** |
+| **7.º** | Inglés VI · Habilidades Gerenciales · Formulación de Proyectos de Tecnología · Fundamentos de Inteligencia Artificial · Ética y Legislación en Tecnologías de la Información · Optativa I · Seguridad Informática ✔ (E-SEIN-3) |
+| **8.º** | Inglés VII · Electrónica Digital ✔ (E-ELDG-3) · Gestión de Proyectos de Tecnología · Programación para Inteligencia Artificial · Administración de Servidores · Optativa II ✔ (en la UPV: Programación Móvil Avanzada) · Informática Forense |
+| **9.º** | Inglés VIII · Internet de las Cosas · Evaluación de Proyectos de Tecnología · Ciencia de Datos ✔ (E-CIDA-3) · Tecnologías Disruptivas · Optativa III · Proyecto Integrador III |
+| **10.º** | **Estadía** para el título de **Ingeniería en Tecnologías de la Información e Innovación Digital** |
 
-> El mapa curricular completo con todas las asignaturas por cuatrimestre está publicado en www.upvictoria.edu.mx (Oferta educativa → ITIID) y en Eclass (Mapa curricular ITI).
+> Las **optativas** (I, II y III) las define cada universidad. En la UPV, la Optativa II publicada es **Programación Móvil Avanzada**. Las demás optativas y los niveles de inglés que se asignan a cada grupo se confirman en la **carga académica** del cuatrimestre.
+
+### Datos de algunas asignaturas (programas oficiales de la UPV)
+
+| Asignatura | Cuatrimestre | Créditos | Horas por semana | Horas totales | Contenido |
+|---|---|---|---|---|---|
+| Programación Estructurada | 2 | — | — | — | Estructuras de control, funciones, arreglos y archivos |
+| Análisis y Diseño de Software | 4 | — | — | — | Ingeniería de software, metodologías y modelado, diseño centrado en el usuario e interacción humano–computadora |
+| Aplicaciones Web Orientadas a Servicios | 5 | 5.63 | 6 | 90 | Estándares XML, SOAP, WSDL, UDDI y REST; consumo y desarrollo de APIs |
+| Estándares y Métricas para el Desarrollo de Software | 5 | 5.63 | 6 | 90 | Calidad de software, técnicas de prueba y documentación de la calidad |
+| Formulación de Proyectos de Tecnología | 7 | 3.75 | 4 | 60 | Inducción a proyectos de TI, investigación–desarrollo–innovación, planteamiento del problema y factibilidad |
+| Seguridad Informática | 7 | — | — | — | Ciberseguridad, dispositivos finales y plan maestro de seguridad (integridad, confidencialidad y disponibilidad) |
+| Electrónica Digital | 8 | — | — | 75 | Sistemas digitales, compuertas y álgebra booleana, circuitos combinacionales y secuenciales, microcontroladores |
+| Optativa II: Programación Móvil Avanzada | 8 | 5.63 | 6 | 90 | Técnicas avanzadas de desarrollo móvil, programación concurrente y gestión de recursos |
+| Ciencia de Datos | 9 | 5.63 | 6 | 90 | Extracción, transformación y carga de datos; análisis exploratorio; visualización (dashboards); redes neuronales convolucionales |
+
+### Grupos
+
+Los grupos se nombran **ITIID cuatrimestre-grupo**. En enero–abril de 2026, la UPV publicó cargas académicas para ITIID 1-1, 2-1, 2-2, 2-3, 4-1, 5-1 y 5-2.
 
 ### Asignaturas del plan 2018 (ITI), como referencia
 
@@ -113,6 +125,8 @@ Primer cuatrimestre: Álgebra Lineal, Expresión Oral y Escrita, Herramientas Of
 | Dr. Marco Aurelio Nuño Maganda | FPGA, sistemas computacionales y TI |
 | Dr. Said Polanco Martagón | Licenciatura en Informática; Maestría en Ingeniería; Doctorado en Ciencias Computacionales |
 
+> Publicación reciente: los profesores Jorge Arturo Hernández Almazán, Hiram Herrera Rivas y José Fidencio López Luna publicaron el libro *Sistemas de Planificación de Recursos Empresariales. Contexto Universitario e Industrial* (Alfaomega, 2025).
+
 Otros docentes que imparten en ITI/ITIID (según Eclass): Dr. Alberto García Robledo, M.C. Hugo Eduardo Treviño Rivera, Dra. Karla Esmeralda Vázquez Ortiz, Dr. Rubén Machucho Cadena, Dr. Yahir Hernández Mier, entre otros. Ver `estructurados/profesores.json`.
 
 ## Preguntas frecuentes
@@ -127,10 +141,16 @@ El TSU en Desarrollo de Software Multiplataforma, como titulación intermedia.
 ITI es el plan 2018; ITIID es el plan 2024, con enfoque en innovación digital y titulación intermedia de TSU en Desarrollo de Software Multiplataforma.
 
 **¿En qué cuatrimestre se lleva Formulación de Proyectos de TI?**
-En el séptimo cuatrimestre.
+En el séptimo cuatrimestre (en el plan 2024 se llama Formulación de Proyectos de Tecnología).
+
+**¿En qué cuatrimestre es la Estadía de TSU?**
+En el sexto cuatrimestre; la Estadía de ingeniería es en el décimo.
+
+**¿Qué materias se llevan en séptimo cuatrimestre de ITIID?**
+Inglés VI, Habilidades Gerenciales, Formulación de Proyectos de Tecnología, Fundamentos de Inteligencia Artificial, Ética y Legislación en TI, Optativa I y Seguridad Informática (mapa nacional DGUTyP).
 
 **¿Hay inglés en la carrera?**
-Sí, durante nueve cuatrimestres.
+Sí: en el plan 2024, ocho niveles (Inglés I a VIII).
 
 **¿En qué puedo trabajar?**
 Como desarrollador de software web y móvil, analista de sistemas, administrador de proyectos de TI, especialista en redes o seguridad, desarrollador de IoT o analista de datos, entre otros.

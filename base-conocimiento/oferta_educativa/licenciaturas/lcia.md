@@ -3,8 +3,8 @@ titulo: Licenciatura en Comercio Internacional y Aduanas (LCIA)
 categoria: oferta_educativa
 nivel: licenciatura
 clave_programa: LCIA
-fuente: upvictoria.edu.mx/lcia; nota POSTA de inicio de ciclo 2024-2025 (opción BIS); Convocatoria de Nuevo Ingreso Septiembre 2025 — Licenciatura opción BIS; cargas académicas Inglés Plan 24 BIS
-ultima_revision: 2026-11-23
+fuente: upvictoria.edu.mx/lcia (misión, visión, plan de estudios); programa de asignatura Envase y Embalaje 2024 (UPV); Gobierno de Tamaulipas UPV-026-2025; nota POSTA de inicio de ciclo 2024-2025 (opción BIS); Convocatoria de Nuevo Ingreso Septiembre 2025 — Licenciatura opción BIS; cargas académicas Inglés Plan 24 BIS
+ultima_revision: 2026-12-02
 ---
 
 # Licenciatura en Comercio Internacional y Aduanas (LCIA)
@@ -42,6 +42,20 @@ Formar profesionales con habilidades, destrezas y competencias para desarrollars
 - **Finanzas y derecho**: comercio exterior, derecho fiscal, contratos internacionales y formas de pago internacional.
 - **Inglés**: plan de inglés BIS (por ejemplo, Inglés III con claves LCIA-80102 y LCIA-80103).
 - **Estadía** en el décimo cuatrimestre.
+
+## Plan de estudios
+
+Cuatrimestres publicados en la página de la UPV:
+
+| Cuatrimestre | Asignaturas |
+|---|---|
+| **Propedéutico** | Cuatrimestre de inmersión en la lengua inglesa (opción BIS) |
+| **1.º** | Introducción a los Negocios Internacionales · Introducción a la Normatividad del Comercio Internacional · Introducción a la Logística · Inglés I · Fundamentos Matemáticos · Desarrollo Humano y Valores · Comunicación y Habilidades Digitales |
+| **2.º** | Mercadotecnia · Introducción al Sistema Armonizado y Merceología · Introducción a la Economía · Fundamentos de Administración · Probabilidad y Estadística · Inglés II · Habilidades Socioemocionales y Manejo de Conflictos |
+| **7.º** | Incluye **Envase y Embalaje** (clave E-EYE-3): selección del envase y embalaje para exportación e importación conforme a normas nacionales e internacionales |
+| **10.º** | Estadía |
+
+> Los demás cuatrimestres se consultan en la página del programa o en la carga académica.
 
 ## Campo laboral
 

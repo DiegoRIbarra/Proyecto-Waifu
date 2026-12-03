@@ -3,8 +3,8 @@ titulo: Maestría en Ingeniería (MI)
 categoria: oferta_educativa
 nivel: posgrado (maestría)
 clave_programa: MI
-fuente: upvictoria.edu.mx (Maestría en Ingeniería: programa, ingreso, profesores, núcleo académico, estudiantes); SECIHTI — Programas con reconocimiento en el SNP (dic. 2025); Gobierno de Tamaulipas (comunicado UPV-025-2025); Tarifas escolares
-ultima_revision: 2026-11-23
+fuente: upvictoria.edu.mx (Maestría en Ingeniería: programa, ingreso, profesores, núcleo académico, estudiantes; Dirección de Posgrado); Plan de Estudios de la Maestría en Ingeniería (documento PNPC, 2013); SECIHTI — Programas con reconocimiento en el SNP (dic. 2025); Gobierno de Tamaulipas (comunicado UPV-025-2025); Tarifas escolares
+ultima_revision: 2026-12-02
 ---
 
 # Maestría en Ingeniería (MI)
@@ -45,22 +45,55 @@ Licenciatura en: Sistemas Computacionales, Tecnologías de la Información, Inge
 
 El egresado será capaz de identificar, analizar, modelar y resolver problemas de los sectores productivo y de servicios, para contribuir al desarrollo sustentable del país, considerando las normas internacionales de protección al medio ambiente; además, podrá incorporarse a la investigación, la docencia o el sector productivo.
 
-## Proceso de admisión (referencia de convocatorias anteriores)
+## Proceso de admisión
 
-1. **Recepción electrónica de documentos** (junio–julio).
-2. **Examen de admisión** (agosto).
-3. **Examen de inglés**.
-4. **Entrevista** con el comité académico.
-5. **Reunión del comité** para determinar a los aceptados.
-6. Inscripción e **inicio de clases en septiembre**.
+Calendario publicado en la página de *Ingreso* de la maestría (la página no indica el año; el inicio de clases coincide con el 31 de agosto, como en 2026):
 
-**Documentos habituales**: solicitud de admisión, título y cédula de licenciatura (o constancia de trámite), certificado de calificaciones, CURP, currículum, carta de exposición de motivos y cartas de recomendación. Consultar la convocatoria vigente en www.upvictoria.edu.mx (Servicios Escolares → Proceso de Inscripción Maestría).
+| Etapa | Fecha | Modalidad |
+|---|---|---|
+| 1. Recepción electrónica de documentos | 1 de junio al 17 de julio | Al correo del Dr. Enrique Rocha Rangel: erochar@upv.edu.mx |
+| 2. Examen de admisión | 6 de agosto | Google Classroom |
+| 3. Examen de inglés | 7 de agosto | En línea |
+| 4. Entrevista | 12 y 13 de agosto | En línea |
+| 5. Reunión del comité para decidir a los aceptados | 18 de agosto | En línea |
+| 6. Resultados | 21 de agosto | Vía electrónica |
+| 7. Inscripción | 28 de agosto | Servicios Escolares |
+| 8. Inicio de clases | 31 de agosto | Presencial |
+
+**Requisitos de ingreso** (Dirección de Posgrado):
+
+- Solicitud de admisión (**Formato A-1**).
+- Carta de exposición de motivos (**Formato A-2**).
+- Copia del título, certificado y cédula de licenciatura.
+- Dos cartas de recomendación académica (**Formato A-3**).
+- Currículum vítae con documentación probatoria.
+- Acta de nacimiento y CURP.
+- Dos fotografías tamaño infantil.
+- Cursar y aprobar los cursos propedéuticos, cuando el comité lo indique.
+
+Además, el perfil de ingreso pide habilidad para plantear, analizar y resolver problemas reales, **conocimientos sólidos de matemáticas**, responsabilidad, disciplina, honestidad, organización, perseverancia y creatividad.
+
+## Estructura del plan de estudios
+
+| Bloque | Asignaturas | Créditos |
+|---|---|---|
+| Transversales | 4 | 45 |
+| Optativas | 8 | 37 |
+| Seminarios de investigación | 4 | 24 |
+| **Total** | **16** | **106** |
+
+## Historia del programa
+
+- Inició en **2009**. Generaciones con número de alumnos: 2009 (22), 2010 (18), 2011 (18), 2012 (19), 2013 (6), 2014 (19), 2015 (12), 2016 (6).
+- En 2008 el PROMEP reconoció a la UPV dos cuerpos académicos en formación: *Automatización y Control de Sistemas Mecatrónicos* y *Sistemas Inteligentes Aplicados a la Medicina*.
+- Líneas anteriores del programa: desarrollo de sistemas electrónicos y computacionales para el procesamiento de información; desarrollo de procesos de manufactura y materiales avanzados; instrumentación, física e ingeniería biomédica.
+- La **17.ª generación** inició el 2 de septiembre de 2025, junto con el primer doctorado.
 
 ## Costos (tarifas UPV)
 
 | Concepto | Monto (MXN) |
 |---|---|
-| Inscripción nivel maestría | $5,500.00 |
+| Reinscripción nivel maestría (por cuatrimestre) | $5,500.00 |
 | Reinscripción extemporánea | $6,100.00 |
 | Recursamiento de asignatura | $1,000.00 |
 | Pago cuatrimestral para el proceso de obtención de grado | $1,200.00 |
@@ -82,7 +115,7 @@ El egresado será capaz de identificar, analizar, modelar y resolver problemas d
 | Dr. Marco Aurelio Nuño Maganda | FPGA, sistemas computacionales y TI |
 | Dr. Enrique Rocha Rangel | Procesamiento y manufactura de materiales avanzados |
 | Dr. Manuel Benjamín Ortiz Moctezuma | Modelado y simulación de sistemas dinámicos, control robusto, control aplicado a energías renovables |
-| Dr. Wilian Jesús Pech Rodríguez | Energías renovables y materiales cerámicos |
+| Dr. Wilian Jesús Pech Rodríguez | Dispositivos para generar y almacenar energía eléctrica de forma sustentable (celdas de combustible y solares); electrocatalizadores para celdas de combustible y generación de hidrógeno; recubrimientos funcionales |
 | Dr. Said Polanco Martagón | Ciencias computacionales (colaborador) |
 
 ## Vinculación del posgrado
@@ -114,7 +147,7 @@ Está en el Sistema Nacional de Posgrados (referencia 002166), por lo que sus es
 Sistemas Computacionales, TI, Informática, Telemática, Industrial, Mecánica, Mecatrónica, Eléctrica, Manufactura, Electrónica o afines.
 
 **¿Cuánto cuesta la inscripción?**
-$5,500.00 MXN por cuatrimestre (tarifa publicada).
+$5,500.00 MXN por cuatrimestre (tarifa de reinscripción de maestría publicada).
 
 **¿A quién contacto?**
 Al Dr. Enrique Rocha Rangel: erochar@upv.edu.mx.

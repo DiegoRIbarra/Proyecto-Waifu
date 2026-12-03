@@ -3,8 +3,8 @@ titulo: Licenciatura en Administración (LA) — antes Licenciatura en Administr
 categoria: oferta_educativa
 nivel: licenciatura
 clave_programa: LA (antes LAYGE / LAGPyMES)
-fuente: upvictoria.edu.mx (oferta educativa Lic. en Administración y Gestión Empresarial); programas de asignatura de la Licenciatura en Administración (DGUTyP, vigentes desde septiembre de 2024); Convocatoria de Nuevo Ingreso 2026; noticias UPV
-ultima_revision: 2026-11-23
+fuente: upvictoria.edu.mx (oferta educativa Lic. en Administración y Gestión Empresarial, plan de estudios anterior; programas de asignatura 2024 de la Licenciatura en Administración); programas de asignatura de la Licenciatura en Administración (DGUTyP, vigentes desde septiembre de 2024); Convocatoria de Nuevo Ingreso 2026; noticias UPV
+ultima_revision: 2026-12-02
 ---
 
 # Licenciatura en Administración (LA)
@@ -48,6 +48,21 @@ Diseñar el funcionamiento de las pequeñas y medianas empresas (PyMES) mediante
 | Econometría | Modelos económicos aplicados a la toma de decisiones |
 | Inglés I a IX | Inglés con base en el MCER |
 
+### Otras asignaturas del plan 2024 con programa oficial
+
+- **Mercadotecnia Estratégica** (E-MEES-3): plan estratégico de mercadotecnia, análisis del mercado y sistemas de evaluación, medición y control.
+- **Fundamentos de Calidad**.
+- **Desarrollo del Pensamiento y Toma de Decisiones**: pensamiento crítico, creatividad y argumentación.
+
+Una de las competencias del plan 2024 incluye **gestionar la creación de nuevas empresas del sector de economía social y solidaria (ESS)** y aplicar técnicas de consultoría para mejorar el desempeño empresarial.
+
+### Plan anterior (LAYGE), primeros cuatrimestres
+
+| Cuatrimestre | Asignaturas |
+|---|---|
+| **1.º** | Desarrollo Humano y Valores · Expresión Oral y Escrita I · Introducción a las Matemáticas · Introducción a la Administración · Introducción a la Contabilidad · Marco Legal de las Organizaciones |
+| **2.º** | Inteligencia Emocional y Manejo de Conflictos · Matemáticas Aplicadas a la Administración · Proceso Administrativo · Contabilidad, entre otras |
+
 ## Campo ocupacional
 
 Director general · Gerente de áreas administrativas · Jefe de área · Jefe de proyectos · Consultor · Gestor de recursos · *Coach* · Asesor técnico · Emprendedor · Auditor · Capacitador · Evaluador de proyectos · Servidor público.
@@ -67,6 +82,7 @@ Sectores: PyMES y grandes empresas, sector público, organizaciones sociales, de
 | Dr. Julio César García Martínez | Lic. en Economía; Maestría en Docencia en Educación Superior; Doctorado en Ciencias Sociales | jgarciam@upv.edu.mx |
 | Dr. Víctor Manuel Martínez Rocha | Lic. en Contaduría Pública y en Economía y Finanzas; Maestría en Administración; Doctorado en Administración y Alta Dirección | vmartinezr@upv.edu.mx |
 | MD.D.E. Mariana Vázquez Loya | — | mvazquezl@upv.edu.mx |
+| Dra. Daniela Cruz Delgado | — | — |
 
 ## Preguntas frecuentes
 

@@ -2,7 +2,7 @@
 titulo: Servicios financieros — pagos, boletas, tarifas y facturación
 categoria: servicios
 fuente: Tarifas escolares (upvictoria.edu.mx/tarifas); Convocatorias de Nuevo Ingreso 2024, 2025 y 2026; Estructura Orgánica UPV (POE 25/08/2022)
-ultima_revision: 2026-11-23
+ultima_revision: 2026-12-02
 ---
 
 # Servicios financieros
@@ -20,7 +20,7 @@ Los pagos de la UPV los administra el **Departamento de Recursos Financieros**, 
 ## ¿Cómo se paga en la UPV?
 
 1. **Genera tu boleta de pago** (referencia) en **SIISU** (siisu.upvictoria.edu.mx) o espera a que te llegue por correo. Para aspirantes, la boleta del examen de admisión se envía desde **tramites.financieros@upv.edu.mx** en un plazo aproximado de 48 horas.
-2. **Paga** con la referencia en el banco o medio que indique la boleta, antes de su fecha de vencimiento.
+2. **Paga** con la referencia en el banco o medio que indique la boleta, antes de su fecha de vencimiento. Para el proceso de admisión 2026, la UPV indicó que el pago se realiza **únicamente en ventanilla de Citibanamex**, que la boleta **vence en 3 días hábiles** y que solo hay **dos oportunidades** para generarla.
 3. **Guarda el comprobante**. Algunos procesos piden enviarlo por correo; por ejemplo, el comprobante del examen de ubicación de inglés se envía a **idiomas@upv.edu.mx** el mismo día del pago.
 4. El pago se refleja en SIISU después de que el banco lo concilia; si no aparece, comunícate a Recursos Financieros con tu comprobante.
 
@@ -35,11 +35,12 @@ Montos publicados por la UPV. Pueden cambiar cada año; el monto válido es el q
 | Concepto | Monto (MXN) |
 |---|---|
 | Examen de admisión (convocatoria 2026) | $750.00 |
-| Inscripción nuevo ingreso (página Aspirantes 2026) | $2,600.00 |
-| Inscripción nivel licenciatura | $1,800.00 |
+| Inscripción al primer cuatrimestre sep–dic 2026 (nuevo ingreso) | $2,200.00 |
+| Total a pagar al inscribirse en 2026 (inscripción + servicios escolares) | $2,600.00 |
+| Reinscripción nivel licenciatura | $1,800.00 |
 | Pago cuatrimestral por servicios escolares para el proceso de egreso (TSU/PA y licenciatura) | $400.00 |
 | Reinscripción extemporánea licenciatura | $2,000.00 |
-| Inscripción nivel maestría | $5,500.00 |
+| Reinscripción nivel maestría | $5,500.00 |
 | Reinscripción extemporánea maestría | $6,100.00 |
 | Pago cuatrimestral para obtención de grado (maestría) | $1,200.00 |
 
@@ -106,7 +107,10 @@ Tener adeudos (pagos pendientes, recargos de biblioteca, material de laboratorio
 En SIISU (siisu.upvictoria.edu.mx). Para aspirantes, llega al correo registrado desde tramites.financieros@upv.edu.mx.
 
 **¿Cuánto cuesta inscribirse?**
-La página de Aspirantes 2026 indica $2,600.00 MXN para nuevo ingreso. La tarifa de inscripción de licenciatura es de $1,800.00 más $400.00 del pago cuatrimestral de servicios escolares.
+En 2026, el nuevo ingreso pagó $2,600.00 MXN: $2,200.00 de inscripción más $400.00 del pago cuatrimestral de servicios escolares. La reinscripción de licenciatura en la tabla de tarifas es de $1,800.00.
+
+**¿En qué banco se paga?**
+Para la admisión 2026, únicamente en ventanilla de Citibanamex, con la boleta generada en SIISU.
 
 **Pagué y no aparece en SIISU, ¿qué hago?**
 Espera la conciliación bancaria; si sigue sin aparecer, envía tu comprobante a tramites.financieros@upv.edu.mx.

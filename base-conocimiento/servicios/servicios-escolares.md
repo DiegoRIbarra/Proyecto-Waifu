@@ -1,8 +1,8 @@
 ---
 titulo: Servicios Escolares — admisión, inscripción, reinscripción, trámites y titulación
 categoria: servicios
-fuente: Convocatoria para Nuevo Ingreso Septiembre–Diciembre 2026 (UPV); página Aspirantes (upvictoria.edu.mx/aspirantes); Tarifas escolares (upvictoria.edu.mx/tarifas); Aviso de Privacidad Simplificado de Asuntos Escolares (SIISU)
-ultima_revision: 2026-11-23
+fuente: Convocatoria para Nuevo Ingreso Septiembre–Diciembre 2026 (UPV); Convocatoria Nuevo Ingreso Sep–Dic 2025 Licenciatura opción BIS (2.ª fecha); Convocatoria Nuevo Ingreso 2023; página Aspirantes (upvictoria.edu.mx/aspirantes); Tarifas escolares (upvictoria.edu.mx/tarifas); Aviso de Privacidad Simplificado de Asuntos Escolares (SIISU)
+ultima_revision: 2026-12-02
 ---
 
 # Servicios Escolares
@@ -70,9 +70,13 @@ La Licenciatura en Comercio Internacional y Aduanas y la Ingeniería en Manufact
 3. Capturar la información solicitada y subir los documentos digitales:
    - **CURP**.
    - **Historial académico parcial** (hasta 5º semestre, con firma y sello) o **certificado de bachillerato** concluido.
-4. Generar la **boleta de pago del examen de admisión**: **$750.00 MXN**.
-5. Servicios Escolares revisa y valida la información.
-6. Presentar el examen en la fecha y horario asignados.
+4. Generar la **boleta de pago del examen de admisión**: **$750.00 MXN**. Solo hay **dos oportunidades** para generar la boleta desde la plataforma.
+5. Pagar **únicamente en ventanilla de Citibanamex**. La boleta **vence en 3 días hábiles**.
+6. El pago se refleja en aproximadamente **48 horas hábiles**; después, el sistema asigna **día y hora** para el examen.
+7. Servicios Escolares revisa y valida la información.
+8. Presentar el examen en la fecha y horario asignados.
+
+**Criterio de admisión**: son admitidos a primer cuatrimestre quienes concluyeron el nivel medio superior y obtienen la puntuación requerida en el proceso de admisión, de acuerdo con los espacios disponibles en cada programa. En convocatorias anteriores (hasta 2023) el examen utilizado era el **EXANI-II del CENEVAL**.
 
 **Aspirantes extranjeros**: deben acreditar su estancia legal en el país, presentar el dictamen de revalidación de estudios emitido por la SEP y solicitar el registro al correo **admision@upv.edu.mx**.
 
@@ -81,8 +85,23 @@ La Licenciatura en Comercio Internacional y Aduanas y la Ingeniería en Manufact
 1. Subir a SIISU la documentación solicitada para el ingreso.
 2. Servicios Escolares valida el expediente digital.
 3. Validado el expediente, se habilita la boleta de pago de inscripción.
-4. Pagar la inscripción. La página de Aspirantes 2026 indica un **costo de inscripción de $2,600.00 MXN**. (En las convocatorias 2024 y 2025 se desglosaba como $1,800.00 de inscripción más $400.00 de pago cuatrimestral por servicios escolares.)
+4. Pagar la boleta de inscripción, que incluye dos conceptos (convocatoria 2026):
+   - **Inscripción al cuatrimestre septiembre–diciembre 2026: $2,200.00 MXN**.
+   - **Pago cuatrimestral de Servicios Escolares para el proceso de egreso: $400.00 MXN**, que se aplica también en los cuatrimestres siguientes.
+   - **Total: $2,600.00 MXN**, que es la cifra que muestra la página de Aspirantes 2026. (En 2023 la inscripción era de $1,800.00 más los mismos $400.00.)
 5. Las **becas institucionales** de nuevo ingreso se aplican según el promedio y la escuela de procedencia (ver `becas-y-apoyos.md`).
+
+### Opción BIS (Licenciatura en Comercio Internacional y Aduanas)
+
+La opción BIS (Bilingüe, Internacional y Sustentable) tiene convocatoria propia. Según la convocatoria de septiembre de 2025 (segunda fecha):
+
+- Los admitidos ingresan primero a un **cuatrimestre propedéutico de inmersión en la lengua inglesa**, y la permanencia en el programa depende de aprobarlo.
+- Fechas de ese proceso: inscripción el 13 de agosto de 2025; **curso de inducción** del 25 al 27 de agosto; publicación del horario el 29 de agosto; inicio de clases el 1 de septiembre de 2025.
+- Las convocatorias BIS de 2023 pedían además el examen de ubicación de inglés.
+
+### Curso de inducción
+
+Antes de iniciar clases, la UPV imparte un curso de inducción para el nuevo ingreso (en 2025 fue del 25 al 27 de agosto). Ahí se explican los servicios, el transporte, el reglamento y el modelo educativo.
 
 ---
 
@@ -92,6 +111,7 @@ La Licenciatura en Comercio Internacional y Aduanas y la Ingeniería en Manufact
 - Antes de cada periodo, la UPV publica en www.upvictoria.edu.mx las **cargas académicas** por grupo (por ejemplo, ITIID 1-1, ITIID 2-1) y el **proceso de reinscripción y reactivación**.
 - El alumno genera su boleta en SIISU, paga y queda reinscrito en las fechas indicadas.
 - **Reactivación**: estudiantes que dejaron de estudiar uno o más cuatrimestres pueden solicitar reincorporarse en el periodo de reinscripción.
+- **Continuidad TSU**: desde 2026 el proceso se publica como «Proceso de Reinscripción/Reactivación y Continuidad TSU» (por ejemplo, para septiembre–diciembre 2026). Aplica a quienes concluyen el TSU (sexto cuatrimestre) y continúan al nivel de ingeniería o licenciatura.
 - **Reinscripción extemporánea**: tiene un costo mayor (ver tarifas).
 
 ---
@@ -103,10 +123,11 @@ Tarifas publicadas por la UPV (tabla de tarifas escolares; pueden actualizarse c
 | Trámite | Costo (MXN) |
 |---|---|
 | Examen de admisión (2026) | $750.00 |
-| Inscripción nivel licenciatura | $1,800.00 |
+| Inscripción al primer cuatrimestre (nuevo ingreso, convocatoria 2026) | $2,200.00 |
+| Reinscripción nivel licenciatura (tabla de tarifas) | $1,800.00 |
 | Pago cuatrimestral por servicios escolares para el proceso de egreso (TSU / Profesional Asociado y Licenciatura) | $400.00 |
 | Reinscripción extemporánea nivel licenciatura | $2,000.00 |
-| Inscripción nivel maestría | $5,500.00 |
+| Reinscripción nivel maestría | $5,500.00 |
 | Reinscripción extemporánea nivel maestría | $6,100.00 |
 | Pago cuatrimestral para el proceso de obtención de grado (maestría) | $1,200.00 |
 | Recursamiento de asignatura (licenciatura) | $250.00 |
@@ -171,7 +192,10 @@ La UPV realiza el alta ante el IMSS con los datos de inscripción. Más detalles
 El 31 de agosto de 2026.
 
 **¿Cuánto cuesta el examen de admisión?**
-$750.00 MXN (convocatoria 2026).
+$750.00 MXN (convocatoria 2026). Se paga solo en ventanilla de Citibanamex y la boleta vence en 3 días hábiles.
+
+**¿Cuánto cuesta inscribirse al primer cuatrimestre?**
+$2,600.00 MXN: $2,200.00 de inscripción más $400.00 del pago cuatrimestral de servicios escolares (convocatoria 2026).
 
 **¿Dónde me registro como aspirante?**
 En siisu.upvictoria.edu.mx/aspirantes, con un correo personal.

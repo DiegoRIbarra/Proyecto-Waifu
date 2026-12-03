@@ -1,8 +1,8 @@
 ---
 titulo: Becas y apoyos para estudiantes de la UPV
 categoria: servicios
-fuente: Becas institucionales (upvictoria.edu.mx/becas-institucionales-2); Convocatorias de Nuevo Ingreso 2024-2026; nota UPV sobre Becas ITABEC "Futuro Tamaulipas" (dic. 2024); Convocatorias UPV; nota de bienvenida UPV (2016); SECIHTI
-ultima_revision: 2026-11-23
+fuente: Becas institucionales (upvictoria.edu.mx/becas-institucionales-2); Informe del rector, 2.º trimestre de 2026; Convocatorias de Nuevo Ingreso 2024-2026; nota UPV sobre Becas ITABEC "Futuro Tamaulipas" (dic. 2024); Convocatorias UPV; nota de bienvenida UPV (2016); SECIHTI
+ultima_revision: 2026-12-02
 ---
 
 # Becas y apoyos
@@ -19,7 +19,9 @@ Son **descuentos sobre la inscripción o reinscripción** del cuatrimestre, seg�
 | **"Tú puedes"** | 50 % | 90 a 94 |
 | **"Cuenta conmigo"** | 30 % | 85 a 89 |
 
-**Nuevo ingreso**: se aplica según el **promedio de bachillerato y la escuela de procedencia**, de acuerdo con la convocatoria vigente.
+**Nuevo ingreso**: se aplica según el **promedio de bachillerato y la escuela de procedencia**, de acuerdo con la convocatoria vigente. La página de becas precisa que, para aspirantes de nuevo ingreso, aplica a **egresados de instituciones educativas con convenio** con la UPV.
+
+**Cobertura**: en el segundo trimestre de 2026, **827 de 1,394 estudiantes** (alrededor del 59 %) recibían algún tipo de beca.
 
 **Alumnos de reingreso**: se considera el promedio del cuatrimestre anterior y que el alumno sea regular (sin materias reprobadas ni adeudos), conforme al reglamento.
 
@@ -31,7 +33,7 @@ La UPV también ha otorgado:
 - **Becas culturales**: para participantes en grupos artísticos.
 - **Becas por convenio**: derivadas de acuerdos con instituciones, empresas o sindicatos.
 - **Becas de excelencia**: reconocimiento entregado por el Rector a estudiantes destacados.
-- **Apoyo de transporte escolar**: la tarifa del transporte escolar está subsidiada ($31.00 por viaje sencillo; ver `servicios-campus.md`).
+- **Apoyo de transporte escolar**: la tarifa del transporte escolar está subsidiada ($31.00 por viaje sencillo; ver `servicios-campus.md`). En 2016 la UPV lo describía como una beca con subsidio del 60 % del pasaje.
 
 > Las becas internas no suelen ser acumulables entre sí; consulta el reglamento.
 

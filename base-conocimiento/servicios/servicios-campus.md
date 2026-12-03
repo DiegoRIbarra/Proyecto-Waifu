@@ -1,8 +1,8 @@
 ---
 titulo: Servicios del campus — transporte, salud, IMSS, plataformas, cafetería, instalaciones y horarios
 categoria: servicios
-fuente: Rutas de Transporte Escolar 2024 (UPV/Transpaís); Unidad de Salud Estudiantil (upvictoria.edu.mx/salud-estudiantil); Registro del Servicio Médico del IMSS (upvictoria.edu.mx/imss); Tarifas escolares; menú Servicios de upvictoria.edu.mx; nota de inicio de ciclo 2024-2025
-ultima_revision: 2026-11-23
+fuente: Rutas de Transporte Escolar 2024 (UPV/Transpaís); Plan de Estudios de la Maestría en Ingeniería (descripción del campus); comunicados UPV-003-2026 (dinamómetro) y UPV-002-2026 (vacunación); Unidad de Salud Estudiantil (upvictoria.edu.mx/salud-estudiantil); Registro del Servicio Médico del IMSS (upvictoria.edu.mx/imss); Tarifas escolares; menú Servicios de upvictoria.edu.mx; nota de inicio de ciclo 2024-2025
+ultima_revision: 2026-12-02
 ---
 
 # Servicios del campus
@@ -41,6 +41,10 @@ La UPV, mediante convenio con la empresa **Transpaís**, ofrece transporte para 
 | 2. Av. Lázaro Cárdenas | Tienda Grand Libertad | 06:00 | 06:10 |
 | 3. Blvd. Adolfo López Mateos | Walmart | 06:05 | 06:15 |
 | 4. Blvd. Adolfo López Mateos | Soriana Verde | 06:08 | 06:18 |
+| 5. Blvd. Hombres Ilustres | Citi Club | 06:13 | 06:23 |
+| 6. Blvd. Fidel Velázquez | (ver documento oficial) | — | — |
+
+Historia del apoyo: en 2016 la UPV lo describía como una «quinta beca» de transporte, con un subsidio del 60 % del pasaje en autobuses climatizados de una empresa independiente.
 
 > Las rutas, paradas y horarios se actualizan cada cuatrimestre. Consulta la versión vigente en www.upvictoria.edu.mx (Servicios → Rutas de Transporte). Aborda solo en las **paradas autorizadas**.
 
@@ -53,6 +57,7 @@ La UPV, mediante convenio con la empresa **Transpaís**, ofrece transporte para 
 - **Atención médica** de primer contacto y primeros auxilios.
 - **Atención psicológica** y orientación.
 - Pláticas de **promoción de la salud** (por ejemplo, prevención del cáncer de mama, prevención de la violencia en el noviazgo).
+- **Jornadas de vacunación**: en enero de 2026 se realizó la primera jornada del año para estudiantes, docentes y personal administrativo.
 - **Canalización** al IMSS u otras instituciones cuando se requiere.
 
 **Metas**: control sanitario de las instalaciones, que el **100 % de los alumnos tengan su alta en el IMSS** y que todos participen en alguna actividad deportiva o de fomento a la salud.
@@ -83,12 +88,13 @@ La UPV publica un manual de registro en www.upvictoria.edu.mx (Servicios → Reg
 
 ## 7. Instalaciones y servicios generales
 
-- **Edificios de docencia** con aulas (ver `estructurados/edificios.json`).
-- **Laboratorios y talleres** especializados por carrera (Departamento de Talleres).
+- **Cinco edificios** con aulas, laboratorios y talleres (Secretaría Académica, 2025). El primero, **Docencia tipo 1**, opera desde noviembre de 2009: 14 aulas para 30 alumnos cada una, sala de cómputo, laboratorio de idiomas, biblioteca virtual, *site* de telecomunicaciones, auditorio para 98 personas, cuatro áreas de laboratorios básicos y oficinas de Rectoría, todo climatizado. Después se construyeron los edificios de **Laboratorios y Talleres tipo 1** y **tipo 2**, la **Biblioteca** y la **Cafetería** (ver `estructurados/edificios.json`).
+- **Laboratorios y talleres** especializados por carrera (Departamento de Talleres). Ejemplo: el taller de Sistemas Automotrices cuenta con un **dinamómetro automotriz**, reinaugurado en febrero de 2026, que mide el torque y la potencia del motor a distintas revoluciones.
+- **Laboratorios de cómputo**: para entrar en horario libre se requiere **credencial vigente**; mochilas, alimentos y bebidas se dejan en el área asignada (Reglamento del Centro de Cómputo).
 - **Biblioteca** (ver `biblioteca.md`).
-- **Cafeterías**: el campus cuenta con servicio de cafetería (los usuarios reportan dos).
+- **Cafetería**: edificio propio dentro del campus.
 - **Lockers**: renta de **$50.00 MXN mensuales**.
-- **Áreas deportivas**: campo de fútbol de pasto sintético y cancha techada de usos múltiples.
+- **Áreas deportivas**: cancha de fútbol rápido de pasto sintético y cancha techada de usos múltiples.
 - **Áreas verdes** y espacios comunes.
 
 ## 8. Protección civil y seguridad

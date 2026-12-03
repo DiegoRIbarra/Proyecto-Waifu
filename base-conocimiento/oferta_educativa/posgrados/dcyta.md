@@ -4,7 +4,7 @@ categoria: oferta_educativa
 nivel: posgrado (doctorado)
 clave_programa: DCyTA
 fuente: Gobierno del Estado de Tamaulipas (comunicados UPV del 20/08/2025 y UPV-025-2025 del 02/09/2025); La Verdad (20/08/2025 y 02/09/2025); upvictoria.edu.mx (aviso de la segunda generación, mayo de 2026)
-ultima_revision: 2026-11-23
+ultima_revision: 2026-12-02
 ---
 
 # Doctorado en Ciencias y Tecnologías Avanzadas (DCyTA)
@@ -16,7 +16,8 @@ ultima_revision: 2026-11-23
 | Nombre | Doctorado en Ciencias y Tecnologías Avanzadas |
 | Grado | Doctor(a) en Ciencias y Tecnologías Avanzadas |
 | Orientación | Investigación |
-| Inicio | **2 de septiembre de 2025** (primer doctorado de la UPV) |
+| Anuncio | 20 de agosto de 2025, por la Secretaría Académica |
+| Inicio | **2 de septiembre de 2025** (primer doctorado de la UPV), junto con la 17.ª generación de la Maestría en Ingeniería |
 | Primera generación | **13 estudiantes** |
 | Duración | **4 años** |
 | Segunda generación | La UPV abrió la **recepción de documentos para la segunda generación (2026)**, anunciada por el Rector en mayo de 2026 |
@@ -33,7 +34,7 @@ Formar investigadores altamente capacitados en innovación, gestión y desarroll
 1. **Mecatrónica y ciencias computacionales**
 2. **Nanotecnología y materiales avanzados**
 
-Son las mismas líneas que cultiva la Maestría en Ingeniería, de modo que hay continuidad entre ambos programas.
+Son las mismas líneas que cultiva la Maestría en Ingeniería, de modo que hay continuidad entre ambos programas. La UPV señala que estos campos benefician a industrias, fábricas, empresas y dependencias de Tamaulipas.
 
 ## Perfil de ingreso
 

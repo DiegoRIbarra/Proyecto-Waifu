@@ -1,8 +1,8 @@
 ---
 titulo: Vinculación, Estancias, Estadía, bolsa de trabajo y egresados
 categoria: servicios
-fuente: Estructura Orgánica UPV (POE 25/08/2022); páginas de programas educativos y de la Maestría en Ingeniería (upvictoria.edu.mx); menú Servicios (Bolsa de trabajo); noticias UPV sobre Estadías
-ultima_revision: 2026-11-23
+fuente: Estructura Orgánica UPV (POE 25/08/2022); Informe del rector, 2.º trimestre de 2026 (Noticiero de Victoria); comunicado UPV-006-2026 (CANACO); Hoy Tamaulipas (27/05/2026); notas UPV mayo–junio de 2026; páginas de programas educativos y de la Maestría en Ingeniería (upvictoria.edu.mx); menú Servicios (Bolsa de trabajo); noticias UPV sobre Estadías
+ultima_revision: 2026-12-02
 ---
 
 # Vinculación y egresados
@@ -69,6 +69,9 @@ El Departamento de Seguimiento a Egresados aplica encuestas para conocer la **em
 
 ### Indicadores conocidos
 
+- **Institucional**: el **78 %** de los egresados se incorpora al mercado laboral o cursa un posgrado (informe del rector, 2026).
+- **Graduación 2026**: la Generación 2022-2026 se graduó el 30 de septiembre de 2026; el padrino fue el secretario de Innovación e Inteligencia Digital del Gobierno de Tamaulipas, Edwin Tuexi Amaro.
+
 - **Maestría en Ingeniería**: el 92 % de los egresados trabaja o estudia un doctorado; el 83 % encontró trabajo en menos de 3 meses; el 72 % realiza funciones de investigación.
 
 ### Trámites para egresados
@@ -91,12 +94,26 @@ El Departamento de Seguimiento a Egresados aplica encuestas para conocer la **em
 
 ## 5. Convenios y vinculación institucional
 
-La UPV mantiene convenios con:
+La UPV reporta **220 convenios de colaboración** con el sector productivo, dependencias de gobierno, centros de trabajo e instituciones de investigación (2026). El Director de Vinculación es **Othón Cano Garza**.
+
+Convenios y alianzas recientes:
+
+| Fecha | Aliado | Alcance |
+|---|---|---|
+| Marzo de 2026 | **CANACO Victoria** (Cámara Nacional de Comercio) | Prácticas profesionales y posible empleo en cualquiera de sus **1,600 empresas afiliadas**; impulso al emprendimiento. |
+| Mayo de 2026 | **SALVACON** | Contrato de comodato para crear un **Centro de Formación de la Industria Eólica**; la UPV imparte además un diplomado en aerogeneradores. |
+| Mayo–junio de 2026 | **Comisión de Parques y Biodiversidad de Tamaulipas** | Convenio específico de colaboración. |
+| 2026 | **Agencia de Innovación Digital** del Gobierno del Estado | Proyectos conjuntos de inteligencia artificial. |
+| 2026 | **Tamux** | Participación de estudiantes en proyectos de mantenimiento, innovación y tecnología. |
+| 2026 | **CINVESTAV** e **Instituto Politécnico Nacional** | Fortalecimiento de áreas tecnológicas. |
+
+Las Estadías, que antes se hacían sobre todo en empresas, ahora también se realizan en dependencias del gobierno estatal.
+
+Otros convenios:
 
 - **Empresas** de la región para Estancias, Estadías y proyectos (sector automotriz, manufactura, TI, energía y servicios).
 - **Instituciones educativas**: por ejemplo, el Convenio General de Colaboración entre la UPV y la **UTM**, ampliado a tres años en enero de 2020.
 - **Centros de investigación**: CINVESTAV, CICESE, COTACYT, Hospital Regional de Alta Especialidad.
-- **Industria eólica**: contrato de comodato con la empresa SALVACON para crear un Centro de Formación de la Industria Eólica.
 
 ---
 

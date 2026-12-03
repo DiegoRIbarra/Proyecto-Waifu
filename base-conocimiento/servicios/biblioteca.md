@@ -1,13 +1,13 @@
 ---
 titulo: Biblioteca y recursos de información
 categoria: servicios
-fuente: upvictoria.edu.mx (Biblioteca virtual, Reglamento de biblioteca, Tarifas escolares); programas de asignatura UPV (referencias a la Biblioteca Digital ECEST); descripción de instalaciones del campus
-ultima_revision: 2026-11-23
+fuente: upvictoria.edu.mx (Biblioteca virtual, Reglamento de biblioteca, Tarifas escolares, enlace CONRICYT); Plan de Estudios de la Maestría en Ingeniería (descripción del campus); nota de bienvenida UPV 2016; programas de asignatura UPV (referencias a la Biblioteca Digital ECEST); descripción de instalaciones del campus
+ultima_revision: 2026-12-02
 ---
 
 # Biblioteca
 
-La UPV cuenta con un **edificio de biblioteca** dentro del campus, con acervo impreso y acceso a recursos digitales para estudiantes, docentes e investigadores.
+La UPV cuenta con un **edificio de biblioteca** dentro del campus (construido entre 2009 y 2016, después del edificio de Docencia tipo 1, que alberga la **biblioteca virtual**), con acervo impreso y acceso a recursos digitales para estudiantes, docentes e investigadores.
 
 ## Servicios
 
@@ -17,6 +17,7 @@ La UPV cuenta con un **edificio de biblioteca** dentro del campus, con acervo im
 | **Préstamo a domicilio** | Préstamo de libros por tiempo limitado a usuarios con credencial vigente. |
 | **Consulta de bibliografía de asignaturas** | Los libros que aparecen en los programas de estudio de cada asignatura. |
 | **Biblioteca virtual** | Acceso a recursos electrónicos desde la página de la UPV (Servicios → Biblioteca virtual). |
+| **CONRICYT** | Consorcio Nacional de Recursos de Información Científica y Tecnológica: acceso a revistas y bases de datos científicas. La página de la UPV incluye el enlace en su menú. |
 | **Biblioteca Digital ECEST** | Biblioteca Digital del Espacio Común de Educación Superior Tecnológica: www.bibliotecaecest.mx. Los programas de asignatura de la UPV la recomiendan para consultar bibliografía adicional. |
 | **Espacios de estudio** | Áreas para estudio individual y en equipo. |
 | **Consulta de tesis** | Tesis y trabajos de posgrado (Maestría en Ingeniería). |

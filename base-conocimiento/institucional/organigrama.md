@@ -1,8 +1,8 @@
 ---
 titulo: Organigrama y estructura orgánica de la UPV
 categoria: institucional
-fuente: Acuerdo Gubernamental por el que se determina la Estructura Orgánica de la Universidad Politécnica de Victoria, Periódico Oficial del Estado de Tamaulipas, 25 de agosto de 2022; comunicados oficiales 2025-2026
-ultima_revision: 2026-11-23
+fuente: Acuerdo Gubernamental por el que se determina la Estructura Orgánica de la Universidad Politécnica de Victoria, Periódico Oficial del Estado de Tamaulipas, 25 de agosto de 2022; comunicados del Gobierno de Tamaulipas y de la UPV 2024-2026; Noticiero de Victoria (19/09/2026)
+ultima_revision: 2026-12-02
 ---
 
 # Organigrama de la Universidad Politécnica de Victoria
@@ -18,7 +18,7 @@ Junta Directiva (órgano máximo de gobierno)
 └── Rectoría
 ```
 
-- **Junta Directiva**: preside la persona titular de la Secretaría de Educación de Tamaulipas.
+- **Junta Directiva**: preside la persona titular de la Secretaría de Educación de Tamaulipas (en 2025-2026, Miguel Ángel Valdez García). En las sesiones suele asistir un representante: en la LXXII Sesión Ordinaria (septiembre de 2026) presidió Arturo García Valdez, coordinador de Organismos Públicos Descentralizados de la SET.
 - **Consejo Social**: lo preside el Rector; lo integran los secretarios académico y administrativo y diez miembros distinguidos.
 - **Consejo de Calidad**: lo preside el Rector; lo integran los secretarios académico y administrativo, los directores de división, los directores de programa y un representante del personal académico por programa educativo.
 
@@ -65,6 +65,8 @@ Junta Directiva (órgano máximo de gobierno)
 |---|---|---|
 | Inscripción, reinscripción, constancias, kárdex, certificados, titulación, bajas | Departamento de Servicios Escolares | Secretaría Académica |
 | Pagos, boletas de pago, facturas | Departamento de Recursos Financieros (correo: tramites.financieros@upv.edu.mx) | Secretaría Administrativa |
+| Movilidad académica nacional e internacional | Oficina de Movilidad Académica (correo: movilidad@upv.edu.mx) | Dirección de Vinculación |
+| Admisión de aspirantes extranjeros | Servicios Escolares (correo: admision@upv.edu.mx) | Secretaría Académica |
 | Becas institucionales, tutorías, Unidad de Salud Estudiantil, actividades culturales y deportivas | Departamento de Servicios Estudiantiles | Secretaría Académica |
 | Inglés, examen de ubicación, TOEFL / iTEP | Departamento de Idiomas (correo: idiomas@upv.edu.mx) | Secretaría Académica |
 | Estancias, Estadía, convenios con empresas | Departamento de Vinculación Empresarial | Dirección de Vinculación |
@@ -78,16 +80,31 @@ Junta Directiva (órgano máximo de gobierno)
 | Difusión, redes sociales, eventos | Dirección de Extensión Universitaria / Prensa y Difusión | Rectoría |
 | Transparencia y datos personales (derechos ARCO) | Unidad de Transparencia (ver `aviso-privacidad.md`) | Rectoría / Abogado General |
 
-## Titulares conocidos (2025-2026)
+## Titulares conocidos
 
-| Cargo | Titular | Fuente |
+Nombres tomados de comunicados oficiales; se indica la fecha más reciente en que aparecen en ese cargo.
+
+| Cargo | Titular | Última referencia |
 |---|---|---|
-| Rector | Mtro. Luis Felipe Castillo Cortés | Comunicados UPV y Gobierno de Tamaulipas, 2026 |
-| Secretaria Académica | Mtra. Estela Torres Ramírez | Comunicados de agosto–septiembre de 2025 |
-| Titular de Posgrado y de la Maestría en Ingeniería | Dr. Enrique Rocha Rangel | Comunicado de septiembre de 2025 |
-| Coordinador del Doctorado en Ciencias y Tecnologías Avanzadas | Dr. Eddie Nahúm Armendáriz Mireles | Comunicado de septiembre de 2025 |
+| Rector | Mtro. Luis Felipe Castillo Cortés | Graduación del 30 de septiembre de 2026 (ratificado por la Junta Directiva en septiembre de 2025) |
+| Encargado de la Secretaría Académica | Eduardo Maximiliano Martínez | Convenio con CANACO Victoria, 11 de marzo de 2026 |
+| Director de Vinculación | Othón Cano Garza | Convenio con CANACO Victoria, 11 de marzo de 2026 |
+| Titular de Posgrado y de la Maestría en Ingeniería | Dr. Enrique Rocha Rangel | Inicio del doctorado, septiembre de 2025 |
+| Coordinador del Doctorado en Ciencias y Tecnologías Avanzadas | Dr. Eddie Nahúm Armendáriz Mireles | Inicio del doctorado, septiembre de 2025 |
+| Jefa del Departamento de Servicios Escolares | Leydy Viridiana Rico Ortíz | Entrega de certificaciones, 27 de noviembre de 2024 |
+| Unidad de Servicios Estudiantiles | Lic. Diana Laura García Guevara | Conferencia del Día Mundial del Corazón, octubre de 2023 |
+| Directora de Extensión Universitaria | Lic. Elsa Margarita Garza Charles | Carrera 5K Jaguares, septiembre de 2022 |
 
-> Para cualquier otro titular, consultar el directorio oficial en www.upvictoria.edu.mx (sección *Nuestra universidad → Directorio*), ya que los nombramientos cambian.
+> Los cargos con referencia anterior a 2025 pueden haber cambiado. Para confirmar, consulta el directorio oficial en www.upvictoria.edu.mx (sección *Nuestra universidad → Directorio*) o llama al (834) 171 1100.
+
+### Rectores anteriores (referencia histórica)
+
+| Periodo aproximado | Titular |
+|---|---|
+| Alrededor de 2013-2016 | Mtra. Sonia Maricela Sánchez Moreno (rectora) |
+| 2022-2023 | Mtra. Abril Alejandra Ramírez Erazo (encargada del despacho) y M.A. Raúl Villanueva Niño (encargado de Rectoría y secretario administrativo, 2023) |
+| Septiembre de 2024 | M.A. Abril Alejandra Ramírez Erazo recibe nombramiento como rectora |
+| 2025-actual | Mtro. Luis Felipe Castillo Cortés |
 
 ## Nota sobre nombres de programas
 
@@ -112,3 +129,9 @@ De la Secretaría Académica.
 
 **¿Quién coordina el posgrado?**
 La Dirección de Posgrado, a cargo del Dr. Enrique Rocha Rangel (2025).
+
+**¿Quién es el director de Vinculación?**
+Othón Cano Garza (comunicado de marzo de 2026).
+
+**¿Quién está a cargo de la Secretaría Académica?**
+Desde marzo de 2026, Eduardo Maximiliano Martínez figura como encargado de la Secretaría Académica.

@@ -8,15 +8,36 @@
       "Descripción de instalaciones del campus en directorios universitarios (Infouniversitaria, Comoestudiarmx)",
       "upvictoria.edu.mx (Unidad de Salud Estudiantil, Biblioteca, Contacto)"
     ],
-    "ultima_revision": "2026-11-23",
+    "ultima_revision": "2026-12-02",
     "nota": "Los campos con valor null no se han verificado en una fuente oficial. Completar con un recorrido o con el croquis oficial del campus antes de publicarlos en el asistente.",
     "convencion_aulas": {
       "formato": "<Edificio><Piso><Número>",
       "ejemplos": [
-        {"codigo": "A208", "alias": "A8", "edificio": "A", "piso": 2, "aula": "08"},
-        {"codigo": "B203", "edificio": "B", "piso": 2, "aula": "03"},
-        {"codigo": "C200", "edificio": "C", "piso": 2, "aula": "00"},
-        {"codigo": "C203", "edificio": "C", "piso": 2, "aula": "03"}
+        {
+          "codigo": "A208",
+          "alias": "A8",
+          "edificio": "A",
+          "piso": 2,
+          "aula": "08"
+        },
+        {
+          "codigo": "B203",
+          "edificio": "B",
+          "piso": 2,
+          "aula": "03"
+        },
+        {
+          "codigo": "C200",
+          "edificio": "C",
+          "piso": 2,
+          "aula": "00"
+        },
+        {
+          "codigo": "C203",
+          "edificio": "C",
+          "piso": 2,
+          "aula": "03"
+        }
       ]
     }
   },
@@ -32,17 +53,30 @@
       "turno_matutino": "07:00-14:45",
       "turno_vespertino": "14:00-20:44",
       "duracion_sesion_minutos": 54
-    }
+    },
+    "edificios_principales": "Cinco edificios principales: Docencia tipo 1, Laboratorios y Talleres tipo 1, Laboratorios y Talleres tipo 2, Biblioteca y Cafetería",
+    "equipamiento_destacado": [
+      "Dinamómetro automotriz (reinaugurado en febrero de 2026)"
+    ]
   },
   "edificios": [
     {
       "id": "ED-A",
       "nombre": "Edificio A",
       "tipo": "Docencia",
-      "uso": ["Aulas de clase"],
-      "pisos_conocidos": [2],
-      "aulas_conocidas": ["A208 (A8)"],
-      "programas_que_lo_usan": ["ITI", "ITIID"],
+      "uso": [
+        "Aulas de clase"
+      ],
+      "pisos_conocidos": [
+        2
+      ],
+      "aulas_conocidas": [
+        "A208 (A8)"
+      ],
+      "programas_que_lo_usan": [
+        "ITI",
+        "ITIID"
+      ],
       "verificado": true,
       "notas": "En la carga académica de ITI 2-2 aparece el aula A208, también nombrada A8."
     },
@@ -50,10 +84,18 @@
       "id": "ED-B",
       "nombre": "Edificio B",
       "tipo": "Docencia",
-      "uso": ["Aulas de clase"],
-      "pisos_conocidos": [2],
-      "aulas_conocidas": ["B203"],
-      "programas_que_lo_usan": ["ISA"],
+      "uso": [
+        "Aulas de clase"
+      ],
+      "pisos_conocidos": [
+        2
+      ],
+      "aulas_conocidas": [
+        "B203"
+      ],
+      "programas_que_lo_usan": [
+        "ISA"
+      ],
       "verificado": true,
       "notas": "En la carga académica de Estancia I (ISA, mayo de 2025) aparece el aula B203."
     },
@@ -61,10 +103,21 @@
       "id": "ED-C",
       "nombre": "Edificio C",
       "tipo": "Docencia",
-      "uso": ["Aulas de clase", "Clases de inglés"],
-      "pisos_conocidos": [2],
-      "aulas_conocidas": ["C200", "C203"],
-      "programas_que_lo_usan": ["LCIA", "Inglés plan 24 BIS"],
+      "uso": [
+        "Aulas de clase",
+        "Clases de inglés"
+      ],
+      "pisos_conocidos": [
+        2
+      ],
+      "aulas_conocidas": [
+        "C200",
+        "C203"
+      ],
+      "programas_que_lo_usan": [
+        "LCIA",
+        "Inglés plan 24 BIS"
+      ],
       "verificado": true,
       "notas": "En la carga académica de Inglés Plan 24 BIS (agosto de 2025) aparecen las aulas C200 y C203."
     },
@@ -72,7 +125,12 @@
       "id": "ED-BIB",
       "nombre": "Biblioteca",
       "tipo": "Servicios académicos",
-      "uso": ["Préstamo en sala y a domicilio", "Consulta de acervo", "Biblioteca virtual", "Espacios de estudio"],
+      "uso": [
+        "Préstamo en sala y a domicilio",
+        "Consulta de acervo",
+        "Biblioteca virtual",
+        "Espacios de estudio"
+      ],
       "verificado": true,
       "notas": "La UPV cuenta con un edificio de biblioteca. Recargo por retraso: $30.00 por día. Ver servicios/biblioteca.md."
     },
@@ -80,7 +138,9 @@
       "id": "ED-LAB",
       "nombre": "Laboratorios y talleres",
       "tipo": "Laboratorios",
-      "uso": ["Prácticas de mecatrónica, manufactura, sistemas automotrices, electrónica y cómputo"],
+      "uso": [
+        "Prácticas de mecatrónica, manufactura, sistemas automotrices, electrónica y cómputo"
+      ],
       "responsable": "Departamento de Talleres (Secretaría Académica)",
       "verificado": true,
       "notas": "El campus tiene laboratorios especializados por carrera. Falta registrar el nombre y la ubicación de cada laboratorio."
@@ -89,7 +149,14 @@
       "id": "ED-ADM",
       "nombre": "Área administrativa",
       "tipo": "Administración",
-      "uso": ["Rectoría", "Secretaría Académica", "Secretaría Administrativa", "Servicios Escolares", "Recursos Financieros", "Vinculación"],
+      "uso": [
+        "Rectoría",
+        "Secretaría Académica",
+        "Secretaría Administrativa",
+        "Servicios Escolares",
+        "Recursos Financieros",
+        "Vinculación"
+      ],
       "verificado": false,
       "notas": "Las áreas existen según el organigrama oficial; su ubicación física exacta dentro del campus está por confirmar."
     },
@@ -97,7 +164,11 @@
       "id": "ED-USE",
       "nombre": "Unidad de Salud Estudiantil",
       "tipo": "Salud",
-      "uso": ["Atención médica", "Atención psicológica", "Promoción de la salud"],
+      "uso": [
+        "Atención médica",
+        "Atención psicológica",
+        "Promoción de la salud"
+      ],
       "responsable": "Departamento de Servicios Estudiantiles",
       "verificado": true,
       "notas": "Ubicación exacta dentro del campus por confirmar. En emergencias, llamar al 911."
@@ -106,7 +177,9 @@
       "id": "ED-CAF",
       "nombre": "Cafetería",
       "tipo": "Alimentos",
-      "uso": ["Venta de alimentos y bebidas"],
+      "uso": [
+        "Venta de alimentos y bebidas"
+      ],
       "cantidad": 2,
       "verificado": false,
       "notas": "Directorios universitarios mencionan una cafetería moderna; opiniones de usuarios reportan dos cafeterías."
@@ -115,7 +188,11 @@
       "id": "ED-DEP-1",
       "nombre": "Cancha techada de usos múltiples",
       "tipo": "Deportivo",
-      "uso": ["Básquetbol", "Voleibol", "Eventos"],
+      "uso": [
+        "Básquetbol",
+        "Voleibol",
+        "Eventos"
+      ],
       "verificado": true,
       "notas": null
     },
@@ -123,7 +200,9 @@
       "id": "ED-DEP-2",
       "nombre": "Campo de fútbol",
       "tipo": "Deportivo",
-      "uso": ["Fútbol"],
+      "uso": [
+        "Fútbol"
+      ],
       "superficie": "Pasto sintético",
       "verificado": true,
       "notas": null
@@ -141,7 +220,9 @@
       "id": "ED-TRANS",
       "nombre": "Parada del transporte escolar",
       "tipo": "Servicios generales",
-      "uso": ["Ascenso y descenso del transporte escolar (Transpaís)"],
+      "uso": [
+        "Ascenso y descenso del transporte escolar (Transpaís)"
+      ],
       "verificado": false,
       "notas": "Rutas 2024: Ruta 01 Libertad y Ruta 02 Tamatán. Costo: $31.00 por viaje sencillo."
     },
@@ -149,9 +230,57 @@
       "id": "ED-LOCK",
       "nombre": "Lockers",
       "tipo": "Servicios generales",
-      "costo_mensual_mxn": 50.00,
+      "costo_mensual_mxn": 50.0,
       "verificado": true,
       "notas": "Renta mensual según la tabla de tarifas escolares."
+    },
+    {
+      "id": "ED-DOC1",
+      "nombre": "Unidad de Docencia tipo 1",
+      "tipo": "Docencia y administración",
+      "uso": [
+        "14 aulas de 30 alumnos",
+        "Sala de cómputo",
+        "Laboratorio de idiomas",
+        "Biblioteca virtual",
+        "Site de telecomunicaciones",
+        "Auditorio de 98 butacas",
+        "4 laboratorios de ciencias básicas",
+        "Oficinas de Rectoría y administración"
+      ],
+      "verificado": true,
+      "notas": "Primer edificio del campus en TECNOTAM; inaugurado en noviembre de 2009. La correspondencia exacta con las letras de aula (A, B, C) se identificó en las cargas académicas, no en un plano oficial."
+    },
+    {
+      "id": "ED-LT1",
+      "nombre": "Laboratorios y Talleres tipo 1",
+      "tipo": "Laboratorios",
+      "uso": [
+        "Laboratorios y talleres de ingeniería"
+      ],
+      "verificado": true,
+      "notas": "Edificio de laboratorios y talleres reportado por la UPV y el Gobierno de Tamaulipas."
+    },
+    {
+      "id": "ED-LT2",
+      "nombre": "Laboratorios y Talleres tipo 2",
+      "tipo": "Laboratorios",
+      "uso": [
+        "Talleres de manufactura, mecatrónica y automotriz"
+      ],
+      "verificado": true,
+      "notas": "Aquí se ubica el taller automotriz con el dinamómetro reinaugurado en febrero de 2026 (ubicación del dinamómetro: confirmar)."
+    },
+    {
+      "id": "ED-DEP",
+      "nombre": "Áreas deportivas",
+      "tipo": "Deportes",
+      "uso": [
+        "Cancha de fútbol rápido",
+        "Cancha techada (usos múltiples)"
+      ],
+      "verificado": true,
+      "notas": "La Carrera 5K Jaguares se organiza en torno al campus."
     }
   ]
 }

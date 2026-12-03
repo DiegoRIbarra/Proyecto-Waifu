@@ -2,7 +2,7 @@
 titulo: Idiomas (inglés), programas BIS, actividades culturales y deportivas
 categoria: servicios
 fuente: Programas de asignatura Inglés I–III (DGUTyP, sept. 2024); Manual de Inglés VI (Academia Nacional de Inglés); Tarifas escolares; Convocatorias de Nuevo Ingreso 2025-2026 (opción BIS); Vida Estudiantil (upvictoria.edu.mx); Convocatorias UPV; noticias UPV y Gobierno de Tamaulipas
-ultima_revision: 2026-11-23
+ultima_revision: 2026-12-02
 ---
 
 # Idiomas y cultura
@@ -14,7 +14,7 @@ El inglés es **obligatorio** en todos los programas. Lo coordina el **Departame
 | Dato | Detalle |
 |---|---|
 | Correo | idiomas@upv.edu.mx |
-| Duración | En el subsistema de Universidades Politécnicas, el inglés se cursa durante **nueve cuatrimestres** (Inglés I a Inglés IX). |
+| Duración | **Planes 2024** (vigentes desde septiembre de 2024): **ocho niveles**, Inglés I a Inglés VIII. Se cursan del 1.º al 5.º cuatrimestre (I–V) y del 7.º al 9.º (VI–VIII); el 6.º y el 10.º cuatrimestre son de Estadía. **Planes anteriores** (por ejemplo, ITI 2018): nueve niveles, Inglés I a Inglés IX. |
 | Referencia | **Marco Común Europeo de Referencia (MCER)**: Inglés I parte del nivel **A1 (usuario básico)** y los niveles avanzan progresivamente. |
 | Enfoque | Comunicativo: comprensión auditiva, lectura, expresión oral y escrita; aprendizaje cooperativo, situado y con tecnología. |
 
@@ -53,10 +53,10 @@ La UPV también ha certificado a sus profesores en la enseñanza de contenidos e
 
 La UPV oferta algunos programas en la **opción BIS** (Bilingüe, Internacional y Sustentable), en la que una parte importante de las clases se imparte **en inglés**:
 
-- **Ingeniería en Manufactura Avanzada BIS** (antes Tecnologías de Manufactura BIS).
-- **Licenciatura en Comercio Internacional y Aduanas BIS**.
+- **Licenciatura en Comercio Internacional y Aduanas BIS**: es el programa BIS vigente que reporta la Secretaría Académica para el ciclo 2025-2026.
+- **Ingeniería en Tecnologías de Manufactura / Manufactura Avanzada BIS**: se ofertó en ciclos anteriores (aparece en la oferta 2024-2025).
 
-Los programas BIS tienen **convocatoria de admisión propia** y suelen incluir un periodo intensivo de inglés al inicio. Los grupos BIS cursan el **plan de inglés 24 BIS**.
+Los programas BIS tienen **convocatoria de admisión propia**. Los admitidos cursan primero un **cuatrimestre propedéutico de inmersión en la lengua inglesa** y su permanencia depende de aprobarlo. Los grupos BIS cursan el **plan de inglés 24 BIS**. El modelo BIS se presentó a los rectores del subsistema de Universidades Tecnológicas y Politécnicas de Tamaulipas en 2017.
 
 ## 3. Vida estudiantil, cultura y deporte
 
@@ -67,6 +67,7 @@ La UPV promueve la formación integral con actividades culturales y deportivas, 
 - **Concursos institucionales**: Letras UPV (literatura), Dibuj-Arte UPV (dibujo), Imagen UPV (fotografía), Tell a Christmas Story (cuento en inglés).
 - **Conferencias y talleres** de desarrollo personal, salud y prevención.
 - **Encuentro Nacional Deportivo y Cultural de las Universidades Politécnicas**, en el que participan las selecciones de la UPV.
+- **Carrera 5K Jaguares**: carrera atlética institucional (en 2022 se celebró en el marco del 15.º aniversario).
 
 ### Deporte
 
@@ -83,7 +84,7 @@ La UPV promueve la formación integral con actividades culturales y deportivas, 
 ## Preguntas frecuentes
 
 **¿Cuántos cuatrimestres de inglés se llevan?**
-Nueve, de Inglés I a Inglés IX.
+En los planes 2024, ocho niveles (Inglés I a VIII); en los planes anteriores eran nueve (I a IX).
 
 **¿Dónde pregunto por el examen de ubicación de inglés?**
 En el Departamento de Idiomas: idiomas@upv.edu.mx.
@@ -92,7 +93,7 @@ En el Departamento de Idiomas: idiomas@upv.edu.mx.
 $800.00 MXN para alumnos (tarifa de referencia).
 
 **¿Qué es un programa BIS?**
-Es la opción bilingüe, en la que buena parte de las clases se imparte en inglés. En la UPV existe para Manufactura Avanzada y Comercio Internacional y Aduanas.
+Es la opción bilingüe, en la que buena parte de las clases se imparte en inglés. Actualmente se oferta en Comercio Internacional y Aduanas; empieza con un cuatrimestre propedéutico de inglés.
 
 **¿Hay actividades deportivas?**
 Sí, hay selecciones, cancha techada y campo de fútbol de pasto sintético.
