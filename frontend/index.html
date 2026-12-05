@@ -22,6 +22,7 @@
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3Z"/></symbol>
       <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -54,7 +55,10 @@
               <h1 id="chat-title">Asistente UPV</h1>
               <p class="subheading">Programas, trámites, becas y vida universitaria en la UPV.</p>
             </div>
-            <button id="clear-chat" class="ghost-button" type="button" title="Borrar la conversación"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Nueva conversación</span></button>
+            <div class="conversation-actions">
+              <button id="show-history" class="ghost-button" type="button" title="Ver conversaciones anteriores"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>Historial</span></button>
+              <button id="clear-chat" class="ghost-button" type="button" title="Borrar la conversación"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Nueva conversación</span></button>
+            </div>
           </div>
 
           <div id="messages" class="messages" aria-live="polite"></div>
@@ -143,6 +147,16 @@
           </label>
           <div class="settings-footer"><span>Las preferencias se guardan en este navegador.</span><button class="primary-button">Listo</button></div>
         </form>
+      </dialog>
+      <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+        <div class="history-content">
+          <div class="dialog-heading">
+            <div><p class="eyebrow">Historial</p><h2 id="history-title">Conversaciones anteriores</h2></div>
+            <button id="close-history" class="icon-button close-dialog" type="button" aria-label="Cerrar historial"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <p id="history-status" class="history-status" aria-live="polite"></p>
+          <div id="conversation-list" class="conversation-list"></div>
+        </div>
       </dialog>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </div>

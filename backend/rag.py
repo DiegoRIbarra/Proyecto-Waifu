@@ -160,7 +160,9 @@ def has_relevant_context(
     query_terms = set(_tokens(query))
     if not query_terms:
         return False
-    required_overlap = 1 if len(query_terms) == 1 else 2
+    required_overlap = max(1, math.ceil(len(query_terms) * 0.5))
+    if len(query_terms) > 1:
+        required_overlap = max(2, required_overlap)
     return any(
         len(query_terms.intersection(_tokens(document.text))) >= required_overlap
         for document, _score in matches

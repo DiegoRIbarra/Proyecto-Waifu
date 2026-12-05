@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from backend.rag import KnowledgeIndex, has_relevant_context, load_documents
+from backend.rag import Document, KnowledgeIndex, has_relevant_context, load_documents
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +34,21 @@ class KnowledgeIndexTests(unittest.TestCase):
     def test_context_must_match_multiple_terms_when_query_has_multiple_terms(self):
         query = "capital de Japon"
         matches = self.index.search(query)
+
+        self.assertFalse(has_relevant_context(query, matches))
+
+    def test_context_must_cover_a_meaningful_share_of_a_long_query(self):
+        query = "becas calendario admision campus idiomas movilidad biblioteca robótica"
+        matches = [
+            (
+                Document(
+                    "servicios/becas.md",
+                    "Becas",
+                    "Becas, calendario de admisión y requisitos para trámites.",
+                ),
+                1.0,
+            )
+        ]
 
         self.assertFalse(has_relevant_context(query, matches))
 

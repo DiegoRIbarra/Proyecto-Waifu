@@ -19,11 +19,24 @@ export async function fetchJson(url, options = {}) {
   return response.json()
 }
 
-export async function sendMessage(message, model, assistant) {
+export async function sendMessage(message, model, assistant, conversationId) {
   return fetchJson('/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ message, model, assistant }),
+    body: JSON.stringify({
+      message,
+      model,
+      assistant,
+      conversation_id: conversationId,
+    }),
   })
+}
+
+export async function listConversations() {
+  return fetchJson('/api/conversations')
+}
+
+export async function getConversation(conversationId) {
+  return fetchJson(`/api/conversations/${encodeURIComponent(conversationId)}`)
 }
 
 export async function requestSpeechPlan(text, assistant, expressive) {

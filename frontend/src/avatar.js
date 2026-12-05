@@ -12,7 +12,7 @@ export class AvatarController {
     this.indicator = indicator
     this.placeholder = placeholder
     this.onSpeakingChange = onSpeakingChange || (() => {})
-    this.player = new Player(canvas, { lang: 'es', followPointer: 'canvas' })
+    this.player = new Player(canvas, { lang: 'es', followPointer: false })
     this.speech = createSpeech(this.player)
     this.speech.onIdle = () => { if (this.pending === 0) this.setSpeaking(false) }
     this.pending = 0

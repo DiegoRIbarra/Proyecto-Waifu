@@ -1,4 +1,4 @@
-import { sendMessage } from './api.js'
+import { getConversation, listConversations, sendMessage } from './api.js'
 import { renderMarkdown, toPlainText } from './markdown.js'
 
 const SUGGESTIONS = [
@@ -22,7 +22,21 @@ function icon(name) {
 const timeFormat = new Intl.DateTimeFormat('es-MX', { hour: '2-digit', minute: '2-digit' })
 
 export class ChatController {
-  constructor({ form, input, messages, modelSelect, getAssistant, getVoiceOptions, avatarController, toast }) {
+  constructor({
+    form,
+    input,
+    messages,
+    modelSelect,
+    getAssistant,
+    getVoiceOptions,
+    avatarController,
+    toast,
+    clearButton,
+    historyButton,
+    historyDialog,
+    historyList,
+    historyStatus,
+  }) {
     this.form = form
     this.input = input
     this.messages = messages
@@ -31,7 +45,13 @@ export class ChatController {
     this.getVoiceOptions = getVoiceOptions
     this.avatarController = avatarController
     this.toast = toast
+    this.clearButton = clearButton
+    this.historyButton = historyButton
+    this.historyDialog = historyDialog
+    this.historyList = historyList
+    this.historyStatus = historyStatus
     this.busy = false
+    this.conversationId = null
     this.form.addEventListener('submit', (event) => this.submit(event))
     this.input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.shiftKey) {
@@ -43,6 +63,14 @@ export class ChatController {
     this.messages.addEventListener('click', (event) => {
       const suggestion = event.target.closest('[data-prompt]')
       if (suggestion) this.ask(suggestion.dataset.prompt)
+    })
+    this.historyButton.addEventListener('click', () => this.openHistory())
+    this.historyDialog.querySelector('#close-history').addEventListener('click', () => {
+      this.historyDialog.close()
+    })
+    this.historyList.addEventListener('click', (event) => {
+      const item = event.target.closest('[data-conversation-id]')
+      if (item) this.loadConversation(item.dataset.conversationId)
     })
   }
 
@@ -120,13 +148,22 @@ export class ChatController {
       const sourceList = document.createElement('div')
       sourceList.className = 'source-list'
       const heading = document.createElement('span')
-      heading.textContent = 'Fuentes consultadas'
+      const hasLocalSources = sources.some((source) => source.type === 'rag')
+      const webSources = sources.filter((source) => source.type === 'web')
+      heading.textContent = hasLocalSources
+        ? webSources.length
+          ? 'Documentación local y oficial de la UPV, complementada con búsqueda web'
+          : 'Documentación local y oficial de la UPV'
+        : 'Fuentes consultadas en la web'
       sourceList.append(heading)
-      for (const source of sources) {
-        const chip = document.createElement('span')
+      for (const source of webSources) {
+        const chip = document.createElement('a')
         chip.className = 'source-chip'
-        chip.textContent = source.title
-        chip.title = source.file
+        chip.textContent = `Web · ${source.title}`
+        chip.title = source.url
+        chip.href = source.url
+        chip.target = '_blank'
+        chip.rel = 'noopener noreferrer'
         sourceList.append(chip)
       }
       article.append(sourceList)
@@ -176,7 +213,7 @@ export class ChatController {
     dots.className = 'typing-dots'
     dots.append(document.createElement('i'), document.createElement('i'), document.createElement('i'))
     const label = document.createElement('small')
-    label.textContent = `${assistant?.name ?? 'La asistente'} está consultando la base de conocimiento…`
+    label.textContent = `${assistant?.name ?? 'La asistente'} está consultando la base de conocimiento y, si hace falta, la web…`
     typing.append(dots, label)
     this.messages.append(typing)
     this.scrollToEnd()
@@ -193,6 +230,57 @@ export class ChatController {
       await this.avatarController.speak(text, assistant, { voice, expressive })
     } catch (error) {
       if (error.name !== 'AbortError') this.toast(`La respuesta está lista, pero no se pudo generar la voz: ${error.message}`)
+    }
+  }
+
+  async openHistory() {
+    if (!this.historyDialog.open) this.historyDialog.showModal()
+    this.historyList.replaceChildren()
+    this.historyStatus.textContent = 'Cargando conversaciones…'
+    try {
+      const { conversations } = await listConversations()
+      if (!conversations.length) {
+        this.historyStatus.textContent = 'Todavía no hay conversaciones guardadas.'
+        return
+      }
+      this.historyStatus.textContent = `${conversations.length} conversación(es) disponibles.`
+      for (const conversation of conversations) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'conversation-history-item'
+        button.dataset.conversationId = conversation.conversation_id
+        const title = document.createElement('strong')
+        title.textContent = conversation.title
+        const preview = document.createElement('small')
+        preview.textContent = conversation.preview
+        button.append(title, preview)
+        this.historyList.append(button)
+      }
+    } catch (error) {
+      this.historyStatus.textContent = 'No se pudo cargar el historial.'
+      this.toast(`No se pudieron cargar las conversaciones: ${error.message}`)
+    }
+  }
+
+  async loadConversation(conversationId) {
+    const items = [...this.historyList.querySelectorAll('[data-conversation-id]')]
+    items.forEach((item) => { item.disabled = true })
+    try {
+      const conversation = await getConversation(conversationId)
+      this.conversationId = conversation.conversation_id
+      this.messages.replaceChildren()
+      for (const message of conversation.messages) {
+        if (message.role === 'user' || message.role === 'assistant') {
+          this.addMessage(message.role, message.content)
+        }
+      }
+      this.historyDialog.close()
+      this.input.focus()
+    } catch (error) {
+      this.toast(`No se pudo abrir la conversación: ${error.message}`)
+      await this.openHistory()
+    } finally {
+      items.forEach((item) => { item.disabled = false })
     }
   }
 
@@ -214,7 +302,13 @@ export class ChatController {
     this.setBusy(true)
     const typing = this.addTyping(assistant)
     try {
-      const result = await sendMessage(message, this.modelSelect.value, assistant?.id)
+      const result = await sendMessage(
+        message,
+        this.modelSelect.value,
+        assistant?.id,
+        this.conversationId,
+      )
+      this.conversationId = result.conversation_id
       typing.remove()
       this.addMessage('assistant', result.answer, {
         sources: result.sources,
@@ -233,6 +327,8 @@ export class ChatController {
 
   setBusy(value) {
     this.busy = value
+    this.clearButton.disabled = value
+    this.historyButton.disabled = value
     const button = this.form.querySelector('#send-button')
     button.disabled = value
     button.classList.toggle('loading', value)
@@ -240,6 +336,7 @@ export class ChatController {
 
   clear() {
     this.avatarController.stop()
+    this.conversationId = null
     this.renderWelcome()
     this.input.focus()
   }

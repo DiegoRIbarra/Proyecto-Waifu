@@ -61,6 +61,11 @@ const chat = new ChatController({
   }),
   avatarController,
   toast,
+  clearButton: byId('clear-chat'),
+  historyButton: byId('show-history'),
+  historyDialog: byId('history-dialog'),
+  historyList: byId('conversation-list'),
+  historyStatus: byId('history-status'),
 })
 
 const speechInput = new SpeechInput({

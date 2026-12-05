@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">PoliChat</title>
+  <desc id="description">Asistente institucional de la Universidad Politécnica de Victoria</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170d1b"/>
+      <stop offset="1" stop-color="#281633"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5264d"/>
+      <stop offset="1" stop-color="#7042a0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="28" fill="url(#background)"/>
+  <circle cx="1060" cy="70" r="190" fill="#7042a0" opacity=".14"/>
+  <circle cx="1040" cy="320" r="170" fill="#a5264d" opacity=".16"/>
+  <path d="M804 84h250a24 24 0 0 1 24 24v119a24 24 0 0 1-24 24H934l-55 43v-43h-75a24 24 0 0 1-24-24V108a24 24 0 0 1 24-24Z" fill="none" stroke="#d7bddf" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M878 151h126M878 182h88" stroke="#d7bddf" stroke-opacity=".2" stroke-linecap="round" stroke-width="10"/>
+  <rect x="72" y="61" width="58" height="58" rx="18" fill="url(#accent)"/>
+  <path d="M88 79h27a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-10l-9 7v-7h-8a8 8 0 0 1-8-8V87a8 8 0 0 1 8-8Z" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="89" cy="94" r="2" fill="#fff"/>
+  <circle cx="101" cy="94" r="2" fill="#fff"/>
+  <circle cx="113" cy="94" r="2" fill="#fff"/>
+  <text x="151" y="106" fill="#f7eff8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="3">ASISTENTE INSTITUCIONAL UPV</text>
+  <text x="70" y="214" fill="#fff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-3">PoliChat</text>
+  <text x="76" y="264" fill="#d7c6de" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25">Orientación universitaria</text>
+  <rect x="76" y="291" width="154" height="5" rx="2.5" fill="url(#accent)"/>
+</svg>
