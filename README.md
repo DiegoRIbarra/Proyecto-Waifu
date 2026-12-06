@@ -40,7 +40,7 @@ PoliChat es un asistente local para orientar a la comunidad de la **Universidad 
 
 ## Flujo de consulta
 
-1. El backend evalúa el alcance institucional y las reglas de seguridad.
+1. El backend aplica las reglas de seguridad y responde directamente a saludos simples; el resto de mensajes se evalúa dentro del alcance institucional.
 2. Busca contexto local en la base RAG.
 3. Si falta contexto o se pregunta por información dinámica, un filtro local confirma que el tema corresponde a la UPV.
 4. Si aplica, Firecrawl complementa la información; el modelo recibe el contexto pertinente para responder.

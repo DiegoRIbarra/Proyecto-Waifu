@@ -588,6 +588,44 @@ class AssistantApiTests(unittest.TestCase):
         self.assertIn("UPV", response.json()["answer"])
         ollama_client.assert_not_called()
 
+    def test_chat_answers_simple_greeting_without_calling_model(self):
+        with patch("backend.app.httpx.AsyncClient") as ollama_client:
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "Hola", "model": "qwen2.5:7b"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["answer"],
+            "¡Hola! ¿En qué puedo ayudarte con información de la UPV?",
+        )
+        ollama_client.assert_not_called()
+
+    def test_chat_reports_diagnostics_when_ollama_returns_empty_content(self):
+        with patch.object(
+            FakeOllamaResponse,
+            "json",
+            return_value={
+                "message": {"content": "", "thinking": "contenido omitido"},
+                "done_reason": "length",
+                "prompt_eval_count": 1200,
+                "eval_count": 0,
+            },
+        ), patch("backend.app.httpx.AsyncClient", FakeOllamaClient):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "¿Dónde está el campus de Ciudad Victoria?",
+                    "model": "qwen2.5:7b",
+                },
+            )
+
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("motivo: length", response.json()["detail"])
+        self.assertIn("tokens generados: 0", response.json()["detail"])
+        self.assertIn("no texto final", response.json()["detail"])
+
     def test_chat_filters_prohibited_model_output(self):
         with patch.object(
             FakeOllamaResponse,

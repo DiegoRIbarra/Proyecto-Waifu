@@ -1,6 +1,7 @@
 import asyncio
 import html
 import json
+import logging
 import os
 import re
 from collections import OrderedDict
@@ -24,6 +25,7 @@ from backend.guardrails import (
     academic_completion_response,
     blocked_response,
     chat_refusal,
+    is_greeting,
     is_upv_entry_recommendation,
     is_upv_recommendation_followup,
     needs_upv_intent_check,
@@ -35,6 +37,7 @@ from backend.web_search import WebSearchError, search_upv_web
 
 
 ROOT = Path(__file__).resolve().parent.parent
+LOGGER = logging.getLogger(__name__)
 CONFIG_PATH = Path(os.environ.get("ASSISTANT_CONFIG", Path(__file__).with_name("config.json")))
 # Campos de cada asistente que sí puede ver el navegador (la personalidad es parte del prompt).
 PUBLIC_AVATAR_FIELDS = (
@@ -409,6 +412,8 @@ async def chat(request: ChatRequest) -> dict:
     blocked = blocked_response(request.message)
     if blocked:
         return finish(blocked, [])
+    if is_greeting(request.message):
+        return finish("¡Hola! ¿En qué puedo ayudarte con información de la UPV?", [])
     completion_refusal = academic_completion_response(request.message)
     if completion_refusal:
         return finish(completion_refusal, [])
@@ -598,10 +603,42 @@ async def chat(request: ChatRequest) -> dict:
             detail=f"Falló la solicitud al modelo local de Ollama: {error}",
         ) from error
 
-    raw_answer = response.json().get("message", {}).get("content", "").strip()
+    ollama_payload = response.json()
+    ollama_message = ollama_payload.get("message")
+    raw_content = ollama_message.get("content") if isinstance(ollama_message, dict) else None
+    raw_answer = raw_content.strip() if isinstance(raw_content, str) else ""
     answer = normalize_answer(raw_answer)
     if not answer:
-        raise HTTPException(status_code=502, detail="Ollama devolvió una respuesta vacía.")
+        done_reason = ollama_payload.get("done_reason")
+        prompt_eval_count = ollama_payload.get("prompt_eval_count")
+        eval_count = ollama_payload.get("eval_count")
+        has_thinking = bool(
+            isinstance(ollama_message, dict) and ollama_message.get("thinking")
+        )
+        LOGGER.warning(
+            "Ollama devolvió contenido vacío (model=%s, done_reason=%s, "
+            "prompt_eval_count=%s, eval_count=%s, has_thinking=%s)",
+            request.model,
+            done_reason,
+            prompt_eval_count,
+            eval_count,
+            has_thinking,
+        )
+        diagnostics = []
+        if isinstance(done_reason, str) and done_reason:
+            diagnostics.append(f"motivo: {done_reason}")
+        if isinstance(eval_count, int):
+            diagnostics.append(f"tokens generados: {eval_count}")
+        diagnostic_text = f" ({'; '.join(diagnostics)})" if diagnostics else ""
+        if has_thinking:
+            diagnostic_text += " El modelo solo devolvió razonamiento, no texto final."
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                f"Ollama terminó sin texto{diagnostic_text}. Revisa el modelo seleccionado "
+                "y la memoria disponible; el registro del backend incluye datos de diagnóstico."
+            ),
+        )
     output_refusal = blocked_response(raw_answer)
     if output_refusal:
         return finish(output_refusal, [])

@@ -76,6 +76,9 @@ _ACADEMIC_COMPLETION_REQUEST = re.compile(
 _UPV_QUERY_MARKERS = re.compile(
     r"\b(?:upv|up\s+victoria|upvictoria|universidad\s+politecnica\s+de\s+(?:ciudad\s+)?victoria)\b"
 )
+_GREETING = re.compile(
+    r"^(?:hola|buenos dias|buenas tardes|buenas noches|que tal|como estas|como te va)[.!¡¿? ]*$"
+)
 _UPV_CONTEXT_HINTS = re.compile(
     r"\b(?:universidad|campus|estudiante\w*|tramite\w*|beca\w*|concurso\w*|noticia\w*|"
     r"evento\w*|programa\w*|admision|profesor\w*|docente\w*|biblioteca|"
@@ -171,6 +174,10 @@ def blocked_response(text: str) -> str | None:
 
 def mentions_upv(text: str) -> bool:
     return bool(_UPV_QUERY_MARKERS.search(_normalize(text)))
+
+
+def is_greeting(text: str) -> bool:
+    return bool(_GREETING.fullmatch(_normalize(text)))
 
 
 def needs_upv_intent_check(text: str) -> bool:
