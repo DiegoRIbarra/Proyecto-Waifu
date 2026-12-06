@@ -36,6 +36,8 @@ export class ChatController {
     historyDialog,
     historyList,
     historyStatus,
+    getAvatarById,
+    onAssistantRestore,
   }) {
     this.form = form
     this.input = input
@@ -50,8 +52,11 @@ export class ChatController {
     this.historyDialog = historyDialog
     this.historyList = historyList
     this.historyStatus = historyStatus
+    this.getAvatarById = getAvatarById
+    this.onAssistantRestore = onAssistantRestore
     this.busy = false
     this.conversationId = null
+    this.conversationStarted = false
     this.form.addEventListener('submit', (event) => this.submit(event))
     this.input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.shiftKey) {
@@ -80,18 +85,19 @@ export class ChatController {
     this.form.requestSubmit()
   }
 
-  renderWelcome() {
+  renderWelcome({ hasGreeting = false } = {}) {
     const assistant = this.getAssistant()
     this.messages.replaceChildren()
     const card = document.createElement('div')
     card.className = 'welcome-card'
+    if (hasGreeting) card.classList.add('has-greeting')
     const badge = document.createElement('span')
     badge.className = 'welcome-badge'
     badge.textContent = assistant?.name?.[0] ?? 'U'
     const title = document.createElement('h2')
     title.textContent = '¿En qué te ayudo hoy?'
     const text = document.createElement('p')
-    text.textContent = assistant?.greeting ?? 'Estoy aquí para orientarte con información de la UPV.'
+    text.textContent = 'Elige una sugerencia o escribe tu pregunta sobre la UPV.'
     const suggestions = document.createElement('div')
     suggestions.className = 'suggestions'
     for (const [label, prompt, iconName] of SUGGESTIONS) {
@@ -113,11 +119,41 @@ export class ChatController {
 
   // Si la conversación no ha empezado, la bienvenida cambia al cambiar de asistente.
   refreshWelcome() {
-    if (this.messages.querySelector('.welcome-card')) this.renderWelcome()
+    if (this.conversationStarted) {
+      if (this.messages.querySelector('.welcome-card')) this.renderWelcome()
+      return
+    }
+    this.showNewConversation()
   }
 
-  addMessage(role, text, { sources = [], speechText = '', assistant = null, error = false } = {}) {
-    this.messages.querySelector('.welcome-card')?.remove()
+  showNewConversation({ speak = false } = {}) {
+    const assistant = this.getAssistant()
+    this.conversationId = null
+    this.conversationStarted = false
+    this.renderWelcome({ hasGreeting: Boolean(assistant?.greeting) })
+    if (assistant?.greeting) {
+      const greeting = this.addMessage('assistant', assistant.greeting, {
+        assistant,
+        keepWelcome: true,
+      })
+      const welcome = this.messages.querySelector('.welcome-card')
+      if (welcome) this.messages.insertBefore(greeting, welcome)
+      if (speak) this.sayGreeting(assistant)
+    }
+  }
+
+  sayGreeting(assistant) {
+    this.avatarController.unlock()
+    this.avatarController.greet()
+    this.speak(assistant.greeting, assistant)
+  }
+
+  addMessage(
+    role,
+    text,
+    { sources = [], speechText = '', assistant = null, error = false, keepWelcome = false } = {},
+  ) {
+    if (!keepWelcome) this.messages.querySelector('.welcome-card')?.remove()
     const article = document.createElement('article')
     article.className = `message ${role}${error ? ' error' : ''}`
 
@@ -245,15 +281,20 @@ export class ChatController {
       }
       this.historyStatus.textContent = `${conversations.length} conversación(es) disponibles.`
       for (const conversation of conversations) {
+        const assistant = this.getAvatarById(conversation.assistant_id)
         const button = document.createElement('button')
         button.type = 'button'
         button.className = 'conversation-history-item'
         button.dataset.conversationId = conversation.conversation_id
+        button.style.setProperty('--history-accent', assistant?.accent ?? 'var(--accent)')
         const title = document.createElement('strong')
         title.textContent = conversation.title
         const preview = document.createElement('small')
         preview.textContent = conversation.preview
-        button.append(title, preview)
+        const assistantLabel = document.createElement('span')
+        assistantLabel.className = 'conversation-assistant-label'
+        assistantLabel.textContent = `Asistente: ${assistant?.name ?? 'No identificada'}`
+        button.append(assistantLabel, title, preview)
         this.historyList.append(button)
       }
     } catch (error) {
@@ -267,11 +308,18 @@ export class ChatController {
     items.forEach((item) => { item.disabled = true })
     try {
       const conversation = await getConversation(conversationId)
+      this.conversationStarted = true
+      const assistant = this.getAvatarById(conversation.assistant_id)
+      if (assistant) this.onAssistantRestore(assistant)
       this.conversationId = conversation.conversation_id
       this.messages.replaceChildren()
       for (const message of conversation.messages) {
         if (message.role === 'user' || message.role === 'assistant') {
-          this.addMessage(message.role, message.content)
+          this.addMessage(message.role, message.content, {
+            assistant: message.assistant_id
+              ? this.getAvatarById(message.assistant_id)
+              : assistant,
+          })
         }
       }
       this.historyDialog.close()
@@ -294,6 +342,7 @@ export class ChatController {
       return
     }
     const assistant = this.getAssistant()
+    this.conversationStarted = true
     this.avatarController.unlock()
     this.avatarController.stop()
     this.addMessage('user', message)
@@ -336,8 +385,7 @@ export class ChatController {
 
   clear() {
     this.avatarController.stop()
-    this.conversationId = null
-    this.renderWelcome()
+    this.showNewConversation({ speak: true })
     this.input.focus()
   }
 }

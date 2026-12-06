@@ -60,7 +60,11 @@ class AssistantApiTests(unittest.TestCase):
         with patch("backend.app.httpx.AsyncClient", FakeOllamaClient):
             created = self.client.post(
                 "/api/chat",
-                json={"message": message, "model": "qwen2.5:7b"},
+                json={
+                    "message": message,
+                    "model": "qwen2.5:7b",
+                    "assistant": "livliv-e17e07",
+                },
             )
 
         conversation_id = created.json()["conversation_id"]
@@ -76,9 +80,16 @@ class AssistantApiTests(unittest.TestCase):
         self.assertEqual(entry["title"], message)
         self.assertEqual(entry["preview"], created.json()["answer"])
         self.assertEqual(entry["message_count"], 2)
+        self.assertEqual(entry["assistant_id"], "livliv-e17e07")
+        self.assertEqual(reopened.json()["assistant_id"], "livliv-e17e07")
         self.assertEqual(
             reopened.json()["messages"],
             [
+                {
+                    "role": "assistant",
+                    "content": "¡Hola! Soy Itzel, tu guía estudiantil. Pregúntame lo que quieras sobre la UPV.",
+                    "assistant_id": "livliv-e17e07",
+                },
                 {"role": "user", "content": message},
                 {"role": "assistant", "content": created.json()["answer"]},
             ],
@@ -690,19 +701,31 @@ class AssistantApiTests(unittest.TestCase):
         self.assertNotIn("*", body["speech_text"])
         self.assertNotIn("#", body["speech_text"])
 
-    def test_chat_adds_assistant_personality_and_format_rules(self):
+    def test_chat_uses_distinct_assistant_styles_without_changing_shared_rules(self):
+        prompts = {}
         with patch("backend.app.httpx.AsyncClient", FakeOllamaClient):
-            self.client.post(
-                "/api/chat",
-                json={
-                    "message": "¿Dónde está el campus de Ciudad Victoria?",
-                    "model": "m",
-                    "assistant": "livliv-e17e07",
-                },
-            )
-        system_message = FakeOllamaClient.last_payload["messages"][0]["content"]
-        self.assertIn("Itzel", system_message)
-        self.assertIn("asteriscos sueltos", system_message)
+            for assistant in ("livliv-589296", "livliv-e17e07"):
+                self.client.post(
+                    "/api/chat",
+                    json={
+                        "message": "¿Dónde está el campus de Ciudad Victoria?",
+                        "model": "m",
+                        "assistant": assistant,
+                    },
+                )
+                prompts[assistant] = FakeOllamaClient.last_payload["messages"][0]["content"]
+
+        victoria_prompt = prompts["livliv-589296"]
+        itzel_prompt = prompts["livliv-e17e07"]
+        self.assertIn("profesionalismo y calidez", victoria_prompt)
+        self.assertIn("respuestas claras y ordenadas", victoria_prompt)
+        self.assertIn("energía amable y cercanía", itzel_prompt)
+        self.assertIn("frases naturales y accesibles", itzel_prompt)
+        self.assertIn("no cambia los hechos", victoria_prompt)
+        self.assertIn("no cambia los hechos", itzel_prompt)
+        self.assertIn("asteriscos sueltos", victoria_prompt)
+        self.assertIn("asteriscos sueltos", itzel_prompt)
+        self.assertNotEqual(victoria_prompt, itzel_prompt)
 
     def test_chat_rejects_unknown_assistant(self):
         response = self.client.post(

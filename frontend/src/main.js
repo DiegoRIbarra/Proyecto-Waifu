@@ -66,6 +66,8 @@ const chat = new ChatController({
   historyDialog: byId('history-dialog'),
   historyList: byId('conversation-list'),
   historyStatus: byId('history-status'),
+  getAvatarById: (avatarId) => avatars.find((avatar) => avatar.id === avatarId),
+  onAssistantRestore: (avatar) => selectAvatar(avatar),
 })
 
 const speechInput = new SpeechInput({
@@ -143,11 +145,16 @@ function selectAvatar(avatar, { greet = false } = {}) {
   byId('voice-label').textContent = `Voz: ${voiceLabel(getVoiceFor(avatar, voiceOptions))}`
   byId('speaking-label').textContent = `${avatar.name} está hablando`
   byId('chat-title').textContent = `Conversación con ${avatar.name}`
+  byId('assistant-indicator').textContent = `Asistente: ${avatar.name}`
   document.title = `${avatar.name} · Asistente UPV`
   refreshVoiceSelect()
   chat.refreshWelcome()
   avatarController.load(avatar)
-    .then(() => { if (greet) avatarController.greet() })
+    .then(() => {
+      if (greet && !chat.conversationStarted && selectedAvatar?.id === avatar.id) {
+        chat.sayGreeting(avatar)
+      }
+    })
     .catch((error) => {
       byId('avatar-placeholder').querySelector('p').textContent = `No se pudo cargar a ${avatar.name}: ${error.message}`
       toast(`Error al cargar el avatar: ${error.message}`)
@@ -182,8 +189,7 @@ async function initialize() {
     }
     for (const avatar of avatars) settingsAvatarSelect.add(new Option(`${avatar.name} · ${avatar.role}`, avatar.id))
     renderAssistantSwitch()
-    selectAvatar(getSavedAvatar(avatars))
-    chat.renderWelcome()
+    selectAvatar(getSavedAvatar(avatars), { greet: true })
     try {
       const result = await fetchJson('/api/models')
       populateModels([modelSelect, settingsModelSelect], result.models, config.default_model)

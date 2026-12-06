@@ -104,6 +104,9 @@ class ApprovedSpeech:
 class ConversationState:
     messages: list[dict[str, str]] = field(default_factory=list)
     title: str = ""
+    assistant_id: str | None = None
+    greeting: str = ""
+    greeting_assistant_id: str | None = None
     updated_at: float = field(default_factory=monotonic)
     awaiting_upv_interest: bool = False
 
@@ -140,7 +143,7 @@ class ConversationStore:
             self._items.popitem(last=False)
         return conversation_id, state
 
-    def list(self) -> list[dict[str, str | int]]:
+    def list(self) -> list[dict[str, str | int | None]]:
         self._remove_expired(monotonic())
         conversations = []
         for conversation_id, state in reversed(self._items.items()):
@@ -153,6 +156,7 @@ class ConversationStore:
                     "title": state.title,
                     "preview": preview[:160],
                     "message_count": len(state.messages),
+                    "assistant_id": state.assistant_id,
                 }
             )
         return conversations
@@ -173,6 +177,8 @@ class ConversationStore:
         conversation_id: str,
         user_message: str,
         assistant_message: str,
+        assistant_id: str | None = None,
+        greeting: str = "",
         awaiting_upv_interest: bool = False,
     ) -> None:
         state = self._items.get(conversation_id)
@@ -181,6 +187,11 @@ class ConversationStore:
 
         if not state.title:
             state.title = user_message
+        if assistant_id is not None:
+            state.assistant_id = assistant_id
+        if not state.greeting and greeting:
+            state.greeting = greeting
+            state.greeting_assistant_id = assistant_id
         state.messages.extend(
             [
                 {"role": "user", "content": user_message},
@@ -344,7 +355,19 @@ async def conversation_detail(conversation_id: UUID) -> dict:
         )
     return {
         "conversation_id": str(conversation_id),
-        "messages": [message.copy() for message in state.messages],
+        "assistant_id": state.assistant_id,
+        "messages": (
+            [
+                {
+                    "role": "assistant",
+                    "content": state.greeting,
+                    "assistant_id": state.greeting_assistant_id,
+                }
+            ]
+            if state.greeting
+            else []
+        )
+        + [message.copy() for message in state.messages],
     }
 
 
@@ -377,6 +400,8 @@ async def chat(request: ChatRequest) -> dict:
             conversation_id,
             request.message,
             answer,
+            assistant_id=avatar["id"] if avatar else None,
+            greeting=avatar.get("greeting", "") if avatar else "",
             awaiting_upv_interest=awaiting_upv_interest,
         )
         return _reply(answer, sources, request.model, conversation_id)
@@ -496,7 +521,12 @@ async def chat(request: ChatRequest) -> dict:
     context = "\n\n".join(context_parts)
     system_prompt = CONFIG["system_prompt"]
     if avatar and avatar.get("personality"):
-        system_prompt += f"\n\n{avatar['personality']}"
+        system_prompt += (
+            f"\n\n{avatar['personality']}\n"
+            "Haz perceptible esta personalidad en el tono, el vocabulario y la forma de "
+            "organizar la respuesta. Es solo una guía de redacción: no cambia los hechos "
+            "que puedes afirmar, las fuentes que debes usar ni las reglas de alcance y seguridad."
+        )
     if CONFIG.get("format_prompt"):
         system_prompt += f"\n\n{CONFIG['format_prompt']}"
     if entry_recommendation:

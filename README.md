@@ -31,7 +31,7 @@ PoliChat es un asistente local para orientar a la comunidad de la **Universidad 
 - **RAG institucional:** recupera documentos Markdown y JSON de `base-conocimiento/` con BM25.
 - **Búsqueda web opcional:** Firecrawl consulta web y noticias; una búsqueda social secundaria intenta encontrar publicaciones públicas indexadas de Facebook.
 - **Filtro de intención:** verifica que una búsqueda web sea realmente pertinente a la UPV; una mención incidental no basta.
-- **Conversación:** permite crear chats y volver a abrirlos desde **Historial** para continuar el contexto.
+- **Conversación:** cada chat nuevo empieza con el saludo propio del asistente seleccionado. Cambiar de asistente antes de enviar el primer mensaje actualiza y reproduce su saludo; abrir un chat guardado restaura el saludo y el asistente sin volver a reproducirlo.
 - **Dos asistentes:** Victoria, asesora académica; e Itzel, guía estudiantil. Sus avatares usan los paquetes LivLiv incluidos.
 - **Voz:** Edge TTS, transcripción por voz cuando el navegador la soporta, entonación expresiva opcional y controles para escuchar, copiar o detener respuestas.
 - **Modelos locales:** selecciona cualquier modelo disponible en Ollama desde la interfaz.
@@ -50,10 +50,10 @@ Las fuentes locales se presentan como **«Documentación local y oficial de la U
 
 | Asistente | Enfoque | Voz predeterminada |
 |---|---|---|
-| **Victoria** | Trámites, posgrado y orientación académica institucional | `es-US-PalomaNeural` |
-| **Itzel** | Vida universitaria, becas y servicios | `es-CO-SalomeNeural` |
+| **Victoria** | Trámites, posgrado y orientación académica institucional; tono profesional, sereno y respuestas ordenadas | `es-US-PalomaNeural` |
+| **Itzel** | Vida universitaria, becas y servicios; tono cercano, animado y lenguaje más conversacional | `es-CO-SalomeNeural` |
 
-Los nombres, saludos, personalidades, colores y voces se configuran en [`backend/config.json`](backend/config.json). La voz y otras preferencias elegidas se guardan en el navegador.
+La personalidad influye en el tono, el vocabulario y la forma de organizar las respuestas generadas. Los hechos, las fuentes y los límites institucionales son los mismos para ambas asistentes. Nombres, saludos, personalidades, colores y voces se configuran en [`backend/config.json`](backend/config.json). La voz y otras preferencias elegidas se guardan en el navegador.
 
 ## Requisitos
 
@@ -120,7 +120,7 @@ No escribas claves en `config.json` ni las subas al repositorio. La búsqueda de
 
 ## Historial, guardrails y privacidad
 
-- **Historial:** disponible desde el botón **Historial**. Se mantiene en memoria del backend hasta 30 minutos sin actividad; el límite es de 8 mensajes y 6.000 caracteres por conversación, con hasta 128 conversaciones activas. Se pierde al reiniciar el backend.
+- **Historial:** disponible desde el botón **Historial**. Cada conversación muestra el nombre y color del asistente que respondió más recientemente; al reabrirla, se restaura ese asistente. Se mantiene en memoria del backend hasta 30 minutos sin actividad; el límite es de 8 mensajes y 6.000 caracteres por conversación, con hasta 128 conversaciones activas. Se pierde al reiniciar el backend.
 - **Alcance:** responde sobre la UPV. Los rechazos para temas ajenos no mencionan tutorías; los pedidos de resolver tareas y las consultas de tutoría reciben una respuesta específica.
 - **Protección:** se bloquean patrones de daño, solicitudes ilegales, extracción de instrucciones, acoso y obtención de datos personales. Las menciones de autolesión reciben una derivación a apoyo humano.
 - **Datos de conversación:** el navegador envía un identificador opaco; el historial se conserva en memoria y no se acepta texto de historial arbitrario desde el cliente.

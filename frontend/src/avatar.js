@@ -26,7 +26,8 @@ export class AvatarController {
     this.placeholder.querySelector('p').textContent = `Cargando a ${avatar.name}…`
     await this.player.load(`/models/${encodeURIComponent(avatar.file)}`, { continueMotion: false })
     this.placeholder.hidden = true
-    this.player.setExpression('smile', 0.5)
+    // Los paquetes actuales dibujan la sonrisa con los párpados cerrados.
+    this.player.setExpression(null)
   }
 
   unlock() {
@@ -35,7 +36,6 @@ export class AvatarController {
 
   greet() {
     this.player.act('hop', 0.6)
-    this.player.setExpression('smile', 1)
   }
 
   async speak(text, avatar, { voice, expressive }) {
@@ -85,7 +85,6 @@ export class AvatarController {
   }
 
   gesture(segment) {
-    this.player.setExpression('smile', segment.smile ?? 0.5)
     if (segment.gesture) this.player.act(segment.gesture, segment.tone === 'entusiasmo' ? 0.7 : 0.9)
   }
 
@@ -105,7 +104,6 @@ export class AvatarController {
   setSpeaking(isSpeaking) {
     if (this.indicator.hidden === !isSpeaking) return
     this.indicator.hidden = !isSpeaking
-    if (!isSpeaking) this.player.setExpression('smile', 0.5)
     this.onSpeakingChange(isSpeaking)
   }
 

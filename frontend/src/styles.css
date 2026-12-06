@@ -89,6 +89,7 @@ h1 { font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em; }
 /* ---------- Mensajes ---------- */
 .messages { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -10px; padding: 18px 10px 8px; scrollbar-width: thin; scrollbar-color: var(--panel-hover) transparent; }
 .welcome-card { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; animation: rise .35s ease; }
+.welcome-card.has-greeting { min-height: auto; padding: 12px 20px 20px; }
 .welcome-badge { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px var(--accent-soft); font-size: 24px; font-weight: 800; }
 .welcome-card h2 { margin-top: 16px; font-size: 24px; letter-spacing: -.02em; }
 .welcome-card p { max-width: 460px; margin: 8px 0 26px; color: var(--muted); font-size: 14px; line-height: 1.55; }
@@ -219,8 +220,9 @@ h1 { font-size: clamp(20px, 2vw, 24px); letter-spacing: -.02em; }
 .history-content { padding: 22px 24px; }
 .history-status { margin: 12px 0; color: var(--muted); font-size: 13px; }
 .conversation-list { display: grid; gap: 8px; max-height: min(60vh, 560px); overflow-y: auto; }
-.conversation-history-item { display: grid; gap: 5px; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel-raised); color: var(--text); text-align: left; }
-.conversation-history-item:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.conversation-history-item { display: grid; justify-items: start; gap: 5px; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--history-accent); border-radius: 12px; background: var(--panel-raised); color: var(--text); text-align: left; }
+.conversation-history-item:hover { border-color: var(--accent-line); border-left-color: var(--history-accent); background: var(--accent-soft); }
+.conversation-assistant-label { padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--history-accent) 50%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--history-accent) 18%, transparent); color: color-mix(in srgb, var(--history-accent) 55%, white); font-size: 10px; font-weight: 700; }
 .conversation-history-item strong { overflow: hidden; color: var(--accent-text); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .conversation-history-item small { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .settings-section { margin: 18px 0 2px; color: var(--accent-text); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
