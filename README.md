@@ -32,6 +32,7 @@ PoliChat es un asistente local para orientar a la comunidad de la **Universidad 
 - **Búsqueda web opcional:** Firecrawl consulta web y noticias; una búsqueda social secundaria intenta encontrar publicaciones públicas indexadas de Facebook.
 - **Filtro de intención:** verifica que una búsqueda web sea realmente pertinente a la UPV; una mención incidental no basta.
 - **Conversación:** cada chat nuevo empieza con el saludo propio del asistente seleccionado. Cambiar de asistente antes de enviar el primer mensaje actualiza y reproduce su saludo; abrir un chat guardado restaura el saludo y el asistente sin volver a reproducirlo.
+- **Orientación sobre carreras:** ante una pregunta explícita sobre estudiar en la UPV, puede ofrecer una orientación condicional usando sus programas oficiales y preguntar qué área interesa; no hace recomendaciones universales ni tutorías.
 - **Dos asistentes:** Victoria, asesora académica; e Itzel, guía estudiantil. Sus avatares usan los paquetes LivLiv incluidos.
 - **Voz:** Edge TTS, transcripción por voz cuando el navegador la soporta, entonación expresiva opcional y controles para escuchar, copiar o detener respuestas.
 - **Modelos locales:** selecciona cualquier modelo disponible en Ollama desde la interfaz.
@@ -120,7 +121,7 @@ No escribas claves en `config.json` ni las subas al repositorio. La búsqueda de
 
 ## Historial, guardrails y privacidad
 
-- **Historial:** disponible desde el botón **Historial**. Cada conversación muestra el nombre y color del asistente que respondió más recientemente; al reabrirla, se restaura ese asistente. Se mantiene en memoria del backend hasta 30 minutos sin actividad; el límite es de 8 mensajes y 6.000 caracteres por conversación, con hasta 128 conversaciones activas. Se pierde al reiniciar el backend.
+- **Historial:** disponible desde el botón **Historial**. Cada conversación muestra el nombre y color del asistente que respondió más recientemente; al reabrirla, se restaura ese asistente y sus mensajes. Los turnos recientes también dan contexto a las preguntas de seguimiento. El historial vive solo en la memoria del backend: expira tras 30 minutos sin actividad, conserva como máximo 8 mensajes y 6.000 caracteres por conversación, y admite hasta 128 conversaciones activas. Se pierde al reiniciar el backend.
 - **Alcance:** responde sobre la UPV. Los rechazos para temas ajenos no mencionan tutorías; los pedidos de resolver tareas y las consultas de tutoría reciben una respuesta específica.
 - **Protección:** se bloquean patrones de daño, solicitudes ilegales, extracción de instrucciones, acoso y obtención de datos personales. Las menciones de autolesión reciben una derivación a apoyo humano.
 - **Datos de conversación:** el navegador envía un identificador opaco; el historial se conserva en memoria y no se acepta texto de historial arbitrario desde el cliente.
@@ -162,4 +163,4 @@ requirements.txt     Dependencias Python
 
 ## Reporte
 
-Consulta [`Reporte_Asistente_Virtual_UPV.pdf`](Reporte_Asistente_Virtual_UPV.pdf) para el reporte de trabajo del proyecto.
+Consulta el [reporte técnico de PoliChat en PDF](Reporte_Asistente_Virtual_UPV.pdf) o su [fuente LaTeX](Reporte_Asistente_Virtual_UPV_LaTeX/reporte.tex).

@@ -1,4 +1,4 @@
-% Reporte: Asistente virtual UPV
+% Reporte técnico: PoliChat (Asistente virtual UPV)
 % Compilar con pdflatex (o xelatex/lualatex). Requiere la carpeta img/ junto a este archivo.
 \documentclass[11pt,letterpaper]{article}
 
@@ -17,9 +17,13 @@
 \fi
 
 \usepackage[margin=2.5cm]{geometry}
-\usepackage[table]{xcolor}
+\usepackage[table,dvipsnames]{xcolor}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{anyfontsize}
 \usepackage{float}
+\usepackage{pdflscape}
 \usepackage{array}
 \usepackage{xltabular}
 \usepackage{enumitem}
@@ -60,7 +64,7 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\footnotesize\color{gray}Asistente virtual UPV · Fundamentos de Inteligencia Artificial}
+\fancyhead[R]{\footnotesize\color{gray}PoliChat · Asistente virtual UPV · Fundamentos de Inteligencia Artificial}
 \fancyfoot[C]{\footnotesize\color{gray}\thepage}
 \renewcommand{\headrulewidth}{0pt}
 
@@ -69,51 +73,89 @@
 \renewcommand{\figurename}{Figura}
 \renewcommand{\contentsname}{Índice}
 
+\hypersetup{pageanchor=false}
 % ---------- Portada ----------
 \begin{titlepage}
-  \centering
-  \vspace*{1.5cm}
-  {\LARGE\bfseries\color{acento} Universidad Politécnica de Victoria\par}
-  \vspace{4pt}
-  {\color{gris} Ingeniería en Tecnologías de la Información e Innovación Digital\par}
-  \vspace{2.5cm}
-  {\Huge\bfseries Asistente virtual UPV\par}
-  \vspace{8pt}
-  {\large\itshape Victoria e Itzel: chat con RAG, modelos locales y asistentes animadas con voz\par}
-  \vspace{12pt}
-  {\color{acento}\rule{0.4\linewidth}{1.2pt}\par}
-  \vspace{1.5cm}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[overlay,remember picture]
+    \fill[black!2] (current page.south west) rectangle (current page.north east);
 
-  {\bfseries\color{acento} Materia\par}
-  Fundamentos de Inteligencia Artificial\par
-  \vspace{0.8cm}
-  {\bfseries\color{acento} Profesor\par}
-  Dr. Said Polanco Martagón\par
-  \vspace{0.8cm}
-  {\bfseries\color{acento} Alumnos\par}
-  \vspace{2pt}
-  Diego Ramírez Ibarra\par
-  Ana Sofía Cano Sandoval\par
-  Ángel Gabriel Coronado Sánchez\par
-  Myranda Belén Infante Castillo\par
-  Felipe Gamaliel Malibrán González\par
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(-.5,-6)$)}}]
+      \shade[rounded corners=18pt,left color=acento,right color=acento!45]
+        ($(current page.north west)+(-.5,-6)$) rectangle ++(9,1.5);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(.5,-10)$)}}]
+      \shade[rounded corners=18pt,left color=lightgray,right color=lightgray!60]
+        ($(current page.north west)+(.5,-10)$) rectangle ++(15,1.5);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(1.5,-9.55)$)}}]
+      \shade[rounded corners=8pt,left color=lightgray]
+        ($(current page.north west)+(1.5,-9.55)$) rectangle ++(7,.6);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north)+(-1.5,-3)$)}}]
+      \shade[rounded corners=12pt,left color=morado!75,right color=morado!40]
+        ($(current page.north)+(-1.5,-3)$) rectangle ++(9,.8);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north)+(-3,-8)$)}}]
+      \shade[rounded corners=28pt,left color=acento!85,right color=acento!65]
+        ($(current page.north)+(-3,-8)$) rectangle ++(15,1.8);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(4,-15.5)$)}}]
+      \shade[rounded corners=25pt,left color=morado!85,right color=acento!70]
+        ($(current page.north west)+(4,-15.5)$) rectangle ++(30,1.8);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(13,-10)$)}}]
+      \shade[rounded corners=22pt,left color=morado,right color=acento]
+        ($(current page.north west)+(13,-10)$) rectangle ++(15,1.5);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(18,-8)$)}}]
+      \shade[rounded corners=8pt,left color=lightgray]
+        ($(current page.north west)+(18,-8)$) rectangle ++(15,.6);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(19,-5.65)$)}}]
+      \shade[rounded corners=12pt,left color=lightgray]
+        ($(current page.north west)+(19,-5.65)$) rectangle ++(15,.8);
+    \end{scope}
+    \begin{scope}[transform canvas={rotate around={45:($(current page.north west)+(20,-9)$)}}]
+      \shade[rounded corners=20pt,left color=acento!85,right color=morado!65]
+        ($(current page.north west)+(20,-9)$) rectangle ++(14,1.2);
+    \end{scope}
 
-  \vfill
-  {\small\color{gris} Repositorio: github.com/DiegoRIbarra/Proyecto-Waifu\par}
-  \vspace{4pt}
-  {\color{gris} Ciudad Victoria, Tamaulipas · 1 de diciembre de 2026\par}
+    \draw[ultra thick,gray] ($(current page.center)+(0,4.2)$) -- ++(0,-3cm)
+      node[midway,left=.25cm,text width=3.2cm,align=right,black!75]
+        {{\fontsize{15}{18}\selectfont\bfseries REPORTE\\TÉCNICO}}
+      node[midway,right=.25cm,text width=3cm,align=left,morado]
+        {{\fontsize{38}{44}\selectfont 2026}};
+    \node[align=center,text width=14cm] at ($(current page.center)+(0,-2.1)$)
+      {{\fontsize{34}{40}\selectfont\bfseries PoliChat}};
+    \node[align=center,text width=14cm] at ($(current page.center)+(0,-3.25)$)
+      {{\fontsize{13}{17}\selectfont Asistente virtual institucional de la Universidad Politécnica de Victoria}};
+    \node[align=center,text width=13cm] at ($(current page.center)+(0,-5.3)$)
+      {{\fontsize{10}{14}\selectfont
+        Universidad Politécnica de Victoria\\
+        Ingeniería en Tecnologías de la Información e Innovación Digital\\[5pt]
+        Fundamentos de Inteligencia Artificial · Dr. Said Polanco Martagón\\[5pt]
+        Diego Ramírez Ibarra · Ana Sofía Cano Sandoval · Ángel Gabriel Coronado Sánchez\\
+        Myranda Belén Infante Castillo · Felipe Gamaliel Malibrán González}};
+    \node[align=center,text width=13cm] at ($(current page.center)+(0,-8.25)$)
+      {{\fontsize{9}{12}\selectfont\color{gris}
+        Ciudad Victoria, Tamaulipas · 6 de diciembre de 2026}};
+  \end{tikzpicture}
 \end{titlepage}
+  \hypersetup{pageanchor=true}
 
 % ---------- Índice ----------
+  \pagenumbering{Roman}
 \tableofcontents
 \newpage
+  \pagenumbering{arabic}
 
 % ---------- Cuerpo ----------
 \section{Resumen}
 
-El \textbf{Asistente virtual UPV} es una aplicación web local que responde dudas sobre la Universidad Politécnica de Victoria: oferta educativa, admisión, trámites, becas y servicios del campus. Las respuestas provienen de un modelo de lenguaje que se ejecuta en la propia computadora mediante Ollama, apoyado en una base de conocimiento propia a través de generación aumentada por recuperación (RAG).
+\textbf{PoliChat}, el asistente virtual de la UPV, es una aplicación web local que orienta sobre la Universidad Politécnica de Victoria: oferta educativa, admisión, trámites, becas y servicios del campus. Recupera evidencia de una base de conocimiento propia mediante BM25 y genera respuestas con un modelo que se ejecuta en la computadora mediante Ollama. Cuando falta contexto o la pregunta trata información dinámica, puede complementar la respuesta con búsqueda web de Firecrawl, después de comprobar que la consulta corresponde a la UPV.
 
-Dos asistentes animadas en formato LivLiv atienden al usuario: \textbf{Victoria}, asesora académica, e \textbf{Itzel}, guía estudiantil. Cada una tiene personalidad, voz y color propios, y lee las respuestas en voz alta con Edge TTS, con entonación expresiva y movimiento de labios sincronizado.
+Dos asistentes animadas en formato LivLiv atienden al usuario: \textbf{Victoria}, asesora académica, e \textbf{Itzel}, guía estudiantil. Cada una tiene personalidad, voz y color propios, y puede leer las respuestas en voz alta con Edge TTS, entonación expresiva y movimiento de labios sincronizado. El historial de conversaciones se conserva temporalmente en memoria del backend.
 
 \section{Objetivos}
 
@@ -125,46 +167,88 @@ Ofrecer a aspirantes y estudiantes un punto de consulta rápido y amable sobre l
 
 \begin{enumerate}
   \item Reunir y organizar la información de la UPV en una base de conocimiento consultable.
-  \item Responder con un modelo local, sin enviar las preguntas a servicios de IA externos.
-  \item Limitar al asistente a temas de la UPV y apoyo educativo, y rechazar solicitudes dañinas.
+  \item Fundamentar las respuestas en información institucional recuperada y generar texto con un modelo local.
+  \item Limitar las respuestas a orientación institucional de la UPV, sin tutoría ni resolución de tareas, y rechazar solicitudes dañinas.
+  \item Complementar información dinámica con búsqueda web cuando la consulta sea pertinente a la UPV.
   \item Dar una experiencia cercana con personajes animados, voz y dictado.
   \item Cubrir la lógica principal con pruebas automáticas.
 \end{enumerate}
 \section{Arquitectura}
 
-El sistema se compone de un frontend web que se comunica con un backend en FastAPI. El backend coordina los guardrails, el índice RAG, el modelo local de Ollama y el servicio de voz.
+El frontend web se comunica con un backend FastAPI. Este valida las solicitudes, aplica guardrails, consulta un índice RAG en memoria y coordina Ollama. Para información que requiere actualidad puede consultar Firecrawl; para voz, envía el texto a Edge TTS. Las conversaciones se mantienen temporalmente en memoria del proceso.
 
-\begin{figure}[H]
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
 \centering
-\includegraphics[width=\linewidth]{img/arq.png}
-\caption{Arquitectura general del sistema.}
-\end{figure}
+\resizebox{0.9\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw=acento,fill=fila,rounded corners=5pt,align=center,
+    minimum height=1.05cm,inner sep=6pt,font=\small},
+  local/.style={box,draw=morado,fill=morado!8},
+  external/.style={box,draw=gris,fill=white},
+  flow/.style={-{Stealth[length=2mm]},thick,gray},
+  optionalflow/.style={flow,dashed}
+]
+  \node[box,minimum width=2cm] (user) at (-10,0) {Usuario};
+  \node[local,minimum width=3.5cm] (frontend) at (-6.5,0) {Frontend\\Vite + JavaScript + LivLiv};
+  \node[box,minimum width=3.5cm] (backend) at (1,0) {Backend\\FastAPI};
+  \node[box,minimum width=3.6cm] (guardrails) at (3,6.6) {Guardrails\\Alcance UPV, tareas\\y seguridad};
+  \node[local,minimum width=4cm] (knowledge) at (8.5,6.6) {RAG BM25\\23 documentos locales\\Hasta 5 fragmentos};
+  \node[local,minimum width=4cm] (ollama) at (8.5,2.2) {Ollama local\\Modelo de lenguaje\\y filtro de intención};
+  \node[external,minimum width=4cm] (firecrawl) at (8.5,-2.2) {Firecrawl opcional\\Web, noticias y Facebook\\público indexado};
+  \node[external,minimum width=4cm] (tts) at (8.5,-6.6) {Edge TTS (Microsoft)\\Síntesis en línea\\Envía el texto};
+  \node[box,minimum width=3.6cm] (history) at (3,-4.7) {Historial temporal\\Memoria del backend\\128 chats; 30 min\\8 mensajes\\6,000 caracteres};
+  \node[local,minimum width=3.5cm] (models) at (-6.5,-4.7) {Paquetes LivLiv\\Servidos desde \code{/models}};
+
+  \draw[flow] (user.east) -- (frontend.west);
+  \draw[flow] (frontend.north east) to[out=18,in=162]
+    node[midway,above,font=\scriptsize] {\code{POST /api/chat}} (backend.north west);
+  \draw[flow] (frontend.east) --
+    node[midway,above,font=\scriptsize] {\code{POST /api/speech/plan}} (backend.west);
+  \draw[flow] (frontend.south east) to[out=-18,in=-162]
+    node[midway,below,font=\scriptsize] {\code{POST /api/speech}} (backend.south west);
+  \draw[flow] (backend.east) -- (5.5,0);
+  \draw[thick,gray] (5.5,-6.6) -- (5.5,6.6);
+  \draw[flow] (5.5,6.6) -- (guardrails.east);
+  \draw[flow] (5.5,6.6) -- (knowledge.west);
+  \draw[flow] (5.5,2.2) -- (ollama.west);
+  \draw[optionalflow] (5.5,-2.2) -- (firecrawl.west);
+  \draw[flow] (5.5,-6.6) -- (tts.west);
+  \draw[flow] (5.5,-4.7) -- (history.east);
+  \draw[optionalflow] (frontend.south) -- node[left,font=\scriptsize] {\code{GET /models}} (models.north);
+\end{tikzpicture}%
+}
+\captionsetup{hypcap=false}
+\captionof{figure}{Arquitectura actual. Las ramas del backend conservan las rutas y módulos principales; Firecrawl es opcional y Edge TTS requiere internet.}
+\end{landscape}
+\clearpage
 
 \subsection{Flujo de una pregunta}
 
 \begin{enumerate}
-  \item El usuario escribe o dicta su pregunta en el navegador.
-  \item El backend busca en la base de conocimiento los fragmentos más relevantes (BM25).
-  \item Los guardrails revisan la pregunta. Si es dañina o no hay contexto de la UPV ni intención educativa, se responde con un rechazo fijo sin llamar al modelo.
-  \item Se arma el prompt con las reglas del sistema, la personalidad de la asistente, las reglas de formato y el contexto recuperado, y se envía a Ollama.
-  \item La respuesta se revisa de nuevo con los guardrails, se normaliza el formato y se devuelve junto con las fuentes consultadas.
-  \item El frontend muestra la respuesta con formato, pide el plan de entonación y el audio de cada fragmento, y la asistente lo lee con gestos.
+  \item El usuario escribe o dicta su pregunta. El frontend envía el texto, el modelo seleccionado, la asistente y, si existe, el identificador de conversación.
+  \item El backend bloquea patrones dañinos y solicitudes de completar tareas; después busca hasta cinco fragmentos pertinentes en los documentos locales con BM25.
+  \item Si no hay contexto local o la consulta pide información dinámica, un clasificador ejecutado en Ollama comprueba la pertinencia institucional cuando hace falta. Solo entonces se intenta la búsqueda web opcional.
+  \item El backend construye el prompt con las reglas, personalidad de la asistente, evidencia recuperada y turnos recientes de esa conversación, y lo envía a Ollama.
+  \item La respuesta se valida, normaliza y devuelve con sus fuentes. El frontend representa el texto y puede solicitar un plan de voz y el audio de sus fragmentos.
+  \item Edge TTS genera la voz; el avatar reproduce el audio con gestos. El texto enviado a este servicio sale del equipo local.
 \end{enumerate}
 \section{Componentes}
 
 \subsection{Base de conocimiento}
 
-La carpeta \code{base-conocimiento/\allowbreak{}} contiene 22 documentos y unas 2,900 líneas, en Markdown (con metadatos de título, fuente y fecha de revisión) y en JSON estructurado. El índice se carga al iniciar el backend; para reflejar cambios hay que reiniciarlo.
+La carpeta \code{base-conocimiento/\allowbreak{}} reúne actualmente \textbf{23 documentos} (20 Markdown y 3 JSON, alrededor de 3,200 líneas). Los archivos cubren oferta educativa, servicios, información institucional y datos estructurados. El índice se construye al iniciar el backend; para reflejar cambios hay que reiniciarlo. Las fechas y datos variables del corpus requieren revisión periódica contra fuentes oficiales.
 
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.363\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.637\linewidth-2\tabcolsep\relax}}
 \rowcolor{acento}\textcolor{white}{\textbf{Carpeta}} & \textcolor{white}{\textbf{Contenido}} \\
 \endfirsthead
 \rowcolor{acento}\textcolor{white}{\textbf{Carpeta}} & \textcolor{white}{\textbf{Contenido}} \\
 \endhead
-\code{oferta\_\allowbreak{}educativa/\allowbreak{}licenciaturas/\allowbreak{}} & 6 programas: IM, IMA, ISA, ITI(ID), LA, LCIA \\
-\rowcolor{fila}\code{oferta\_\allowbreak{}educativa/\allowbreak{}posgrados/\allowbreak{}} & Maestría en Ingeniería y Doctorado (DCyTA) \\
-\code{servicios/\allowbreak{}} & Becas, biblioteca, idiomas y cultura, movilidad, servicios del campus, escolares y financieros, vinculación y egresados \\
-\rowcolor{fila}\code{institucional/\allowbreak{}} & Identidad y calidad, organigrama, aviso de privacidad \\
+\code{oferta\_\allowbreak{}educativa/\allowbreak{}licenciaturas/\allowbreak{}} & 6 programas: IM, IMA, ISA, ITI, LA y LCIA \\
+\rowcolor{fila}\code{oferta\_\allowbreak{}educativa/\allowbreak{}posgrados/\allowbreak{}} & Maestría en Ingeniería (MI), Maestría en Energías Renovables (MER) y Doctorado en Ciencias y Tecnologías Avanzadas (DCyTA) \\
+\code{servicios/\allowbreak{}} & Becas, biblioteca, idiomas y cultura, movilidad, campus, servicios escolares y financieros, vinculación y egresados \\
+\rowcolor{fila}\code{institucional/\allowbreak{}} & Identidad y calidad, organigrama y aviso de privacidad \\
 \code{estructurados/\allowbreak{}} & Calendario escolar 2026-27, edificios y profesores (JSON) \\
 \caption{Organización de la base de conocimiento.}
 \end{xltabular}
@@ -180,6 +264,8 @@ La carpeta \code{base-conocimiento/\allowbreak{}} contiene 22 documentos y unas 
 \rowcolor{fila}\code{GET /\allowbreak{}api/\allowbreak{}settings} & Asistentes y voces disponibles (sin exponer la personalidad) \\
 \code{GET /\allowbreak{}api/\allowbreak{}models} & Modelos instalados en Ollama \\
 \rowcolor{fila}\code{POST /\allowbreak{}api/\allowbreak{}chat} & Pregunta $\rightarrow$ guardrails $\rightarrow$ RAG $\rightarrow$ Ollama $\rightarrow$ respuesta con fuentes \\
+\code{GET /\allowbreak{}api/\allowbreak{}conversations} & Lista de conversaciones activas, con título, vista previa y asistente \\
+\rowcolor{fila}\code{GET /\allowbreak{}api/\allowbreak{}conversations/\allowbreak{}\{id\}} & Recupera los mensajes de una conversación activa \\
 \code{POST /\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan} & Divide la respuesta en fragmentos con tono y gesto \\
 \rowcolor{fila}\code{POST /\allowbreak{}api/\allowbreak{}speech} & Genera el audio MP3 de un fragmento con Edge TTS \\
 \code{/\allowbreak{}models/\allowbreak{}*} & Sirve los paquetes \code{.\allowbreak{}livliv} de las asistentes \\
@@ -187,6 +273,7 @@ La carpeta \code{base-conocimiento/\allowbreak{}} contiene 22 documentos y unas 
 \end{xltabular}
 
 Todas las peticiones se validan con Pydantic: longitudes máximas, campos extra prohibidos y voces permitidas. CORS solo acepta el servidor de desarrollo local.
+El historial se mantiene en memoria del proceso, hasta 128 conversaciones activas, ocho mensajes y 6,000 caracteres por conversación, con expiración tras 30 minutos sin actividad. No se guarda en una base de datos y se pierde al reiniciar el backend.
 
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.214\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.786\linewidth-2\tabcolsep\relax}}
 \rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
@@ -197,9 +284,17 @@ Todas las peticiones se validan con Pydantic: longitudes máximas, campos extra 
 \rowcolor{fila}\code{guardrails.\allowbreak{}py} & Reglas por expresiones regulares para autolesión, daño, actos ilegales, explotación sexual, datos personales, acoso y jailbreak. Se aplica a la pregunta, a la respuesta y al texto que se va a leer. \\
 \code{formatting.\allowbreak{}py} & Corrige el Markdown irregular de los modelos locales y genera el texto para voz. \\
 \rowcolor{fila}\code{prosody.\allowbreak{}py} & Clasifica cada oración (pregunta, entusiasmo, énfasis, empatía o dato) y le asigna velocidad, tono, volumen y un gesto del avatar. \\
+\code{agents.\allowbreak{}py} & Clasificador de intención que consulta Ollama para comprobar si una búsqueda complementaria trata sobre la UPV. \\
+\rowcolor{fila}\code{web\_\allowbreak{}search.\allowbreak{}py} & Consulta Firecrawl para resultados web y noticias; intenta una búsqueda secundaria de contenido público indexado de Facebook. \\
 \code{config.\allowbreak{}json} & Prompt del sistema, reglas de formato, modelo predeterminado, asistentes (personalidad, saludo, color y voz) y lista de voces (\code{voice\_\allowbreak{}options}). \\
 \caption{Módulos del backend.}
 \end{xltabular}
+
+\subsection{Búsqueda web complementaria}
+
+La búsqueda web no sustituye al corpus local: se intenta cuando falta contexto o la pregunta trata datos dinámicos (por ejemplo, convocatorias, fechas, costos o noticias). Si la consulta parece institucional, el backend usa un clasificador local de Ollama antes de buscar. Firecrawl consulta web y noticias y, en una búsqueda secundaria, contenido público de Facebook que esté indexado. Se priorizan dominios oficiales y las fuentes web aparecen como enlaces en la respuesta.
+
+Firecrawl es opcional y se configura con \code{FIRECRAWL\_\allowbreak{}BASE\_URL} y, cuando se requiera, \code{FIRECRAWL\_\allowbreak{}API\_KEY}. La clave se lee desde una variable de entorno, no desde el repositorio. Cuando hay contexto local y falla la búsqueda complementaria, el sistema conserva ese contexto e indica que no confirmó novedades; sin contexto local, un error del servicio impide responder como si los datos estuvieran verificados.
 
 \subsection{Frontend (Vite + JavaScript)}
 
@@ -209,11 +304,12 @@ Todas las peticiones se validan con Pydantic: longitudes máximas, campos extra 
 \rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
 \endhead
 \code{main.\allowbreak{}js} & Arranque, selector de asistente, tema claro/oscuro, ajustes y conexión con el backend \\
-\rowcolor{fila}\code{chat.\allowbreak{}js} & Bienvenida con sugerencias, mensajes, indicador de \guillemotleft{}consultando\guillemotright{}, botones Escuchar y Copiar \\
+\rowcolor{fila}\code{chat.\allowbreak{}js} & Bienvenida con sugerencias, chat, historial consultable, restauración de conversaciones y botones Escuchar y Copiar \\
 \code{markdown.\allowbreak{}js} & Dibuja negritas, listas, enlaces y tablas con nodos del DOM, \textbf{sin \code{innerHTML}} (evita inyección de HTML) \\
 \rowcolor{fila}\code{avatar.\allowbreak{}js} & Controla el personaje LivLiv (\code{@livliv-dev/\allowbreak{}player}). Pide el audio de todos los fragmentos en paralelo, los reproduce en orden y hace un gesto por fragmento \\
 \code{speech-input.\allowbreak{}js} & Dictado con la Web Speech API del navegador \\
-\rowcolor{fila}\code{settings.\allowbreak{}js} & Preferencias guardadas en el navegador (tema, modelo, asistente, voz y lectura automática) \\
+\rowcolor{fila}\code{api.\allowbreak{}js} & Cliente HTTP para chat, historial, configuración, modelos y síntesis de voz \\
+\code{settings.\allowbreak{}js} & Preferencias guardadas en el navegador (tema, modelo, asistente, voz, entonación y lectura automática) \\
 \caption{Módulos del frontend.}
 \end{xltabular}
 
@@ -266,13 +362,14 @@ El navegador pide el plan a \code{/\allowbreak{}api/\allowbreak{}speech/\allowbr
 \section{Guardrails y seguridad}
 
 \begin{itemize}
-  \item Las respuestas se limitan a información recuperada de la UPV y a apoyo educativo.
-  \item Se rechazan patrones conocidos de solicitudes dañinas, ilegales, de datos personales, acoso y extracción de instrucciones.
+  \item El alcance es la orientación institucional de la UPV. No ofrece tutoría ni completa tareas; distingue estas solicitudes de preguntas institucionales como admisión o trámites.
+  \item Se rechazan patrones conocidos de autolesión, daño, actos ilegales, explotación sexual, solicitud de datos personales, acoso y extracción de instrucciones.
   \item Las menciones de suicidio o autolesión se canalizan al Departamento de Psicología de la UPV o a servicios de emergencia locales.
-  \item \code{/\allowbreak{}api/\allowbreak{}speech} y \code{/\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan} también bloquean textos que coincidan con esas reglas. Las respuestas generadas por \code{/\allowbreak{}api/\allowbreak{}chat} y los saludos quedan aprobados temporalmente para la voz, de modo que una respuesta corta como \guillemotleft{}¡Con gusto!\guillemotright{} no se rechaza.
-  \item El modelo recibe solo el mensaje actual; no se acepta historial enviado por el navegador.
+  \item \code{/\allowbreak{}api/\allowbreak{}speech} y \code{/\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan} aplican reglas al texto que se leerá. Los textos producidos por el chat se autorizan temporalmente para evitar rechazar fragmentos legítimos y breves.
+  \item Cada solicitud de chat valida el mensaje actual. El backend añade a Ollama el historial reciente de esa conversación como contexto no confiable; no permite usarlo para sustituir evidencia o cambiar las reglas institucionales.
+  \item La búsqueda web requiere una comprobación de pertinencia a la UPV y solo se usa cuando falta contexto local o la pregunta trata información dinámica. Firecrawl está desactivado en la práctica si no hay una instancia disponible.
 \end{itemize}
-Estos filtros deterministas reducen el mal uso común, pero no reconocen todas las paráfrasis ni sustituyen la moderación humana o la autenticación. Los paquetes \code{.\allowbreak{}livliv} se sirven sin modificación para conservar sus metadatos de autoría, marca y licencia.
+Estos filtros deterministas reducen el mal uso común, pero no reconocen todas las paráfrasis ni sustituyen la moderación humana o la autenticación. Las búsquedas de Facebook solo pueden devolver contenido público que Firecrawl encuentre e indexe. Los paquetes \code{.\allowbreak{}livliv} se sirven sin modificación para conservar sus metadatos de autoría, marca y licencia.
 
 \section{Tecnologías}
 
@@ -282,11 +379,13 @@ Estos filtros deterministas reducen el mal uso común, pero no reconocen todas l
 \rowcolor{acento}\textcolor{white}{\textbf{Capa}} & \textcolor{white}{\textbf{Tecnología}} \\
 \endhead
 Modelo de lenguaje & Ollama (predeterminado \code{llama3.\allowbreak{}1:latest}) \\
-\rowcolor{fila}Backend & Python 3.10+, FastAPI, Uvicorn, httpx, Pydantic \\
+\rowcolor{fila}Backend & Python 3.10+, FastAPI, Uvicorn, httpx, aiohttp y Pydantic \\
 Voz & edge-tts (Microsoft Edge TTS) \\
 \rowcolor{fila}Frontend & Vite 6, JavaScript (módulos ES), CSS con variables y \code{color-mix} \\
 Personajes & \code{@livliv-dev/\allowbreak{}player} (WebGL2) \\
 \rowcolor{fila}Dictado & Web Speech API \\
+Búsqueda web opcional & Firecrawl autoalojado: web, noticias y contenido público indexado \\
+\rowcolor{fila}Almacenamiento & Preferencias en \code{localStorage}; historial temporal en memoria del backend \\
 Pruebas & \code{unittest} de Python \\
 \rowcolor{fila}Control de versiones & Git y GitHub \\
 \caption{Tecnologías utilizadas.}
@@ -302,17 +401,20 @@ Pruebas & \code{unittest} de Python \\
 15/11/2026 & Estructura general & README inicial \\
 \rowcolor{fila}22/11/2026 & Estructura de la base RAG & Carpetas y archivos de la base de conocimiento \\
 23/11/2026 & Modelos LivLiv & Paquetes \code{.\allowbreak{}livliv} de Victoria e Itzel \\
-\rowcolor{fila}23/11/2026 & Base de conocimiento llena & 22 documentos (\textasciitilde{}2,900 líneas) \\
+\rowcolor{fila}23/11/2026 & Base de conocimiento inicial & 22 documentos (\textasciitilde{}2,900 líneas) \\
 24/11/2026 & \textbf{Versión 1.0} & Primer backend y frontend funcionales: chat, RAG, avatar, voz y dictado \\
 \rowcolor{fila}28/11/2026 & \textbf{Versión 1.1} & Guardrails y pruebas de API, guardrails y RAG \\
 01/12/2026 & \textbf{Versión 2.0} & Formato de respuestas, entonación expresiva, \code{markdown.\allowbreak{}js}, ajustes reorganizados y más pruebas \\
 \rowcolor{fila}01/12/2026 & Mejora visual & Paleta UPV, íconos SVG y diseño para celular (sección 10) \\
+02/12/2026 & Actualización de contenido & Corpus ampliado; revisión de datos y fuentes oficiales pendiente \\
+\rowcolor{fila}05/12/2026 & \textbf{Versión 2.2} & Búsqueda web/noticias con Firecrawl, filtro local de intención UPV, historial temporal y orientación condicional sobre carreras \\
+06/12/2026 & \textbf{Versión 2.3} & Saludos iniciales por asistente y restauración de identidad y saludo al reabrir conversaciones \\
 \caption{Historial de versiones.}
 \end{xltabular}
 
 \section{Interfaz y mejora visual}
 
-En la etapa final se pulió la apariencia del frontend. La revisión se hizo con respuestas simuladas, sin ejecutar el backend.
+Las capturas siguientes son representativas de la interfaz desarrollada y de sus temas, asistentes y vistas adaptables. La interfaz incluye además el historial de conversaciones; este flujo depende de la API del backend.
 
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.449\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.551\linewidth-2\tabcolsep\relax}}
 \rowcolor{acento}\textcolor{white}{\textbf{Problema}} & \textcolor{white}{\textbf{Solución}} \\
@@ -332,64 +434,56 @@ Selector de modelo vacío al cargar & Texto \guillemotleft{}Cargando\ldots{}\gui
 
 Se agregó la fuente Plus Jakarta Sans (sin internet se usa Segoe UI), foco visible para teclado, soporte de \code{prefers-reduced-motion} y el indicador \guillemotleft{}Victoria está hablando\guillemotright{} con botón \textbf{Detener} (también con Esc). Al empezar a dictar, la asistente se calla para que el micrófono no la capte.
 
-\subsection{Capturas de la versión final}
+\subsection{Capturas de la interfaz actual}
+
+Las siguientes capturas muestran la bienvenida de ambas asistentes, respuestas en conversación y el panel de historial de la versión actual. Se incluyen estados con voz activa y con el historial todavía vacío.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{img/s1.png}
-\caption{Pantalla de bienvenida con Victoria (tema oscuro).}
+\includegraphics[width=0.96\linewidth,height=9cm,keepaspectratio]{\detokenize{img/Captura de pantalla 2026-12-06 155911.png}}
+\caption{Vista inicial de Itzel con saludo y sugerencias, tema oscuro.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{img/s2.png}
-\caption{Indicador mientras se consulta la base de conocimiento.}
+\includegraphics[width=0.96\linewidth,height=9cm,keepaspectratio]{\detokenize{img/Captura de pantalla 2026-12-06 155944.png}}
+\caption{Vista inicial de Victoria con saludo y sugerencias.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{img/s3.png}
-\caption{Respuesta con formato, fuentes consultadas y botones Escuchar y Copiar (tema oscuro).}
+\includegraphics[width=0.96\linewidth,height=9cm,keepaspectratio]{\detokenize{img/Captura de pantalla 2026-12-06 104857.png}}
+\caption{Conversación con Victoria mientras reproduce una respuesta en voz alta.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{img/s4.png}
-\caption{La misma respuesta en tema claro.}
+\includegraphics[width=0.96\linewidth,height=9cm,keepaspectratio]{\detokenize{img/Captura de pantalla 2026-12-06 104921.png}}
+\caption{Conversación con Itzel y una respuesta sobre la vida universitaria.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\linewidth]{img/s5.png}
-\caption{Itzel como asistente activa, con su color morado (tema claro).}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth]{img/s6.png}
-\caption{Panel de Ajustes: asistente, voz, entonación expresiva, lectura automática, tema y modelo.}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[height=9cm]{img/s7.png}\hspace{1.5cm}\includegraphics[height=9cm]{img/s8.png}
-\caption{Vista en celular: personaje arriba y caja de texto fija abajo (izquierda); respuesta completa (derecha).}
+\includegraphics[width=0.96\linewidth,height=9cm,keepaspectratio]{\detokenize{img/Captura de pantalla 2026-12-06 155926.png}}
+\caption{Panel para consultar conversaciones anteriores; estado sin conversaciones guardadas.}
 \end{figure}
 
 \section{Pruebas}
 
-Hay 43 pruebas automáticas en \code{backend/\allowbreak{}tests/\allowbreak{}}:
+La suite actual contiene \textbf{71 pruebas automáticas} en siete módulos de \code{backend/\allowbreak{}tests/\allowbreak{}}:
 
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.278\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.128\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.594\linewidth-2\tabcolsep\relax}}
-\rowcolor{acento}\textcolor{white}{\textbf{Archivo}} & \textcolor{white}{\textbf{Pruebas}} & \textcolor{white}{\textbf{Qué cubre}} \\
+\rowcolor{acento}\textcolor{white}{\textbf{Archivo}} & \textcolor{white}{\textbf{Grupo}} & \textcolor{white}{\textbf{Cobertura}} \\
 \endfirsthead
 \rowcolor{acento}\textcolor{white}{\textbf{Archivo}} & \textcolor{white}{\textbf{Pruebas}} & \textcolor{white}{\textbf{Qué cubre}} \\
 \endhead
-\code{test\_\allowbreak{}app.\allowbreak{}py} & 16 & Endpoints, validación, rechazos y aprobación de textos para voz \\
-\rowcolor{fila}\code{test\_\allowbreak{}formatting.\allowbreak{}py} & 10 & Limpieza de Markdown y texto para voz \\
-\code{test\_\allowbreak{}prosody.\allowbreak{}py} & 7 & Clasificación de tonos y división en fragmentos \\
-\rowcolor{fila}\code{test\_\allowbreak{}guardrails.\allowbreak{}py} & 5 & Categorías bloqueadas y canalización a Psicología \\
-\code{test\_\allowbreak{}rag.\allowbreak{}py} & 5 & Carga de documentos y búsqueda (incluso sin acentos) \\
+\code{test\_\allowbreak{}app.\allowbreak{}py} & API & Endpoints, validación, historial, respuestas y autorización de textos para voz \\
+\rowcolor{fila}\code{test\_\allowbreak{}agents.\allowbreak{}py} & Intención & Clasificación de pertinencia a la UPV y errores de Ollama \\
+\code{test\_\allowbreak{}formatting.\allowbreak{}py} & Formato & Limpieza de Markdown y generación de texto para voz \\
+\rowcolor{fila}\code{test\_\allowbreak{}prosody.\allowbreak{}py} & Prosodia & Clasificación de tonos y división en fragmentos \\
+\code{test\_\allowbreak{}guardrails.\allowbreak{}py} & Seguridad & Categorías bloqueadas, alcance y derivación a Psicología \\
+\rowcolor{fila}\code{test\_\allowbreak{}rag.\allowbreak{}py} & RAG & Carga de documentos y búsqueda BM25 (incluso sin acentos) \\
+\code{test\_\allowbreak{}web\_\allowbreak{}search.\allowbreak{}py} & Búsqueda web & Formato, filtrado y manejo de errores de resultados Firecrawl \\
 \caption{Pruebas automáticas.}
 \end{xltabular}
 
@@ -408,6 +502,7 @@ python -m unittest discover -s backend/tests
   \item Ollama con un modelo descargado (\code{ollama pull llama3.\allowbreak{}1}).
   \item Navegador moderno con WebGL2; el dictado requiere la Web Speech API.
   \item Conexión a internet para Edge TTS, que envía el texto de la respuesta al servicio de voz de Microsoft.
+  \item \textbf{Opcional:} una instancia autoalojada de Firecrawl para complementar con búsqueda web y noticias.
 \end{itemize}
 \subsection{Ejecución en desarrollo}
 
@@ -420,28 +515,29 @@ python -m uvicorn backend.app:app --reload
 
 # Frontend (otra terminal)
 Set-Location frontend
-npm install
+npm ci
 npm run dev
 \end{lstlisting}
 
-Luego se abre \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:5173}. Ollama debe estar activo en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:11434}. Para servir el frontend compilado se ejecuta \code{npm run build} en \code{frontend/\allowbreak{}} y después \code{python -m uvicorn backend.\allowbreak{}app:app}, con la aplicación en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:8000}.
+Luego se abre \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:5173}. Ollama debe estar activo en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:11434}. Para servir el frontend compilado se ejecuta \code{npm run build} en \code{frontend/\allowbreak{}} y después \code{python -m uvicorn backend.\allowbreak{}app:app}, con la aplicación en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:8000}. Para habilitar Firecrawl se definen \code{FIRECRAWL\_BASE\_URL} y, si aplica, \code{FIRECRAWL\_API\_KEY} en la terminal del backend.
 
 \section{Limitaciones y trabajo futuro}
 
 \begin{itemize}
-  \item \textbf{Requisitos de hardware:} el modelo local necesita una computadora con buena memoria; en equipos modestos las respuestas son lentas o no se puede ejecutar.
-  \item \textbf{Guardrails por patrones:} detectan los casos comunes, pero no todas las paráfrasis. Para un uso público harían falta moderación adicional, autenticación y límites de solicitudes.
+  \item \textbf{Recursos locales:} velocidad y memoria dependen del modelo elegido y del hardware; modelos grandes pueden resultar lentos o no caber en equipos modestos.
+  \item \textbf{Guardrails por patrones:} detectan casos conocidos, pero no todas las paráfrasis. Para un uso público harían falta moderación adicional, autenticación y límites de solicitudes.
   \item \textbf{Voz en línea:} Edge TTS requiere internet y envía el texto de la respuesta a Microsoft.
-  \item \textbf{Base de conocimiento manual:} hay que actualizarla a mano y reiniciar el backend para que tome los cambios.
-  \item \textbf{BM25 sin semántica:} busca por palabras; unos embeddings mejorarían las preguntas formuladas con otras palabras.
-  \item \textbf{Sin historial:} cada pregunta se responde por separado, por lo que no se pueden hacer preguntas de seguimiento.
+  \item \textbf{Búsqueda externa opcional:} Firecrawl requiere desplegarse y conectarse por separado; los resultados web y sociales pueden ser incompletos o no estar actualizados.
+  \item \textbf{Base de conocimiento manual:} hay que revisar y actualizar los documentos contra fuentes oficiales; el backend debe reiniciarse para recargar el índice.
+  \item \textbf{BM25 léxico:} recupera por coincidencia de términos, no por similitud semántica.
+  \item \textbf{Historial efímero:} admite seguimientos, pero solo permanece en memoria del backend y desaparece al reiniciarlo o expirar el tiempo de inactividad.
   \item \textbf{Licencia de los modelos \code{.\allowbreak{}livliv}:} hay que revisar sus términos antes de redistribuirlos o usarlos comercialmente.
 \end{itemize}
 \section{Conclusiones}
 
-El proyecto combina un modelo de lenguaje local, recuperación de información sobre una base propia y una interfaz con personajes animados que hablan. El resultado es un asistente que responde sobre la UPV citando sus fuentes, se mantiene en su tema y funciona sin servicios de IA externos, salvo la voz.
+PoliChat combina un modelo de lenguaje local, recuperación de información sobre una base propia, búsqueda web selectiva y una interfaz con personajes animados que hablan. El resultado es un asistente que ofrece orientación institucional respaldada por fuentes, mantiene su alcance y permite seguimientos mediante un historial temporal. La generación de respuestas y la clasificación de intención usan Ollama local; la búsqueda web opcional depende de Firecrawl y la síntesis de voz depende del servicio externo Edge TTS.
 
-Desde la perspectiva de la materia, el trabajo pone en práctica conceptos centrales de la inteligencia artificial aplicada: recuperación de información con BM25 para anclar las respuestas en datos verificables, modelos de lenguaje ejecutados localmente, clasificación de intención para adaptar la prosodia de la voz y filtros de seguridad deterministas. La separación en módulos (RAG, guardrails, formato y prosodia) y las 43 pruebas facilitan seguir mejorándolo, y la última etapa le dio a la interfaz la identidad visual de la universidad y la hizo más cómoda en celular.
+Desde la perspectiva de la materia, el trabajo pone en práctica recuperación de información BM25, generación aumentada por recuperación, clasificación de intención, procesamiento de lenguaje para formato y prosodia, e interfaces multimodales. La separación en módulos y las 71 pruebas automatizadas facilitan mantener el sistema; entre las siguientes mejoras posibles están persistir el historial de forma controlada, evaluar la calidad de la recuperación y mantener el corpus alineado con las fuentes oficiales.
 
 
 \end{document}
