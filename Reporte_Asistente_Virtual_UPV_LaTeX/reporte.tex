@@ -1,0 +1,447 @@
+% Reporte: Asistente virtual UPV
+% Compilar con pdflatex (o xelatex/lualatex). Requiere la carpeta img/ junto a este archivo.
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[spanish,es-noshorthands]{babel}
+  \usepackage{lmodern}
+  \usepackage[scaled]{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setdefaultlanguage{spanish}
+\fi
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Colores ----------
+\definecolor{acento}{HTML}{8A1C3C}   % guinda
+\definecolor{morado}{HTML}{6B3FA0}
+\definecolor{codigo}{HTML}{833C0B}
+\definecolor{fondocod}{HTML}{F2F2F2}
+\definecolor{fila}{HTML}{F8F1F4}
+\definecolor{gris}{HTML}{595959}
+
+% ---------- Estilo ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.3}
+\setlist{itemsep=2pt, topsep=4pt}
+\newcommand{\code}[1]{\texttt{\textcolor{codigo}{#1}}}
+
+\titleformat{\section}{\Large\bfseries\color{acento}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{morado}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\captionsetup{font={small,it}, labelfont={small,it}, textfont={color=gris}, labelsep=period}
+\captionsetup[table]{position=bottom}
+
+\lstset{basicstyle=\ttfamily\small, backgroundcolor=\color{fondocod}, frame=none,
+  xleftmargin=6pt, xrightmargin=6pt, aboveskip=6pt, belowskip=10pt, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, breaklines=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\color{gray}Asistente virtual UPV · Fundamentos de Inteligencia Artificial}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\contentsname}{Índice}
+
+% ---------- Portada ----------
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\LARGE\bfseries\color{acento} Universidad Politécnica de Victoria\par}
+  \vspace{4pt}
+  {\color{gris} Ingeniería en Tecnologías de la Información e Innovación Digital\par}
+  \vspace{2.5cm}
+  {\Huge\bfseries Asistente virtual UPV\par}
+  \vspace{8pt}
+  {\large\itshape Victoria e Itzel: chat con RAG, modelos locales y asistentes animadas con voz\par}
+  \vspace{12pt}
+  {\color{acento}\rule{0.4\linewidth}{1.2pt}\par}
+  \vspace{1.5cm}
+
+  {\bfseries\color{acento} Materia\par}
+  Fundamentos de Inteligencia Artificial\par
+  \vspace{0.8cm}
+  {\bfseries\color{acento} Profesor\par}
+  Dr. Said Polanco Martagón\par
+  \vspace{0.8cm}
+  {\bfseries\color{acento} Alumnos\par}
+  \vspace{2pt}
+  Diego Ramírez Ibarra\par
+  Ana Sofía Cano Sandoval\par
+  Ángel Gabriel Coronado Sánchez\par
+  Myranda Belén Infante Castillo\par
+  Felipe Gamaliel Malibrán González\par
+
+  \vfill
+  {\small\color{gris} Repositorio: github.com/DiegoRIbarra/Proyecto-Waifu\par}
+  \vspace{4pt}
+  {\color{gris} Ciudad Victoria, Tamaulipas · 1 de diciembre de 2026\par}
+\end{titlepage}
+
+% ---------- Índice ----------
+\tableofcontents
+\newpage
+
+% ---------- Cuerpo ----------
+\section{Resumen}
+
+El \textbf{Asistente virtual UPV} es una aplicación web local que responde dudas sobre la Universidad Politécnica de Victoria: oferta educativa, admisión, trámites, becas y servicios del campus. Las respuestas provienen de un modelo de lenguaje que se ejecuta en la propia computadora mediante Ollama, apoyado en una base de conocimiento propia a través de generación aumentada por recuperación (RAG).
+
+Dos asistentes animadas en formato LivLiv atienden al usuario: \textbf{Victoria}, asesora académica, e \textbf{Itzel}, guía estudiantil. Cada una tiene personalidad, voz y color propios, y lee las respuestas en voz alta con Edge TTS, con entonación expresiva y movimiento de labios sincronizado.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Ofrecer a aspirantes y estudiantes un punto de consulta rápido y amable sobre la UPV, basado en información institucional y no en lo que \guillemotleft{}recuerde\guillemotright{} el modelo.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+  \item Reunir y organizar la información de la UPV en una base de conocimiento consultable.
+  \item Responder con un modelo local, sin enviar las preguntas a servicios de IA externos.
+  \item Limitar al asistente a temas de la UPV y apoyo educativo, y rechazar solicitudes dañinas.
+  \item Dar una experiencia cercana con personajes animados, voz y dictado.
+  \item Cubrir la lógica principal con pruebas automáticas.
+\end{enumerate}
+\section{Arquitectura}
+
+El sistema se compone de un frontend web que se comunica con un backend en FastAPI. El backend coordina los guardrails, el índice RAG, el modelo local de Ollama y el servicio de voz.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/arq.png}
+\caption{Arquitectura general del sistema.}
+\end{figure}
+
+\subsection{Flujo de una pregunta}
+
+\begin{enumerate}
+  \item El usuario escribe o dicta su pregunta en el navegador.
+  \item El backend busca en la base de conocimiento los fragmentos más relevantes (BM25).
+  \item Los guardrails revisan la pregunta. Si es dañina o no hay contexto de la UPV ni intención educativa, se responde con un rechazo fijo sin llamar al modelo.
+  \item Se arma el prompt con las reglas del sistema, la personalidad de la asistente, las reglas de formato y el contexto recuperado, y se envía a Ollama.
+  \item La respuesta se revisa de nuevo con los guardrails, se normaliza el formato y se devuelve junto con las fuentes consultadas.
+  \item El frontend muestra la respuesta con formato, pide el plan de entonación y el audio de cada fragmento, y la asistente lo lee con gestos.
+\end{enumerate}
+\section{Componentes}
+
+\subsection{Base de conocimiento}
+
+La carpeta \code{base-conocimiento/\allowbreak{}} contiene 22 documentos y unas 2,900 líneas, en Markdown (con metadatos de título, fuente y fecha de revisión) y en JSON estructurado. El índice se carga al iniciar el backend; para reflejar cambios hay que reiniciarlo.
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.363\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.637\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Carpeta}} & \textcolor{white}{\textbf{Contenido}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Carpeta}} & \textcolor{white}{\textbf{Contenido}} \\
+\endhead
+\code{oferta\_\allowbreak{}educativa/\allowbreak{}licenciaturas/\allowbreak{}} & 6 programas: IM, IMA, ISA, ITI(ID), LA, LCIA \\
+\rowcolor{fila}\code{oferta\_\allowbreak{}educativa/\allowbreak{}posgrados/\allowbreak{}} & Maestría en Ingeniería y Doctorado (DCyTA) \\
+\code{servicios/\allowbreak{}} & Becas, biblioteca, idiomas y cultura, movilidad, servicios del campus, escolares y financieros, vinculación y egresados \\
+\rowcolor{fila}\code{institucional/\allowbreak{}} & Identidad y calidad, organigrama, aviso de privacidad \\
+\code{estructurados/\allowbreak{}} & Calendario escolar 2026-27, edificios y profesores (JSON) \\
+\caption{Organización de la base de conocimiento.}
+\end{xltabular}
+
+\subsection{Backend (Python + FastAPI)}
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.321\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.679\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Endpoint}} & \textcolor{white}{\textbf{Función}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Endpoint}} & \textcolor{white}{\textbf{Función}} \\
+\endhead
+\code{GET /\allowbreak{}api/\allowbreak{}health} & Estado y número de documentos indexados \\
+\rowcolor{fila}\code{GET /\allowbreak{}api/\allowbreak{}settings} & Asistentes y voces disponibles (sin exponer la personalidad) \\
+\code{GET /\allowbreak{}api/\allowbreak{}models} & Modelos instalados en Ollama \\
+\rowcolor{fila}\code{POST /\allowbreak{}api/\allowbreak{}chat} & Pregunta $\rightarrow$ guardrails $\rightarrow$ RAG $\rightarrow$ Ollama $\rightarrow$ respuesta con fuentes \\
+\code{POST /\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan} & Divide la respuesta en fragmentos con tono y gesto \\
+\rowcolor{fila}\code{POST /\allowbreak{}api/\allowbreak{}speech} & Genera el audio MP3 de un fragmento con Edge TTS \\
+\code{/\allowbreak{}models/\allowbreak{}*} & Sirve los paquetes \code{.\allowbreak{}livliv} de las asistentes \\
+\caption{Endpoints del backend.}
+\end{xltabular}
+
+Todas las peticiones se validan con Pydantic: longitudes máximas, campos extra prohibidos y voces permitidas. CORS solo acepta el servidor de desarrollo local.
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.214\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.786\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
+\endhead
+\code{rag.\allowbreak{}py} & Divide los Markdown en fragmentos de unos 1,100 caracteres, aplana los JSON y ordena los fragmentos con \textbf{BM25}. Normaliza acentos y quita palabras vacías. Antes de usar el contexto verifica que comparta términos con la pregunta. \\
+\rowcolor{fila}\code{guardrails.\allowbreak{}py} & Reglas por expresiones regulares para autolesión, daño, actos ilegales, explotación sexual, datos personales, acoso y jailbreak. Se aplica a la pregunta, a la respuesta y al texto que se va a leer. \\
+\code{formatting.\allowbreak{}py} & Corrige el Markdown irregular de los modelos locales y genera el texto para voz. \\
+\rowcolor{fila}\code{prosody.\allowbreak{}py} & Clasifica cada oración (pregunta, entusiasmo, énfasis, empatía o dato) y le asigna velocidad, tono, volumen y un gesto del avatar. \\
+\code{config.\allowbreak{}json} & Prompt del sistema, reglas de formato, modelo predeterminado, asistentes (personalidad, saludo, color y voz) y lista de voces (\code{voice\_\allowbreak{}options}). \\
+\caption{Módulos del backend.}
+\end{xltabular}
+
+\subsection{Frontend (Vite + JavaScript)}
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.214\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.786\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Módulo}} & \textcolor{white}{\textbf{Qué hace}} \\
+\endhead
+\code{main.\allowbreak{}js} & Arranque, selector de asistente, tema claro/oscuro, ajustes y conexión con el backend \\
+\rowcolor{fila}\code{chat.\allowbreak{}js} & Bienvenida con sugerencias, mensajes, indicador de \guillemotleft{}consultando\guillemotright{}, botones Escuchar y Copiar \\
+\code{markdown.\allowbreak{}js} & Dibuja negritas, listas, enlaces y tablas con nodos del DOM, \textbf{sin \code{innerHTML}} (evita inyección de HTML) \\
+\rowcolor{fila}\code{avatar.\allowbreak{}js} & Controla el personaje LivLiv (\code{@livliv-dev/\allowbreak{}player}). Pide el audio de todos los fragmentos en paralelo, los reproduce en orden y hace un gesto por fragmento \\
+\code{speech-input.\allowbreak{}js} & Dictado con la Web Speech API del navegador \\
+\rowcolor{fila}\code{settings.\allowbreak{}js} & Preferencias guardadas en el navegador (tema, modelo, asistente, voz y lectura automática) \\
+\caption{Módulos del frontend.}
+\end{xltabular}
+
+\subsection{Asistentes}
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.192\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.404\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.404\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{}} & \textcolor{white}{\textbf{Victoria}} & \textcolor{white}{\textbf{Itzel}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{}} & \textcolor{white}{\textbf{Victoria}} & \textcolor{white}{\textbf{Itzel}} \\
+\endhead
+\textbf{Paquete} & \code{1115-589296.\allowbreak{}livliv} & \code{1115-e17e07.\allowbreak{}livliv} \\
+\rowcolor{fila}\textbf{Rol} & Asesora académica: trámites, posgrado y orientación académica & Guía estudiantil: vida en el campus, becas y servicios \\
+\textbf{Personalidad} & Tranquila, profesional y cálida & Enérgica y cercana, como una compañera de semestres avanzados \\
+\rowcolor{fila}\textbf{Voz} & \code{es-US-PalomaNeural} (español latino), --4 \% de velocidad, --2 Hz & \code{es-CO-SalomeNeural} (Colombia), +4 \% de velocidad, +10 Hz \\
+\textbf{Color} & Guinda \code{\#8a1c3c} & Morado \code{\#6b3fa0} \\
+\caption{Configuración de las asistentes.}
+\end{xltabular}
+
+La personalidad se añade al prompt del sistema y no se envía al navegador. Desde \textbf{Ajustes} se puede cambiar la voz de cada asistente entre las opciones permitidas; la elección se guarda en el navegador.
+
+\section{Formato de las respuestas}
+
+Los modelos locales suelen responder con Markdown irregular (viñetas con \code{*}, negritas sin cerrar, encabezados \code{\#}), lo que hacía que el chat mostrara asteriscos y que la voz los leyera. Se resolvió en cuatro etapas:
+
+\begin{enumerate}
+  \item \textbf{Reglas en el prompt.} \code{format\_\allowbreak{}prompt} pide párrafos cortos, viñetas con \code{- }, negritas solo para datos clave, y prohíbe tablas, encabezados y emojis.
+  \item \textbf{Normalización en el backend.} \code{formatting.\allowbreak{}py} convierte \code{*}, \code{\textbullet{}} y \code{+} en viñetas \code{- }, los encabezados en negritas, las listas \code{1)} en \code{1.\allowbreak{}}, y elimina asteriscos sueltos.
+  \item \textbf{Renderizado seguro.} \code{markdown.\allowbreak{}js} dibuja el formato con nodos del DOM, sin \code{innerHTML}.
+  \item \textbf{Texto para la voz.} Se genera \code{speech\_\allowbreak{}text}, texto plano en el que \guillemotleft{}\$2,600.00 MXN\guillemotright{} se lee \guillemotleft{}2600 pesos\guillemotright{}, \code{siisu.\allowbreak{}upvictoria.\allowbreak{}edu.\allowbreak{}mx} se lee \guillemotleft{}siisu punto upvictoria punto edu punto mx\guillemotright{}, los correos se leen con \guillemotleft{}arroba\guillemotright{} y se omiten encabezados de tabla y emojis.
+\end{enumerate}
+\section{Entonación expresiva}
+
+Edge TTS no admite estilos emocionales con SSML personalizado, pero sí permite ajustar velocidad, tono y volumen por fragmento. \code{prosody.\allowbreak{}py} divide la respuesta en oraciones, detecta su intención y ajusta la prosodia:
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.171\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.331\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.274\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.224\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Tono}} & \textcolor{white}{\textbf{Cuándo}} & \textcolor{white}{\textbf{Ajuste}} & \textcolor{white}{\textbf{Gesto del avatar}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Tono}} & \textcolor{white}{\textbf{Cuándo}} & \textcolor{white}{\textbf{Ajuste}} & \textcolor{white}{\textbf{Gesto del avatar}} \\
+\endhead
+Pregunta & Termina en \guillemotleft{}?\guillemotright{} & Tono más alto & Inclina la cabeza \\
+\rowcolor{fila}Entusiasmo & \guillemotleft{}¡\ldots{}!\guillemotright{}, \guillemotleft{}Hola\guillemotright{}, \guillemotleft{}Claro\guillemotright{}, \guillemotleft{}Con gusto\guillemotright{} & Más rápida y aguda & Pequeño salto y sonrisa \\
+Énfasis & \guillemotleft{}Importante\guillemotright{}, \guillemotleft{}Recuerda\guillemotright{}, \guillemotleft{}Requisito\guillemotright{} & Más lenta y con más volumen & Asiente \\
+\rowcolor{fila}Empatía & \guillemotleft{}Lo siento\guillemotright{}, \guillemotleft{}No encontré\guillemotright{}, \guillemotleft{}No puedo\guillemotright{} & Más lenta y grave & Sonrisa leve \\
+Dato & Costos, cantidades, años & Más lenta para entender cifras & Asiente \\
+\caption{Reglas de prosodia y gestos asociados.}
+\end{xltabular}
+
+El navegador pide el plan a \code{/\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan}, solicita el audio de todos los fragmentos en paralelo y los reproduce en orden. La función se apaga en \textbf{Ajustes $\rightarrow$ Entonación expresiva}; también puede desactivarse la lectura automática y usar el botón \textbf{Escuchar} de cada mensaje.
+
+\section{Guardrails y seguridad}
+
+\begin{itemize}
+  \item Las respuestas se limitan a información recuperada de la UPV y a apoyo educativo.
+  \item Se rechazan patrones conocidos de solicitudes dañinas, ilegales, de datos personales, acoso y extracción de instrucciones.
+  \item Las menciones de suicidio o autolesión se canalizan al Departamento de Psicología de la UPV o a servicios de emergencia locales.
+  \item \code{/\allowbreak{}api/\allowbreak{}speech} y \code{/\allowbreak{}api/\allowbreak{}speech/\allowbreak{}plan} también bloquean textos que coincidan con esas reglas. Las respuestas generadas por \code{/\allowbreak{}api/\allowbreak{}chat} y los saludos quedan aprobados temporalmente para la voz, de modo que una respuesta corta como \guillemotleft{}¡Con gusto!\guillemotright{} no se rechaza.
+  \item El modelo recibe solo el mensaje actual; no se acepta historial enviado por el navegador.
+\end{itemize}
+Estos filtros deterministas reducen el mal uso común, pero no reconocen todas las paráfrasis ni sustituyen la moderación humana o la autenticación. Los paquetes \code{.\allowbreak{}livliv} se sirven sin modificación para conservar sus metadatos de autoría, marca y licencia.
+
+\section{Tecnologías}
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.299\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.701\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Capa}} & \textcolor{white}{\textbf{Tecnología}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Capa}} & \textcolor{white}{\textbf{Tecnología}} \\
+\endhead
+Modelo de lenguaje & Ollama (predeterminado \code{llama3.\allowbreak{}1:latest}) \\
+\rowcolor{fila}Backend & Python 3.10+, FastAPI, Uvicorn, httpx, Pydantic \\
+Voz & edge-tts (Microsoft Edge TTS) \\
+\rowcolor{fila}Frontend & Vite 6, JavaScript (módulos ES), CSS con variables y \code{color-mix} \\
+Personajes & \code{@livliv-dev/\allowbreak{}player} (WebGL2) \\
+\rowcolor{fila}Dictado & Web Speech API \\
+Pruebas & \code{unittest} de Python \\
+\rowcolor{fila}Control de versiones & Git y GitHub \\
+\caption{Tecnologías utilizadas.}
+\end{xltabular}
+
+\section{Historial de desarrollo}
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.160\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.288\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.551\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Fecha}} & \textcolor{white}{\textbf{Versión / commit}} & \textcolor{white}{\textbf{Contenido}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Fecha}} & \textcolor{white}{\textbf{Versión / commit}} & \textcolor{white}{\textbf{Contenido}} \\
+\endhead
+15/11/2026 & Estructura general & README inicial \\
+\rowcolor{fila}22/11/2026 & Estructura de la base RAG & Carpetas y archivos de la base de conocimiento \\
+23/11/2026 & Modelos LivLiv & Paquetes \code{.\allowbreak{}livliv} de Victoria e Itzel \\
+\rowcolor{fila}23/11/2026 & Base de conocimiento llena & 22 documentos (\textasciitilde{}2,900 líneas) \\
+24/11/2026 & \textbf{Versión 1.0} & Primer backend y frontend funcionales: chat, RAG, avatar, voz y dictado \\
+\rowcolor{fila}28/11/2026 & \textbf{Versión 1.1} & Guardrails y pruebas de API, guardrails y RAG \\
+01/12/2026 & \textbf{Versión 2.0} & Formato de respuestas, entonación expresiva, \code{markdown.\allowbreak{}js}, ajustes reorganizados y más pruebas \\
+\rowcolor{fila}01/12/2026 & Mejora visual & Paleta UPV, íconos SVG y diseño para celular (sección 10) \\
+\caption{Historial de versiones.}
+\end{xltabular}
+
+\section{Interfaz y mejora visual}
+
+En la etapa final se pulió la apariencia del frontend. La revisión se hizo con respuestas simuladas, sin ejecutar el backend.
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.449\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.551\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Problema}} & \textcolor{white}{\textbf{Solución}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Problema}} & \textcolor{white}{\textbf{Solución}} \\
+\endhead
+Colores dorado y turquesa, sin identidad UPV & Paleta \textbf{guinda y morado}, fondo en tonos ciruela y logo con degradado \\
+\rowcolor{fila}Íconos con emojis que se veían distintos en cada sistema & Íconos SVG propios \\
+Nombre de la asistente repetido cuatro veces & Títulos y descripciones sin repetición \\
+\rowcolor{fila}Bienvenida vacía con sugerencias pequeñas & Tarjetas de sugerencia con ícono y la pregunta completa \\
+Personaje con corte recto abajo & Desvanecido inferior \\
+\rowcolor{fila}En celular la caja de texto quedaba fuera de vista & Caja de texto fija abajo y encabezado compacto \\
+Selector de modelo vacío al cargar & Texto \guillemotleft{}Cargando\ldots{}\guillemotright{} \\
+\rowcolor{fila}Botones de mensaje poco visibles & Botones con ícono y contraste completo \\
+\caption{Problemas visuales y soluciones aplicadas.}
+\end{xltabular}
+
+Se agregó la fuente Plus Jakarta Sans (sin internet se usa Segoe UI), foco visible para teclado, soporte de \code{prefers-reduced-motion} y el indicador \guillemotleft{}Victoria está hablando\guillemotright{} con botón \textbf{Detener} (también con Esc). Al empezar a dictar, la asistente se calla para que el micrófono no la capte.
+
+\subsection{Capturas de la versión final}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s1.png}
+\caption{Pantalla de bienvenida con Victoria (tema oscuro).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s2.png}
+\caption{Indicador mientras se consulta la base de conocimiento.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s3.png}
+\caption{Respuesta con formato, fuentes consultadas y botones Escuchar y Copiar (tema oscuro).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s4.png}
+\caption{La misma respuesta en tema claro.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s5.png}
+\caption{Itzel como asistente activa, con su color morado (tema claro).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{img/s6.png}
+\caption{Panel de Ajustes: asistente, voz, entonación expresiva, lectura automática, tema y modelo.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=9cm]{img/s7.png}\hspace{1.5cm}\includegraphics[height=9cm]{img/s8.png}
+\caption{Vista en celular: personaje arriba y caja de texto fija abajo (izquierda); respuesta completa (derecha).}
+\end{figure}
+
+\section{Pruebas}
+
+Hay 43 pruebas automáticas en \code{backend/\allowbreak{}tests/\allowbreak{}}:
+
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{\dimexpr0.278\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.128\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.594\linewidth-2\tabcolsep\relax}}
+\rowcolor{acento}\textcolor{white}{\textbf{Archivo}} & \textcolor{white}{\textbf{Pruebas}} & \textcolor{white}{\textbf{Qué cubre}} \\
+\endfirsthead
+\rowcolor{acento}\textcolor{white}{\textbf{Archivo}} & \textcolor{white}{\textbf{Pruebas}} & \textcolor{white}{\textbf{Qué cubre}} \\
+\endhead
+\code{test\_\allowbreak{}app.\allowbreak{}py} & 16 & Endpoints, validación, rechazos y aprobación de textos para voz \\
+\rowcolor{fila}\code{test\_\allowbreak{}formatting.\allowbreak{}py} & 10 & Limpieza de Markdown y texto para voz \\
+\code{test\_\allowbreak{}prosody.\allowbreak{}py} & 7 & Clasificación de tonos y división en fragmentos \\
+\rowcolor{fila}\code{test\_\allowbreak{}guardrails.\allowbreak{}py} & 5 & Categorías bloqueadas y canalización a Psicología \\
+\code{test\_\allowbreak{}rag.\allowbreak{}py} & 5 & Carga de documentos y búsqueda (incluso sin acentos) \\
+\caption{Pruebas automáticas.}
+\end{xltabular}
+
+Se ejecutan con el siguiente comando; el frontend se valida al compilar con \code{npm run build}.
+
+\begin{lstlisting}
+python -m unittest discover -s backend/tests
+\end{lstlisting}
+
+\section{Requisitos y ejecución}
+
+\subsection{Requisitos}
+
+\begin{itemize}
+  \item Python 3.10 o posterior y Node.js 20 o posterior.
+  \item Ollama con un modelo descargado (\code{ollama pull llama3.\allowbreak{}1}).
+  \item Navegador moderno con WebGL2; el dictado requiere la Web Speech API.
+  \item Conexión a internet para Edge TTS, que envía el texto de la respuesta al servicio de voz de Microsoft.
+\end{itemize}
+\subsection{Ejecución en desarrollo}
+
+\begin{lstlisting}
+# Backend (desde la raíz)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn backend.app:app --reload
+
+# Frontend (otra terminal)
+Set-Location frontend
+npm install
+npm run dev
+\end{lstlisting}
+
+Luego se abre \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:5173}. Ollama debe estar activo en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:11434}. Para servir el frontend compilado se ejecuta \code{npm run build} en \code{frontend/\allowbreak{}} y después \code{python -m uvicorn backend.\allowbreak{}app:app}, con la aplicación en \code{http:/\allowbreak{}/\allowbreak{}127.\allowbreak{}0.\allowbreak{}0.\allowbreak{}1:8000}.
+
+\section{Limitaciones y trabajo futuro}
+
+\begin{itemize}
+  \item \textbf{Requisitos de hardware:} el modelo local necesita una computadora con buena memoria; en equipos modestos las respuestas son lentas o no se puede ejecutar.
+  \item \textbf{Guardrails por patrones:} detectan los casos comunes, pero no todas las paráfrasis. Para un uso público harían falta moderación adicional, autenticación y límites de solicitudes.
+  \item \textbf{Voz en línea:} Edge TTS requiere internet y envía el texto de la respuesta a Microsoft.
+  \item \textbf{Base de conocimiento manual:} hay que actualizarla a mano y reiniciar el backend para que tome los cambios.
+  \item \textbf{BM25 sin semántica:} busca por palabras; unos embeddings mejorarían las preguntas formuladas con otras palabras.
+  \item \textbf{Sin historial:} cada pregunta se responde por separado, por lo que no se pueden hacer preguntas de seguimiento.
+  \item \textbf{Licencia de los modelos \code{.\allowbreak{}livliv}:} hay que revisar sus términos antes de redistribuirlos o usarlos comercialmente.
+\end{itemize}
+\section{Conclusiones}
+
+El proyecto combina un modelo de lenguaje local, recuperación de información sobre una base propia y una interfaz con personajes animados que hablan. El resultado es un asistente que responde sobre la UPV citando sus fuentes, se mantiene en su tema y funciona sin servicios de IA externos, salvo la voz.
+
+Desde la perspectiva de la materia, el trabajo pone en práctica conceptos centrales de la inteligencia artificial aplicada: recuperación de información con BM25 para anclar las respuestas en datos verificables, modelos de lenguaje ejecutados localmente, clasificación de intención para adaptar la prosodia de la voz y filtros de seguridad deterministas. La separación en módulos (RAG, guardrails, formato y prosodia) y las 43 pruebas facilitan seguir mejorándolo, y la última etapa le dio a la interfaz la identidad visual de la universidad y la hizo más cómoda en celular.
+
+
+\end{document}
