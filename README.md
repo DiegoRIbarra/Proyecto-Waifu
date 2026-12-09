@@ -14,6 +14,7 @@
   <strong>Orientación institucional, conocimiento local y búsqueda web enfocada en la UPV.</strong><br />
   <a href="#inicio-rapido">Instalar</a> ·
   <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#arquitectura">Arquitectura</a> ·
   <a href="#configurar-la-busqueda-web">Búsqueda web</a> ·
   <a href="#pruebas">Pruebas</a>
 </p>
@@ -46,6 +47,14 @@ PoliChat es un asistente local para orientar a la comunidad de la **Universidad 
 4. Si aplica, Firecrawl complementa la información; el modelo recibe el contexto pertinente para responder.
 
 Las fuentes locales se presentan como **«Documentación local y oficial de la UPV»**. Los resultados web útiles muestran sus enlaces en la interfaz.
+
+## Arquitectura
+
+El diagrama resume cómo se conectan la interfaz, el backend y los servicios locales y externos. Firecrawl y Edge TTS requieren conexión a internet; la búsqueda web es opcional.
+
+<p align="center">
+  <img src="docs/polichat-architecture.svg" alt="Diagrama de arquitectura de PoliChat: interfaz web y avatares LivLiv conectados al backend FastAPI, la base RAG y el historial en memoria; Ollama se ejecuta localmente y Firecrawl y Edge TTS son servicios externos opcionales." width="100%" />
+</p>
 
 ## Asistentes
 

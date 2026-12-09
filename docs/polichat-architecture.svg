@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="721" viewBox="0 0 1200 920" role="img" aria-labelledby="title description">
+  <title id="title">Arquitectura de PoliChat</title>
+  <desc id="description">La interfaz web se comunica con FastAPI, que aplica guardrails, busca en documentos locales con BM25, conserva historial temporal y coordina Ollama. Firecrawl y Edge TTS son servicios externos opcionales.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#501b55"/>
+      <stop offset="1" stop-color="#713271"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a1c3c"/>
+      <stop offset="1" stop-color="#6b3fa0"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ddd5e7"/>
+    </pattern>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#79579b"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#398a7c"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#cf8750"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .title { fill: #fff; font-size: 30px; font-weight: 750; }
+      .subtitle { fill: #eadced; font-size: 16px; }
+      .section { fill: #59446c; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; }
+      .node-title { fill: #342744; font-size: 17px; font-weight: 700; }
+      .node-copy { fill: #554c62; font-size: 14px; }
+      .tag { fill: #704d86; font-size: 12px; font-weight: 700; }
+      .line-label { fill: #67487e; font-size: 12px; font-weight: 650; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="920" rx="28" fill="#15131a"/>
+  <rect x="34" y="30" width="1132" height="860" rx="24" fill="#fbf9fd" stroke="#ded5e5" stroke-width="1.5"/>
+  <path d="M58 30h1084a24 24 0 0 1 24 24v68H34V54a24 24 0 0 1 24-24Z" fill="url(#header)"/>
+  <path d="M930 30h90v36h42v28h78" fill="none" stroke="#f2d9f1" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="1062" cy="66" r="3" fill="#f3c64e"/>
+  <circle cx="1140" cy="94" r="3" fill="#f3c64e"/>
+  <text x="66" y="72" class="title">Arquitectura de PoliChat</text>
+  <text x="68" y="101" class="subtitle">De una consulta a una respuesta institucional con respaldo</text>
+
+  <g transform="translate(68 145)">
+    <path d="M0 0h24" stroke="#79579b" stroke-width="3"/>
+    <text x="32" y="5" class="node-copy">Flujo principal</text>
+    <path d="M180 0h24" stroke="#398a7c" stroke-width="3"/>
+    <text x="212" y="5" class="node-copy">Recursos locales</text>
+    <path d="M390 0h24" stroke="#cf8750" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="422" y="5" class="node-copy">Servicio externo opcional</text>
+  </g>
+
+  <rect x="58" y="180" width="1084" height="680" rx="20" fill="#f8f4fb" stroke="#e8e0ee"/>
+  <rect x="58" y="180" width="1084" height="680" rx="20" fill="url(#dots)" opacity=".42"/>
+
+  <text x="84" y="218" class="section">CLIENTE</text>
+  <text x="450" y="218" class="section">SERVIDOR LOCAL</text>
+  <text x="930" y="218" class="section">MODELOS Y SERVICIOS</text>
+
+  <path d="M252 366H302" fill="none" stroke="#79579b" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <path d="M530 366H575" fill="none" stroke="#79579b" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <path d="M840 340H904" fill="none" stroke="#79579b" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <path d="M840 488H904" fill="none" stroke="#398a7c" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <path d="M840 540H876V617H904" fill="none" stroke="#cf8750" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow-orange)"/>
+  <path d="M840 724H904" fill="none" stroke="#cf8750" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow-orange)"/>
+
+  <g>
+    <rect x="84" y="322" width="168" height="88" rx="16" fill="#fff" stroke="#8a1c3c" stroke-width="2"/>
+    <rect x="101" y="340" width="34" height="34" rx="10" fill="#f6e8ed"/>
+    <path d="M109 354h18M109 360h13M109 366h9" stroke="#8a1c3c" stroke-width="2" stroke-linecap="round"/>
+    <text x="146" y="354" class="node-title">Visitante</text>
+    <text x="146" y="378" class="node-copy">Escribe o dicta</text>
+  </g>
+
+  <g>
+    <rect x="302" y="322" width="228" height="128" rx="16" fill="#fff" stroke="#6b3fa0" stroke-width="2"/>
+    <rect x="320" y="340" width="38" height="38" rx="11" fill="#eee7f6"/>
+    <path d="M330 351h18v13h-8l-5 5v-5h-5Z" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/>
+    <text x="370" y="354" class="node-title">Interfaz web</text>
+    <text x="320" y="399" class="node-copy">Vite · JavaScript · chat accesible</text>
+    <text x="320" y="424" class="node-copy">Victoria e Itzel · voz · historial</text>
+  </g>
+
+  <path d="M416 450v48" fill="none" stroke="#398a7c" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <rect x="348" y="458" width="136" height="28" rx="14" fill="#e5f3ef" stroke="#cbe5dc"/>
+  <text x="416" y="477" text-anchor="middle" fill="#327c70" class="line-label">GET /models</text>
+  <g>
+    <rect x="302" y="500" width="228" height="92" rx="16" fill="#f1ebf8" stroke="#a78ac1" stroke-width="1.5"/>
+    <rect x="320" y="518" width="36" height="36" rx="10" fill="#e5dbf1"/>
+    <path d="M327 536h22M331 530v12M338 526v20M345 532v9" stroke="#6b3fa0" stroke-width="2" stroke-linecap="round"/>
+    <text x="368" y="534" class="node-title">Avatares LivLiv</text>
+    <text x="320" y="571" class="node-copy">Paquetes servidos por el frontend</text>
+  </g>
+
+  <g>
+    <rect x="575" y="242" width="265" height="517" rx="20" fill="#fff" stroke="#8a1c3c" stroke-width="2"/>
+    <path d="M595 242h225a20 20 0 0 1 20 20v75H575v-75a20 20 0 0 1 20-20Z" fill="url(#accent)"/>
+    <text x="600" y="274" fill="#fff" font-size="21" font-weight="750">Backend FastAPI</text>
+    <text x="600" y="298" fill="#f5e8f3" font-size="13">Reglas, contexto y coordinación</text>
+    <text x="600" y="317" fill="#fff" font-size="11.5">POST /api/chat</text>
+    <text x="600" y="331" fill="#fff" font-size="11.5">POST /api/speech/plan · POST /api/speech</text>
+
+    <rect x="595" y="352" width="225" height="82" rx="13" fill="#fbf4f7" stroke="#e7cbd4"/>
+    <circle cx="621" cy="380" r="13" fill="#f2dfe5"/>
+    <path d="M621 371v18M612 380h18" stroke="#8a1c3c" stroke-width="2" stroke-linecap="round"/>
+    <text x="644" y="380" class="node-title">Guardrails UPV</text>
+    <text x="612" y="408" class="node-copy">Alcance, seguridad y políticas</text>
+
+    <rect x="595" y="450" width="225" height="82" rx="13" fill="#f0f7f4" stroke="#c9e2d9"/>
+    <circle cx="621" cy="478" r="13" fill="#dcefe8"/>
+    <circle cx="619" cy="476" r="4" fill="none" stroke="#398a7c" stroke-width="2"/>
+    <path d="m622 479 5 5" stroke="#398a7c" stroke-width="2" stroke-linecap="round"/>
+    <text x="644" y="478" class="node-title">RAG · BM25</text>
+    <text x="612" y="506" class="node-copy">Recupera hasta 5 fragmentos</text>
+
+    <rect x="595" y="548" width="225" height="82" rx="13" fill="#f7f3fa" stroke="#ded3e8"/>
+    <circle cx="621" cy="576" r="13" fill="#ebe3f2"/>
+    <path d="M621 567v9l6 4" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-linecap="round"/>
+    <text x="644" y="576" class="node-title">Historial temporal</text>
+    <text x="612" y="604" class="node-copy">Memoria volátil por conversación</text>
+
+    <rect x="595" y="646" width="225" height="82" rx="13" fill="#f7f3fa" stroke="#ded3e8"/>
+    <circle cx="621" cy="674" r="13" fill="#ebe3f2"/>
+    <path d="M614 674h3l4-4v8l-4-4h-3m11-4q6 4 0 8" fill="none" stroke="#6b3fa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="644" y="674" class="node-title">Plan de voz</text>
+    <text x="612" y="702" class="node-copy">Prepara audio y controla la síntesis</text>
+  </g>
+
+  <g>
+    <rect x="904" y="330" width="210" height="102" rx="16" fill="#f2edf8" stroke="#8e6eaa" stroke-width="1.5"/>
+    <rect x="921" y="348" width="34" height="34" rx="10" fill="#e4d8ef"/>
+    <path d="M930 359h16M930 365h12M930 371h8" stroke="#6b3fa0" stroke-width="2" stroke-linecap="round"/>
+    <text x="966" y="359" class="node-title">Ollama local</text>
+    <text x="921" y="401" class="node-copy">Modelo de respuesta y filtro</text>
+    <text x="921" y="421" class="node-copy">de intención seleccionado</text>
+  </g>
+
+  <g>
+    <rect x="904" y="458" width="210" height="82" rx="16" fill="#eaf5f1" stroke="#69a99a" stroke-width="1.5"/>
+    <rect x="921" y="475" width="34" height="34" rx="10" fill="#d7ece5"/>
+    <path d="M929 483h18v18h-18zM933 488h10M933 493h10M933 498h7" fill="none" stroke="#398a7c" stroke-width="2" stroke-linejoin="round"/>
+    <text x="966" y="486" class="node-title">Base local</text>
+    <text x="921" y="526" class="node-copy">Documentos Markdown y JSON</text>
+  </g>
+
+  <g>
+    <rect x="904" y="576" width="210" height="82" rx="16" fill="#fff5eb" stroke="#dfa16e" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="921" y="593" width="34" height="34" rx="10" fill="#fae6d1"/>
+    <path d="M938 600a9 9 0 1 0 8 13M938 600v5m0-5h5M930 610h16" fill="none" stroke="#bf763d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="966" y="604" class="node-title">Firecrawl</text>
+    <text x="921" y="644" class="node-copy">Web y noticias · opcional</text>
+  </g>
+
+  <g>
+    <rect x="904" y="696" width="210" height="82" rx="16" fill="#fff5eb" stroke="#dfa16e" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="921" y="713" width="34" height="34" rx="10" fill="#fae6d1"/>
+    <path d="M927 731h4l5-5v14l-5-5h-4Zm13-5q6 5 0 10m3-14q10 9 0 18" fill="none" stroke="#bf763d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="966" y="724" class="node-title">Edge TTS</text>
+    <text x="921" y="764" class="node-copy">Voz en línea · opcional</text>
+  </g>
+
+  <rect x="84" y="790" width="1030" height="42" rx="12" fill="#f0eaf5"/>
+  <circle cx="108" cy="811" r="5" fill="#f0bc39"/>
+  <text x="126" y="816" fill="#58466a" font-size="14">Ollama ejecuta localmente; Firecrawl y Edge TTS necesitan internet. El historial se conserva en memoria y se pierde al reiniciar el backend.</text>
+</svg>
